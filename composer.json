@@ -1,0 +1,14 @@
+{
+  "name": "yserf/institutional-erp",
+  "description": "YSERF public website and administration ERP",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "Yserf\\": "app/"
+    }
+  }
+}
