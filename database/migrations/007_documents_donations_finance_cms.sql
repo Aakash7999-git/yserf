@@ -1,0 +1,135 @@
+-- Migration 007: Document Studio, Donations, Finance, Website CMS, Trustees & Resolutions
+USE yserf;
+
+ALTER TABLE documents
+  ADD COLUMN IF NOT EXISTS user_id BIGINT UNSIGNED NULL AFTER id,
+  ADD COLUMN IF NOT EXISTS student_id BIGINT UNSIGNED NULL AFTER user_id,
+  ADD COLUMN IF NOT EXISTS template_theme VARCHAR(40) NOT NULL DEFAULT 'gold' AFTER holder_name,
+  ADD COLUMN IF NOT EXISTS qr_payload VARCHAR(255) NULL AFTER template_theme,
+  ADD COLUMN IF NOT EXISTS issued_by BIGINT UNSIGNED NULL AFTER approved_information,
+  ADD COLUMN IF NOT EXISTS department_id BIGINT UNSIGNED NULL AFTER issued_by,
+  ADD COLUMN IF NOT EXISTS institution_id BIGINT UNSIGNED NULL AFTER department_id;
+
+CREATE TABLE IF NOT EXISTS document_templates (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  doc_type VARCHAR(60) NOT NULL UNIQUE,
+  name VARCHAR(150) NOT NULL,
+  theme VARCHAR(40) NOT NULL DEFAULT 'gold',
+  header_en VARCHAR(190) NOT NULL,
+  header_hi VARCHAR(190) NULL,
+  disclaimer_en TEXT NULL,
+  disclaimer_hi TEXT NULL,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS donation_campaigns (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(60) NOT NULL UNIQUE,
+  title_en VARCHAR(190) NOT NULL,
+  title_hi VARCHAR(190) NULL,
+  description_en TEXT NULL,
+  description_hi TEXT NULL,
+  goal_amount DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  raised_amount DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  image_path VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'active',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS donations (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  receipt_serial VARCHAR(80) NOT NULL UNIQUE,
+  campaign_id BIGINT UNSIGNED NULL,
+  donor_user_id BIGINT UNSIGNED NULL,
+  donor_name VARCHAR(150) NOT NULL,
+  donor_email VARCHAR(190) NULL,
+  donor_phone VARCHAR(25) NULL,
+  pan_number VARCHAR(20) NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  payment_mode VARCHAR(40) NOT NULL DEFAULT 'Online',
+  payment_ref VARCHAR(120) NULL,
+  thanks_message TEXT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'completed',
+  donated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_donations_user (donor_user_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS finance_transactions (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  voucher_no VARCHAR(60) NOT NULL UNIQUE,
+  txn_type VARCHAR(20) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  project_id BIGINT UNSIGNED NULL,
+  description VARCHAR(255) NOT NULL,
+  amount DECIMAL(14,2) NOT NULL,
+  txn_date DATE NOT NULL,
+  approval_status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  created_by BIGINT UNSIGNED NULL,
+  approved_by BIGINT UNSIGNED NULL,
+  reconciled BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_fin_type_status (txn_type, approval_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS cms_pages (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  title_en VARCHAR(190) NOT NULL,
+  title_hi VARCHAR(190) NULL,
+  body_en LONGTEXT NULL,
+  body_hi LONGTEXT NULL,
+  seo_title VARCHAR(190) NULL,
+  seo_description VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'published',
+  updated_by BIGINT UNSIGNED NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS cms_posts (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  post_type VARCHAR(30) NOT NULL DEFAULT 'news',
+  title_en VARCHAR(255) NOT NULL,
+  title_hi VARCHAR(255) NULL,
+  summary_en TEXT NULL,
+  summary_hi TEXT NULL,
+  content_en LONGTEXT NULL,
+  content_hi LONGTEXT NULL,
+  image_path VARCHAR(255) NULL,
+  category VARCHAR(80) NULL,
+  published_at DATE NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'published',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_cms_posts_type (post_type, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS org_settings (
+  setting_key VARCHAR(100) PRIMARY KEY,
+  setting_value TEXT NULL,
+  setting_group VARCHAR(60) NOT NULL DEFAULT 'general',
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS trustees (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name_en VARCHAR(150) NOT NULL,
+  name_hi VARCHAR(150) NULL,
+  designation_en VARCHAR(150) NOT NULL,
+  designation_hi VARCHAR(150) NULL,
+  bio_en TEXT NULL,
+  bio_hi TEXT NULL,
+  photo_path VARCHAR(255) NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 10,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS board_resolutions (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  resolution_no VARCHAR(60) NOT NULL UNIQUE,
+  title VARCHAR(255) NOT NULL,
+  meeting_date DATE NOT NULL,
+  summary TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'approved',
+  approved_count TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

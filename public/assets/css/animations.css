@@ -1,0 +1,91 @@
+/* YSERF Lightweight GPU-Accelerated Animations */
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroBgDrift {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1%, -0.8%, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+.hero-animate-bg {
+  animation: heroBgDrift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-fade-1 { animation: heroFadeUp 0.55s ease both; }
+.hero-fade-2 { animation: heroFadeUp 0.55s 0.1s ease both; }
+.hero-fade-3 { animation: heroFadeUp 0.55s 0.2s ease both; }
+
+/* Scroll-triggered reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox modal transition */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(9, 19, 36, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.lightbox-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lightbox-backdrop img {
+  max-width: min(980px, 94vw);
+  max-height: 78vh;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Toast notifications */
+.yserf-toast-stack {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 360px;
+}
+.yserf-toast {
+  background: #0f1e36;
+  color: #fff;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border-left: 4px solid #c9a227;
+  box-shadow: 0 14px 30px rgba(9, 19, 36, 0.28);
+  font-size: 0.86rem;
+  animation: heroFadeUp 0.22s ease both;
+}
+.yserf-toast.toast-success { border-left-color: #16a34a; }
+.yserf-toast.toast-error { border-left-color: #dc2626; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

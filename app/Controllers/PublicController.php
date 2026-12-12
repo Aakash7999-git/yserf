@@ -1,0 +1,188 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Yserf\Controllers;
+
+use PDO;
+use Yserf\Auth;
+use Yserf\Core\App;
+use Yserf\Core\Request;
+use Yserf\Core\Response;
+use Yserf\Core\Translator;
+use Yserf\Core\View;
+use Yserf\Permissions;
+use Yserf\Repositories\CmsRepository;
+use Yserf\Security;
+
+final class PublicController
+{
+    public function handle(Request $request): never
+    {
+        $app = App::get();
+        $pdo = $app->pdo();
+        $page = strtolower(trim((string) $request->query('page', 'home')));
+        $allowedPages = [
+            'home', 'about', 'vision', 'leadership', 'departments', 'institutions',
+            'courses', 'admissions', 'research', 'events', 'awards', 'ngo',
+            'donate', 'gallery', 'verify', 'contact', 'policies',
+        ];
+        if (!in_array($page, $allowedPages, true)) {
+            $page = 'home';
+        }
+
+        $data = $this->loadPageData($pdo, $page, $request);
+        $data['currentPage'] = $page;
+        $data['csrfToken'] = Security::csrfToken();
+        $data['isHi'] = Translator::isHindi();
+
+        $html = View::render('public/' . $page, $data, 'public');
+        Response::html($html);
+    }
+
+    private function loadPageData(PDO $pdo, string $page, Request $request): array
+    {
+        $orgSettings = CmsRepository::settingsMap($pdo);
+        $publicSidebarGroups = CmsRepository::publicSidebarTree($pdo);
+
+        $currentUser = Auth::user();
+        $canPreview = $currentUser && Permissions::can($pdo, (int) $currentUser['role_id'], 'cms.manage');
+        $previewMode = $canPreview && $request->query('preview') === '1';
+
+        $homeSections = CmsRepository::pageSections($pdo, 'home', !$previewMode);
+        $pageRecord = CmsRepository::pageBySlug($pdo, $page, !$previewMode);
+
+        $stats = [
+            'students' => (int) $pdo->query('SELECT COUNT(*) FROM students')->fetchColumn(),
+            'courses' => (int) $pdo->query('SELECT COUNT(*) FROM courses WHERE status="published"')->fetchColumn(),
+            'departments' => (int) $pdo->query('SELECT COUNT(*) FROM departments WHERE status="published"')->fetchColumn(),
+            'documents' => (int) $pdo->query('SELECT COUNT(*) FROM documents WHERE status="issued"')->fetchColumn(),
+            'research' => (int) $pdo->query('SELECT COUNT(*) FROM research_submissions')->fetchColumn(),
+            'projects' => (int) $pdo->query('SELECT COUNT(*) FROM ngo_projects')->fetchColumn(),
+            'donations' => (float) $pdo->query('SELECT COALESCE(SUM(amount),0) FROM donations WHERE status="completed"')->fetchColumn(),
+        ];
+
+        $departments = $pdo->query('SELECT * FROM departments WHERE status="published" ORDER BY sort_order ASC')->fetchAll();
+        $institutions = $pdo->query('SELECT * FROM institutions WHERE status="active" ORDER BY id ASC')->fetchAll();
+        $courses = $pdo->query('SELECT c.*, d.name_en AS dept_name_en, d.name_hi AS dept_name_hi FROM courses c LEFT JOIN departments d ON d.id = c.department_id WHERE c.status="published" ORDER BY c.code ASC')->fetchAll();
+        $ngoProjects = $pdo->query('SELECT * FROM ngo_projects ORDER BY id ASC')->fetchAll();
+        $research = $pdo->query('SELECT * FROM research_submissions ORDER BY id DESC')->fetchAll();
+        $events = $pdo->query('SELECT * FROM events ORDER BY event_date ASC')->fetchAll();
+        $trustees = $pdo->query('SELECT * FROM trustees WHERE active=1 ORDER BY sort_order ASC')->fetchAll();
+        $awardCategories = $pdo->query('SELECT * FROM award_categories WHERE active=1 ORDER BY id ASC')->fetchAll();
+        $awardees = $pdo->query('SELECT an.*, ac.title_en AS category_en, ac.title_hi AS category_hi FROM award_nominations an INNER JOIN award_categories ac ON ac.id = an.category_id ORDER BY an.id DESC')->fetchAll();
+        $campaigns = $pdo->query('SELECT * FROM donation_campaigns WHERE status="active" ORDER BY id ASC')->fetchAll();
+        $recentDonations = $pdo->query('SELECT d.*, c.title_en AS campaign_title FROM donations d LEFT JOIN donation_campaigns c ON c.id = d.campaign_id WHERE d.status="completed" ORDER BY d.id DESC LIMIT 6')->fetchAll();
+
+        $newsPosts = CmsRepository::publicPosts($pdo, 'news', 12);
+        $galleryPosts = CmsRepository::publicPosts($pdo, 'gallery', 18);
+        $announcements = CmsRepository::publicPosts($pdo, 'announcement', 5);
+
+        $institutionItems = self::institutionalPillarsData();
+
+        $verifyResult = null;
+        $verifySerial = strtoupper(Security::cleanText((string) $request->query('serial', ''), 80));
+        if ($page === 'verify' && $verifySerial !== '') {
+            $stmt = $pdo->prepare('SELECT document_type, serial_number, holder_name, status, approved_information, issued_at, revoked_at, revoked_reason FROM documents WHERE serial_number = ? LIMIT 1');
+            $stmt->execute([$verifySerial]);
+            $verifyResult = $stmt->fetch() ?: false;
+        }
+        $recentDocs = $pdo->query('SELECT document_type, serial_number, holder_name, status, issued_at FROM documents ORDER BY issued_at DESC LIMIT 6')->fetchAll();
+
+        $defaultTitles = [
+            'home' => 'YSERF — Yuva Shakti Education, Research & Social Welfare Foundation',
+            'about' => 'About YSERF — Institutional Profile',
+            'vision' => 'Vision, Mission & Objectives — YSERF',
+            'leadership' => 'Trustees & Leadership — YSERF',
+            'departments' => '13 Departments — YSERF',
+            'institutions' => 'Institutions, Media, Chapter 54 & Heritage — YSERF',
+            'courses' => '73 Courses & Certificate Programs — YSERF',
+            'admissions' => 'Online Admissions — YSERF',
+            'research' => 'Research & Publications — YSERF',
+            'events' => 'FDPs, Workshops & Conferences — YSERF',
+            'awards' => 'Awards & Fellowships — YSERF',
+            'ngo' => 'NGO, Social Welfare & Volunteers — YSERF',
+            'donate' => 'Donations & 80G Fundraising — YSERF',
+            'gallery' => 'News, Announcements & Gallery — YSERF',
+            'verify' => 'Certificate & Receipt QR Verification — YSERF',
+            'contact' => 'Contact Us — YSERF',
+            'policies' => 'Policies, Legal & Statutory Registry — YSERF',
+        ];
+
+        $seoTitle = $pageRecord['seo_title'] ?? ($defaultTitles[$page] ?? $defaultTitles['home']);
+        $seoDesc = $pageRecord['seo_description'] ?? 'YSERF: Integrated Institutional Platform for Education, Research, Skill Development & Social Welfare.';
+
+        return [
+            'pageTitle' => $seoTitle,
+            'metaDescription' => $seoDesc,
+            'metaKeywords' => $pageRecord['meta_keywords'] ?? '',
+            'ogImage' => $pageRecord['og_image'] ?? ($orgSettings['brand_logo_path'] ?? 'assets/images/logo/yserf-crest.webp'),
+            'canonicalUrl' => $pageRecord['canonical_url'] ?? '',
+            'robotsIndex' => $pageRecord['robots_index'] ?? 'index,follow',
+            'orgSettings' => $orgSettings,
+            'publicSidebarGroups' => $publicSidebarGroups,
+            'homeSections' => $homeSections,
+            'pageRecord' => $pageRecord,
+            'previewMode' => $previewMode,
+            'stats' => $stats,
+            'departments' => $departments,
+            'institutions' => $institutions,
+            'institutionItems' => $institutionItems,
+            'courses' => $courses,
+            'ngoProjects' => $ngoProjects,
+            'research' => $research,
+            'events' => $events,
+            'trustees' => $trustees,
+            'awardCategories' => $awardCategories,
+            'awardees' => $awardees,
+            'campaigns' => $campaigns,
+            'recentDonations' => $recentDonations,
+            'newsPosts' => $newsPosts,
+            'galleryPosts' => $galleryPosts,
+            'announcements' => $announcements,
+            'verifySerial' => $verifySerial,
+            'verifyResult' => $verifyResult,
+            'recentDocs' => $recentDocs,
+            'preselectedCourseId' => (int) $request->query('course_id', 0),
+        ];
+    }
+
+    public static function institutionalPillarsData(): array
+    {
+        return [
+            'media' => [
+                'YUVA SHAKTI Times (English Newspaper)', 'युवा शक्ति समाचार (Hindi Newspaper)', 'YUVA SHAKTI Digital',
+                'YUVA SHAKTI Education', 'YUVA SHAKTI Research', 'YUVA SHAKTI TV', 'YUVA SHAKTI Podcast',
+                'YUVA SHAKTI Magazine', 'YUVA SHAKTI Research Journal', 'Official Website', 'Mobile Applications',
+                'Social Media Platforms', 'Educational Videos', 'Documentary Films', 'Digital Library',
+                'Printing & Publishing Division', 'Educational Web TV', 'Online Radio', 'Podcasts', 'Digital Knowledge Portals',
+            ],
+            'chapter54' => [
+                'Research Institutes', 'Research Laboratories', 'Research Chairs', 'Innovation Centres',
+                'Incubation Centres', 'Startup Centres', 'Think Tanks', 'Centres of Excellence',
+                'Patent Facilitation Centres', 'Technology Transfer Centres', 'Artificial Intelligence Laboratories',
+                'Robotics Laboratories', 'Data Science Centres', 'Cyber Security Centres', 'Digital Innovation Labs',
+                'Public Policy Research Centres', 'Social Research Institutes', 'Agricultural Research Centres',
+                'Environmental Research Centres', 'Healthcare Research Centres',
+            ],
+            'agriculture' => [
+                'Farmer Training Centres', 'Agriculture Extension Centres', 'Organic Farming Centres',
+                'Dairy Development Centres', 'Goat Farming Training Centres', 'Poultry Development Centres',
+                'Fisheries Development Centres', 'Seed Banks', 'Soil Testing Laboratories',
+                'Water Conservation Centres', 'Rural Technology Centres', 'Rural Entrepreneurship Centres',
+                'Village Resource Centres', 'Smart Village Development Centres',
+            ],
+            'honours' => [
+                'National Awards', 'International Awards', 'Excellence Awards', 'Research Awards',
+                'Innovation Awards', 'Teacher Awards', 'Student Awards', 'Youth Awards',
+                'Women Leadership Awards', 'Social Service Awards', 'Environmental Awards', 'Fellowships',
+                'Scholarships', 'Certificates of Participation', 'Certificates of Merit',
+                'Certificates of Appreciation', 'Professional Development Certificates',
+            ],
+            'culture' => [
+                'Indian Culture', 'Indian Knowledge Systems', 'Sanskrit', 'Moral Education',
+                'Yoga', 'Meditation', 'Bhajan', 'Kirtan', 'Spiritual Discourses',
+            ],
+        ];
+    }
+}

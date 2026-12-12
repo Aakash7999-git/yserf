@@ -2,94 +2,54 @@
 
 declare(strict_types=1);
 
-require_once dirname(__DIR__) . '/app/Security.php';
+require_once dirname(__DIR__) . '/app/Core/Autoloader.php';
+\Yserf\Core\Autoloader::register(dirname(__DIR__));
 
-\Yserf\Security::startSession();
+use Yserf\Auth;
+use Yserf\Core\App;
+use Yserf\Core\Request;
+use Yserf\Core\Response;
+use Yserf\Core\Translator;
+use Yserf\Core\View;
+use Yserf\Security;
 
-if (!empty($_SESSION['user'])) {
-    header('Location: admin.php');
-    exit;
+$app = App::boot(dirname(__DIR__));
+$request = new Request();
+
+$existing = Auth::user();
+if ($existing !== null) {
+    Response::redirect($app->url(!empty($existing['needs_role_selection']) ? 'workspace.php' : 'portal.php'));
 }
-?>
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YSERF Administration - Sign in</title>
-  <link rel="stylesheet" href="assets/css/admin.css">
-</head>
-<body class="auth-page">
-  <main class="auth-card" aria-labelledby="login-title">
-    <div class="auth-brand">
-      <div class="brand-mark" aria-hidden="true">YS</div>
-      <div>
-        <strong>YSERF</strong>
-        <span>Administration Portal</span>
-      </div>
-    </div>
-    <h1 id="login-title">Sign in</h1>
-    <form id="login-form" class="auth-form" novalidate>
-      <div class="form-field">
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="form-field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </div>
-      <div id="login-error" class="alert alert-error" role="alert" hidden></div>
-      <button class="button button-primary" type="submit">Sign in</button>
-    </form>
-  </main>
-  <script src="assets/js/sidebar.js"></script>
-  <script>
-    (async function () {
-      const form = document.getElementById('login-form');
-      const error = document.getElementById('login-error');
-      let csrfToken = '';
 
-      try {
-        const response = await fetch('api.php?action=csrf', { headers: { Accept: 'application/json' } });
-        const payload = await response.json();
-        if (payload.success) csrfToken = payload.csrfToken;
-      } catch (_) {
-        error.textContent = 'Unable to initialise the secure sign-in session.';
-        error.hidden = false;
-      }
+$isHi = Translator::isHindi();
+$selectedPortal = Security::cleanText((string) $request->query('portal', 'general'), 40);
+$state = Security::cleanText((string) $request->query('state', ''), 30);
 
-      form.addEventListener('submit', async function (event) {
-        event.preventDefault();
-        error.hidden = true;
+$portals = [
+    'general' => ['en' => 'Unified Institutional Login', 'hi' => 'एकीकृत संस्थागत लॉगिन', 'icon' => 'bi-shield-lock-fill'],
+    'super_admin' => ['en' => 'Administration Portal', 'hi' => 'प्रशासन पोर्टल', 'icon' => 'bi-cpu'],
+    'trustee' => ['en' => 'Trustee / Leadership Portal', 'hi' => 'न्यास / नेतृत्व पोर्टल', 'icon' => 'bi-bank2'],
+    'department' => ['en' => 'Department / Institution Portal', 'hi' => 'विभाग / संस्थान पोर्टल', 'icon' => 'bi-diagram-3'],
+    'faculty' => ['en' => 'Faculty Portal', 'hi' => 'संकाय पोर्टल', 'icon' => 'bi-person-workspace'],
+    'staff' => ['en' => 'Staff Portal', 'hi' => 'कार्यालय स्टाफ पोर्टल', 'icon' => 'bi-briefcase'],
+    'accounts' => ['en' => 'Accounts Portal', 'hi' => 'लेखा / वित्त पोर्टल', 'icon' => 'bi-currency-rupee'],
+    'admission' => ['en' => 'Admission Portal', 'hi' => 'प्रवेश समन्वयक पोर्टल', 'icon' => 'bi-door-open'],
+    'student' => ['en' => 'Student Portal', 'hi' => 'विद्यार्थी पोर्टल', 'icon' => 'bi-mortarboard'],
+    'volunteer' => ['en' => 'Volunteer / NGO Portal', 'hi' => 'स्वयंसेवक / एनजीओ पोर्टल', 'icon' => 'bi-person-hearts'],
+    'researcher' => ['en' => 'Researcher Portal', 'hi' => 'शोधकर्ता पोर्टल', 'icon' => 'bi-journal-richtext'],
+    'donor' => ['en' => 'Donor Portal', 'hi' => 'दाता पोर्टल', 'icon' => 'bi-gift'],
+    'public_user' => ['en' => 'Member Portal', 'hi' => 'सदस्य पोर्टल', 'icon' => 'bi-person'],
+];
 
-        const submitButton = form.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-        submitButton.textContent = 'Signing in…';
+if (!isset($portals[$selectedPortal])) {
+    $selectedPortal = 'general';
+}
 
-        try {
-          const response = await fetch('api.php?action=login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              csrfToken,
-              email: document.getElementById('email').value.trim(),
-              password: document.getElementById('password').value
-            })
-          });
-          const payload = await response.json();
-          if (!response.ok || !payload.success) {
-            throw new Error(payload.message || 'Sign-in failed.');
-          }
-          window.location.href = 'admin.php';
-        } catch (loginError) {
-          error.textContent = loginError.message || 'Sign-in failed.';
-          error.hidden = false;
-        } finally {
-          submitButton.disabled = false;
-          submitButton.textContent = 'Sign in';
-        }
-      });
-    }());
-  </script>
-</body>
-</html>
+$html = View::render('auth/login', [
+    'pageTitle' => ($isHi ? 'YSERF पोर्टल लॉगिन' : 'Sign In — YSERF Institutional Portal'),
+    'portals' => $portals,
+    'selectedPortal' => $selectedPortal,
+    'state' => $state,
+], 'auth');
+
+Response::html($html);

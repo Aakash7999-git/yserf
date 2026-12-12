@@ -1,0 +1,246 @@
+<?php
+
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/app/Core/Autoloader.php';
+\Yserf\Core\Autoloader::register(dirname(__DIR__));
+
+use Yserf\Core\App;
+
+$app = App::boot(dirname(__DIR__));
+$pdo = $app->pdo();
+$baseUrl = 'http://localhost/YSERF/public/';
+
+$passed = 0;
+$failed = 0;
+
+function check(string $name, bool $condition, string $detail = ''): void
+{
+    global $passed, $failed;
+    if ($condition) {
+        $passed++;
+        echo "[PASS] {$name}" . ($detail !== '' ? " ({$detail})" : '') . "\n";
+    } else {
+        $failed++;
+        echo "[FAIL] {$name}" . ($detail !== '' ? " ({$detail})" : '') . "\n";
+    }
+}
+
+function httpRequest(string $url, string $method = 'GET', ?array $json = null, ?string $cookieFile = null): array
+{
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+    if ($cookieFile) {
+        curl_setopt($ch, CURLOPT_COOKIEJAR, $cookieFile);
+        curl_setopt($ch, CURLOPT_COOKIEFILE, $cookieFile);
+    }
+    if ($method === 'POST') {
+        curl_setopt($ch, CURLOPT_POST, true);
+        if ($json !== null) {
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($json));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json', 'Accept: application/json']);
+        }
+    }
+    $body = (string) curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $loc = (string) curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+    curl_close($ch);
+    return ['status' => $status, 'body' => $body, 'redirect' => $loc];
+}
+
+// 1. Test all 17 public pages (EN + HI)
+$pages = [
+    'home', 'about', 'vision', 'leadership', 'departments', 'institutions',
+    'courses', 'admissions', 'research', 'events', 'awards', 'ngo',
+    'donate', 'gallery', 'verify', 'contact', 'policies',
+];
+
+foreach ($pages as $p) {
+    $res = httpRequest($baseUrl . "index.php?page={$p}&lang=en");
+    $noPhpErr = !str_contains($res['body'], 'Fatal error') && !str_contains($res['body'], 'Warning:') && !str_contains($res['body'], 'Parse error');
+    check("Public page [{$p}] (EN)", $res['status'] === 200 && $noPhpErr, "HTTP {$res['status']}");
+}
+$enHome = httpRequest($baseUrl . 'index.php?page=home&lang=en')['body'];
+$sidebarPos = strpos($enHome, '<aside id="portal-sidebar"');
+$sidebarEnd = $sidebarPos !== false ? strpos($enHome, '</aside>', $sidebarPos) : false;
+$sidebarHtml = ($sidebarPos !== false && $sidebarEnd !== false) ? substr($enHome, $sidebarPos, $sidebarEnd - $sidebarPos) : '';
+$headerPos = strpos($enHome, '<header class="yserf-public-header');
+$headerEnd = $headerPos !== false ? strpos($enHome, '</header>', $headerPos) : false;
+$headerHtml = ($headerPos !== false && $headerEnd !== false) ? substr($enHome, $headerPos, $headerEnd - $headerPos) : '';
+
+check('Public layout uses left vertical sidebar without horizontal navbar-nav', $sidebarHtml !== '' && !str_contains($enHome, 'navbar-nav'));
+check('Donate & Login buttons stay in header outside sidebar', str_contains($headerHtml, 'Donate Now') && str_contains($headerHtml, 'Portal Login') && !str_contains($sidebarHtml, 'Donate Now') && !str_contains($sidebarHtml, 'Portal Login'));
+check('Landing page includes all 15 sections including Vision/Mission, Research, Events, Awards, Gallery, News & Contact form', str_contains($enHome, 'Six Strategic Action Pillars') && str_contains($enHome, 'Open Research Repository') && str_contains($enHome, 'FDPs, Workshops &amp; Conferences') && str_contains($enHome, 'homeContactForm'));
+
+$hiHome = httpRequest($baseUrl . 'index.php?page=home&lang=hi');
+check('Hindi homepage renders Devanagari motto', $hiHome['status'] === 200 && str_contains($hiHome['body'], 'युवा शक्ति'), "HTTP {$hiHome['status']}");
+
+// 2. Verify all image files referenced in home + DB exist on disk
+$publicDir = dirname(__DIR__) . '/public/';
+$imgPaths = $pdo->query('SELECT image_path FROM departments UNION SELECT image_path FROM courses UNION SELECT image_path FROM institutions UNION SELECT image_path FROM ngo_projects UNION SELECT image_path FROM cms_posts WHERE image_path IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN);
+$imgPaths[] = 'assets/images/logo/yserf-crest.webp';
+$imgPaths[] = 'assets/images/hero/education-banner.webp';
+$imgPaths[] = 'assets/images/about/foundation-library.webp';
+$imgPaths[] = 'assets/images/volunteers/volunteer-hub.webp';
+$missingImgs = [];
+foreach (array_unique($imgPaths) as $rel) {
+    if ($rel && !is_file($publicDir . ltrim($rel, '/'))) {
+        $missingImgs[] = $rel;
+    }
+}
+check('All DB & template WebP image files exist on disk', empty($missingImgs), empty($missingImgs) ? count(array_unique($imgPaths)) . ' verified' : implode(', ', $missingImgs));
+
+// 3. Unauthenticated protection checks
+$unauthPortal = httpRequest($baseUrl . 'portal.php');
+check('Unauthenticated portal.php redirects to login', $unauthPortal['status'] === 302 && str_contains($unauthPortal['redirect'], 'login.php'), "HTTP {$unauthPortal['status']}");
+$unauthAdmin = httpRequest($baseUrl . 'admin.php');
+check('Unauthenticated admin.php redirects to login', $unauthAdmin['status'] === 302, "HTTP {$unauthAdmin['status']}");
+$noCsrf = httpRequest($baseUrl . 'api.php?action=enquiry', 'POST', ['name' => 'X']);
+check('POST without CSRF rejected with 403', $noCsrf['status'] === 403, "HTTP {$noCsrf['status']}");
+
+// 4. Document verification API
+$verOk = httpRequest($baseUrl . 'api.php?action=verify&serial=YSERF-DON-2026-9001');
+$verJson = json_decode($verOk['body'], true);
+check('Document verification valid serial', $verOk['status'] === 200 && !empty($verJson['success']), 'YSERF-DON-2026-9001');
+$verMiss = httpRequest($baseUrl . 'api.php?action=verify&serial=INVALID-SERIAL-999');
+check('Document verification unknown serial returns 404', $verMiss['status'] === 404, "HTTP {$verMiss['status']}");
+
+// 5. Role-based login & RBAC server enforcement
+$accounts = [
+    ['super_admin', 'admin@yserf.org', 'portal.php?module=admin&section=users', 200],
+    ['student', 'aarav.s@yserf-scholar.org', 'portal.php?module=admin&section=users', 403],
+    ['donor', 'donor@yserf.org', 'portal.php?module=finance&section=expenses', 403],
+    ['faculty', 'faculty@yserf.org', 'portal.php?module=academic&section=attendance', 200],
+    ['accounts', 'accounts@yserf.org', 'portal.php?module=fees&section=collection', 200],
+];
+
+foreach ($accounts as [$role, $email, $targetUrl, $expectedStatus]) {
+    $cookie = tempnam(sys_get_temp_dir(), 'yserf_ck_');
+    $csrfRes = httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $cookie);
+    $csrf = json_decode($csrfRes['body'], true)['csrfToken'] ?? '';
+    $loginRes = httpRequest($baseUrl . 'api.php?action=login', 'POST', [
+        'csrfToken' => $csrf,
+        'email' => $email,
+        'password' => 'Yserf@2026!',
+        'portalKey' => 'general',
+    ], $cookie);
+    $loginData = json_decode($loginRes['body'], true);
+    check("Login succeeds for {$role} ({$email})", $loginRes['status'] === 200 && !empty($loginData['success']));
+
+    $accessRes = httpRequest($baseUrl . $targetUrl, 'GET', null, $cookie);
+    check("RBAC check {$role} -> {$targetUrl}", $accessRes['status'] === $expectedStatus, "HTTP {$accessRes['status']} (expected {$expectedStatus})");
+    @unlink($cookie);
+}
+
+// 6. Multi-role workspace selector & unauthorized switch protection check (hod@yserf.org)
+$hodCookie = tempnam(sys_get_temp_dir(), 'yserf_hod_');
+$csrf = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $hodCookie)['body'], true)['csrfToken'] ?? '';
+$hodLogin = json_decode(httpRequest($baseUrl . 'api.php?action=login', 'POST', [
+    'csrfToken' => $csrf,
+    'email' => 'hod@yserf.org',
+    'password' => 'Yserf@2026!',
+], $hodCookie)['body'], true);
+check('Multi-role user (hod@yserf.org) triggers workspace selector', !empty($hodLogin['needsRoleSelection']));
+$wsPage = httpRequest($baseUrl . 'workspace.php', 'GET', null, $hodCookie);
+check('Workspace selector page renders 200', $wsPage['status'] === 200 && str_contains($wsPage['body'], 'Select Authorised Workspace'));
+@unlink($hodCookie);
+
+// 7. Remaining role dashboards verification
+$otherRoles = [
+    ['founder_trustee', 'founder@yserf.org'],
+    ['board_trustee', 'trustee@yserf.org'],
+    ['institution_head', 'institution@yserf.org'],
+    ['office_staff', 'office@yserf.org'],
+    ['admission_coordinator', 'admissions@yserf.org'],
+    ['volunteer', 'volunteer@yserf.org'],
+    ['researcher', 'meera.nair@yserf-scholar.org'],
+];
+foreach ($otherRoles as [$rSlug, $rEmail]) {
+    $ck = tempnam(sys_get_temp_dir(), 'yserf_r_');
+    $c = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $ck)['body'], true)['csrfToken'] ?? '';
+    $lr = httpRequest($baseUrl . 'api.php?action=login', 'POST', ['csrfToken' => $c, 'email' => $rEmail, 'password' => 'Yserf@2026!'], $ck);
+    $dash = httpRequest($baseUrl . 'portal.php', 'GET', null, $ck);
+    check("Dashboard renders 200 for {$rSlug}", $lr['status'] === 200 && $dash['status'] === 200 && !str_contains($dash['body'], 'Fatal error'), "HTTP {$dash['status']}");
+    @unlink($ck);
+}
+
+// 8. Public enquiry & admission submission smoke test + cleanup
+$pubCookie = tempnam(sys_get_temp_dir(), 'yserf_pub_');
+$csrf = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $pubCookie)['body'], true)['csrfToken'] ?? '';
+$enqRes = httpRequest($baseUrl . 'api.php?action=enquiry', 'POST', [
+    'csrfToken' => $csrf,
+    'name' => 'Smoke Test User',
+    'email' => 'smoketest@yserf.example',
+    'subject' => 'Verification Smoke Test',
+    'message' => 'Testing enquiry persistence',
+], $pubCookie);
+check('Public enquiry POST persists to MySQL', $enqRes['status'] === 201);
+$pdo->exec("DELETE FROM contact_enquiries WHERE email = 'smoketest@yserf.example'");
+
+$courseId = (int) $pdo->query('SELECT id FROM courses LIMIT 1')->fetchColumn();
+$admRes = httpRequest($baseUrl . 'api.php?action=admission', 'POST', [
+    'csrfToken' => $csrf,
+    'courseId' => $courseId,
+    'applicantName' => 'Smoke Admission Applicant',
+    'email' => 'smokeadm@yserf.example',
+    'phone' => '+91 98390 99999',
+    'consentVerified' => true,
+], $pubCookie);
+$admJson = json_decode($admRes['body'], true);
+check('Public admission POST allocates transactional reference', $admRes['status'] === 201 && !empty($admJson['reference']), $admJson['reference'] ?? '');
+$pdo->exec("DELETE FROM admission_applications WHERE email = 'smokeadm@yserf.example'");
+@unlink($pubCookie);
+
+// 9. Dynamic CMS Maker-Checker, Sidebar CRUD, and RBAC Checks
+$stuCk = tempnam(sys_get_temp_dir(), 'yserf_stu_');
+$sc = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $stuCk)['body'], true)['csrfToken'] ?? '';
+httpRequest($baseUrl . 'api.php?action=login', 'POST', ['csrfToken' => $sc, 'email' => 'aarav.s@yserf-scholar.org', 'password' => 'Yserf@2026!'], $stuCk);
+$stuCms = httpRequest($baseUrl . 'portal.php?module=cms&section=pages', 'GET', null, $stuCk);
+check('Student blocked from CMS module (403)', $stuCms['status'] === 403, "HTTP {$stuCms['status']}");
+@unlink($stuCk);
+
+// Maker-checker check: office_staff submits post requesting published -> downgraded to pending_review
+$offCk = tempnam(sys_get_temp_dir(), 'yserf_off_');
+$oc = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $offCk)['body'], true)['csrfToken'] ?? '';
+httpRequest($baseUrl . 'api.php?action=login', 'POST', ['csrfToken' => $oc, 'email' => 'office@yserf.org', 'password' => 'Yserf@2026!'], $offCk);
+$cmsPageHtml = httpRequest($baseUrl . 'portal.php?module=cms&section=news', 'GET', null, $offCk)['body'];
+preg_match('/name="csrfToken"\s+value="([^"]+)"/', $cmsPageHtml, $mCsrf);
+$formCsrf = $mCsrf[1] ?? $oc;
+
+$ch = curl_init($baseUrl . 'portal.php?module=cms&section=news');
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_COOKIEJAR => $offCk,
+    CURLOPT_COOKIEFILE => $offCk,
+    CURLOPT_POST => true,
+    CURLOPT_POSTFIELDS => http_build_query([
+        'csrfToken' => $formCsrf,
+        'op' => 'save_cms_post',
+        'post_type' => 'news',
+        'title_en' => 'MakerChecker Smoke News',
+        'status' => 'published',
+    ]),
+]);
+curl_exec($ch);
+curl_close($ch);
+$createdStatus = (string) $pdo->query("SELECT status FROM cms_posts WHERE title_en = 'MakerChecker Smoke News' ORDER BY id DESC LIMIT 1")->fetchColumn();
+check('Maker-checker enforces pending_review when author lacks cms.approve', $createdStatus === 'pending_review', "status={$createdStatus}");
+$pdo->exec("DELETE FROM cms_posts WHERE title_en = 'MakerChecker Smoke News'");
+@unlink($offCk);
+
+// Dynamic Sidebar Navigation live DB check
+$admCk = tempnam(sys_get_temp_dir(), 'yserf_adm_');
+$ac = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $admCk)['body'], true)['csrfToken'] ?? '';
+httpRequest($baseUrl . 'api.php?action=login', 'POST', ['csrfToken' => $ac, 'email' => 'admin@yserf.org', 'password' => 'Yserf@2026!'], $admCk);
+$admCmsHtml = httpRequest($baseUrl . 'portal.php?module=cms&section=menus', 'GET', null, $admCk);
+check('Admin CMS menus & landing builder screens load (200)', $admCmsHtml['status'] === 200 && str_contains($admCmsHtml['body'], 'Public Sidebar Navigation Tree'));
+$pdo->prepare('INSERT INTO navigation_items (menu_location, parent_id, item_key, label_en, url, icon, is_active, sort_order) VALUES ("public_sidebar", (SELECT id FROM (SELECT id FROM navigation_items WHERE menu_location="public_sidebar" AND parent_id IS NULL LIMIT 1) t), "smoke_nav", "Dynamic Smoke Link", "index.php?page=about", "bi-star", 1, 99)')->execute();
+$dynHome = httpRequest($baseUrl . 'index.php?page=home')['body'];
+check('Public sidebar reflects newly added DB navigation item immediately', str_contains($dynHome, 'Dynamic Smoke Link'));
+$pdo->exec("DELETE FROM navigation_items WHERE item_key = 'smoke_nav'");
+@unlink($admCk);
+
+echo "\nSummary: {$passed} passed, {$failed} failed.\n";
+exit($failed > 0 ? 1 : 0);

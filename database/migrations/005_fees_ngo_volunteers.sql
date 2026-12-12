@@ -1,0 +1,109 @@
+-- Migration 005: Fee Management, NGO Projects & Volunteers
+USE yserf;
+
+CREATE TABLE IF NOT EXISTS fee_structures (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  course_id BIGINT UNSIGNED NULL,
+  title VARCHAR(190) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  installments_allowed TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  description VARCHAR(255) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'active',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS fee_payments (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  receipt_no VARCHAR(80) NOT NULL UNIQUE,
+  student_id BIGINT UNSIGNED NOT NULL,
+  fee_structure_id BIGINT UNSIGNED NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  concession_amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+  payment_mode VARCHAR(40) NOT NULL DEFAULT 'UPI',
+  transaction_ref VARCHAR(120) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'paid',
+  paid_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  collected_by BIGINT UNSIGNED NULL,
+  notes VARCHAR(255) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_fee_student FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ngo_projects (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(60) NOT NULL UNIQUE,
+  title_en VARCHAR(190) NOT NULL,
+  title_hi VARCHAR(190) NULL,
+  department_id BIGINT UNSIGNED NULL,
+  location VARCHAR(190) NOT NULL,
+  description_en TEXT NULL,
+  description_hi TEXT NULL,
+  budget DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  spent DECIMAL(14,2) NOT NULL DEFAULT 0.00,
+  beneficiaries_target INT UNSIGNED NOT NULL DEFAULT 0,
+  beneficiaries_reached INT UNSIGNED NOT NULL DEFAULT 0,
+  image_path VARCHAR(255) NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'active',
+  start_date DATE NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ngo_activities (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  project_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(190) NOT NULL,
+  activity_date DATE NOT NULL,
+  location VARCHAR(190) NULL,
+  participants_count INT UNSIGNED NOT NULL DEFAULT 0,
+  summary TEXT NULL,
+  reported_by BIGINT UNSIGNED NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'verified',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_ngo_act_proj FOREIGN KEY (project_id) REFERENCES ngo_projects(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS ngo_beneficiaries (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  project_id BIGINT UNSIGNED NOT NULL,
+  beneficiary_code VARCHAR(60) NOT NULL UNIQUE,
+  name_masked VARCHAR(120) NOT NULL,
+  district VARCHAR(120) NULL,
+  category VARCHAR(80) NULL,
+  support_type VARCHAR(150) NULL,
+  consent_on_file BOOLEAN NOT NULL DEFAULT TRUE,
+  recorded_by BIGINT UNSIGNED NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_ngo_ben_proj FOREIGN KEY (project_id) REFERENCES ngo_projects(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS volunteers (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NULL,
+  application_id BIGINT UNSIGNED NULL,
+  volunteer_code VARCHAR(60) NOT NULL UNIQUE,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(25) NOT NULL,
+  district VARCHAR(120) NULL,
+  skills TEXT NULL,
+  availability VARCHAR(150) NULL,
+  photo_path VARCHAR(255) NULL,
+  id_card_serial VARCHAR(80) NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'active',
+  joined_at DATE NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS volunteer_assignments (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  volunteer_id BIGINT UNSIGNED NOT NULL,
+  project_id BIGINT UNSIGNED NOT NULL,
+  role_title VARCHAR(120) NOT NULL,
+  assigned_date DATE NOT NULL,
+  hours_logged DECIMAL(6,1) NOT NULL DEFAULT 0.0,
+  status VARCHAR(20) NOT NULL DEFAULT 'active',
+  certificate_serial VARCHAR(80) NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_vol_assign_vol FOREIGN KEY (volunteer_id) REFERENCES volunteers(id) ON DELETE CASCADE,
+  CONSTRAINT fk_vol_assign_proj FOREIGN KEY (project_id) REFERENCES ngo_projects(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

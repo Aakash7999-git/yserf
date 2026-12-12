@@ -1,40 +1,24 @@
 # YSERF Security Audit
 
-Audit date: 11 December 2026
+**Audit Date:** 12 December 2026
 
-## Implemented
+## Implemented Controls
 
-- Prepared PDO statements for database operations.
-- Session-based CSRF validation for public POST actions.
-- HttpOnly, SameSite and conditional Secure session cookie configuration.
-- Session regeneration after login.
-- Login throttling and temporary account lock fields.
-- Database-backed role/permission lookup helpers.
-- Basic server-side input length and control-character sanitisation.
-- JSON content type and basic security headers.
+- **Password Security**: `PASSWORD_BCRYPT` hashing (`password_hash` / `password_verify`) and minimum complexity enforcement (`>= 8` chars with letters & digits) on registration and reset.
+- **Anti-Enumeration & Rate Limiting**: `AuthWorkflowService::authenticate()` verifies passwords in constant time *before* returning restricted account states (`pending_verification`, `pending_approval`, `suspended`, `rejected`, `locked`), logs attempts to `login_attempts` (15-min IP + identifier throttling), and returns uniform responses on `forgot_password`.
+- **Token Security**: Email verification (`24h`) and password reset (`30m`) tokens are 64-hex random secrets stored exclusively as SHA-256 hashes (`token_hash`), single-use (`used_at`), and validated against MySQL `NOW()`.
+- **Privileged Self-Registration Prevention**: Public registration allows only `student`, `faculty`, `researcher`, `volunteer`, `donor`, `public_user`; all 8 privileged administrative/staff/trustee roles are rejected server-side (`HTTP 403`) and logged.
+- **Session Hardening**: HttpOnly, SameSite=Lax cookies, `session_regenerate_id(true)` on login and workspace switches, 60-minute idle timeout.
+- **CSRF Protection**: Token-verified on every state-changing `POST` via `CsrfMiddleware` (returns `HTTP 403` on mismatch/missing token).
+- **Prepared SQL & Output Escaping**: Parameterized PDO statements (`PDO::ATTR_EMULATE_PREPARES => false`) across controllers/APIs and `View::e()` (`htmlspecialchars` UTF-8) across templates.
+- **Server-Side RBAC & Scope Enforcement**: `SidebarService` filters UI menus, while `PortalController`, `PermissionMiddleware`, `AccessPolicy`, and `routes/api.php` enforce permissions and own-record/department scopes on the server.
+- **Transactional Serial Allocation**: Replaced browser `Math.random()` serials with MySQL transactional `SerialAllocator` (`document_sequences`).
+- **Private Storage & Security Headers**: `trust-deed.pdf` and `.env` remain outside `public/`; `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` headers active.
+- **Audit & Security Logs**: Logins, failures, blocks, workspace switches, approvals, document issuance, revocations, and user changes are logged to `security_logs` and `audit_logs`.
 
-## Critical remaining risks
+## Pre-Production Checklist
 
-- No production users or administrative login UI exist.
-- Server-side RBAC is not enforced across every module because ERP modules are mostly browser-only.
-- Browser/localStorage state can be modified and must not be trusted.
-- Random serial and certificate values in JavaScript must be replaced with database transactions.
-- `.env` loading exists, but production secret values and secure cookie deployment remain to be configured.
-- Private storage is not yet enforced outside the web root.
-- File upload validation and malware controls are not implemented.
-- No login or security event audit records exist yet.
-- No payment verification or webhook handling exists.
-- Public document verification exposes only a holder name and document metadata currently; approved minimum fields must be confirmed.
-
-## Required before production
-
-- Administrative authentication and full permission enforcement.
-- HTTPS-only sessions.
-- Login throttling verification.
-- CSRF and origin protections on every state-changing endpoint.
-- File upload allowlists and private storage.
-- Rate limiting.
-- Audit logging.
-- Backup and restore verification.
-- Dependency and vulnerability review.
-- Penetration testing.
+1. Rotate all seeded dev passwords (`Yserf@2026!`) before staging/production deployment.
+2. Point Apache/Nginx DocumentRoot directly to `public/` and deny dotfile access.
+3. Enable HTTPS with HSTS and set `SESSION_SECRET` / `APP_ENV=production` / `APP_DEBUG=false` in server `.env`.
+4. Add Razorpay signature/webhook verification when live payment gateway keys are configured.

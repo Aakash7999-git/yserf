@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
-header('X-Frame-Options: DENY');
-header('Referrer-Policy: strict-origin-when-cross-origin');
+require_once dirname(__DIR__) . '/app/Core/Autoloader.php';
+\Yserf\Core\Autoloader::register(dirname(__DIR__));
 
-require_once __DIR__ . '/../config/database.php';
-require_once __DIR__ . '/../app/Security.php';
-require_once __DIR__ . '/../app/Auth.php';
-require_once __DIR__ . '/../app/Permissions.php';
-
-use Yserf\Security;
 use Yserf\Auth;
-use Yserf\Permissions;
+use Yserf\Core\App;
+use Yserf\Core\Request;
+use Yserf\Core\Response;
+use Yserf\Core\SerialAllocator;
+use Yserf\Middleware\AuthMiddleware;
+use Yserf\Middleware\CsrfMiddleware;
+use Yserf\Middleware\PermissionMiddleware;
+use Yserf\Security;
+use Yserf\Services\AuditService;
+use Yserf\Services\AuthStatusException;
+use Yserf\Services\AuthWorkflowService;
 
-function jsonResponse(int $status, array $payload): never
-{
-    http_response_code($status);
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
-    exit;
-}
+$app = App::boot(dirname(__DIR__));
+$pdo = $app->pdo();
+$request = new Request();
+$action = (string) $request->query('action', '');
 
-function validateRequired(array $input, array $fields): ?string
+function validateRequiredFields(array $input, array $fields): ?string
 {
     foreach ($fields as $field) {
         if (!isset($input[$field]) || trim((string) $input[$field]) === '') {
@@ -33,125 +33,237 @@ function validateRequired(array $input, array $fields): ?string
     return null;
 }
 
-$action = $_GET['action'] ?? '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'csrf') {
-    jsonResponse(200, ['success' => true, 'csrfToken' => Security::csrfToken()]);
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'me') {
-    $user = Auth::user();
-    jsonResponse(200, [
-        'success' => true,
-        'authenticated' => $user !== null,
-        'user' => $user,
-    ]);
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'verify') {
-    $serial = strtoupper(Security::cleanText((string) ($_GET['serial'] ?? ''), 80));
-    if ($serial === '') {
-        jsonResponse(422, ['success' => false, 'message' => 'Document serial is required.']);
+// --- GET Endpoints ---
+if ($request->method() === 'GET') {
+    if ($action === 'csrf') {
+        Response::json(200, ['success' => true, 'csrfToken' => Security::csrfToken()]);
     }
 
-    $stmt = $pdo->prepare(
-        'SELECT document_type, serial_number, holder_name, status, approved_information, issued_at
-         FROM documents WHERE serial_number = ? AND status = ?'
-    );
-    $stmt->execute([$serial, 'issued']);
-    $document = $stmt->fetch();
-
-    if (!$document) {
-        jsonResponse(404, ['success' => false, 'message' => 'No active issued document was found.']);
+    if ($action === 'me') {
+        $user = Auth::user();
+        Response::json(200, [
+            'success' => true,
+            'authenticated' => $user !== null,
+            'user' => $user,
+            'roles' => Auth::availableRoles(),
+        ]);
     }
 
-    jsonResponse(200, [
-        'success' => true,
-        'document' => [
-            'documentType' => $document['document_type'],
-            'serialNumber' => $document['serial_number'],
-            'holderName' => $document['holder_name'],
-            'issuedAt' => $document['issued_at'],
-        ],
-    ]);
+    if ($action === 'verify') {
+        $serial = strtoupper(Security::cleanText((string) $request->query('serial', ''), 80));
+        if ($serial === '') {
+            Response::json(422, ['success' => false, 'message' => 'Document serial is required.']);
+        }
+
+        $stmt = $pdo->prepare(
+            'SELECT document_type, serial_number, holder_name, status, approved_information, issued_at, revoked_at, revoked_reason
+             FROM documents WHERE serial_number = ? LIMIT 1'
+        );
+        $stmt->execute([$serial]);
+        $document = $stmt->fetch();
+
+        if (!$document) {
+            Response::json(404, ['success' => false, 'message' => 'No matching issued document was found.']);
+        }
+
+        Response::json(200, [
+            'success' => true,
+            'document' => [
+                'documentType' => $document['document_type'],
+                'serialNumber' => $document['serial_number'],
+                'holderName' => $document['holder_name'],
+                'status' => $document['status'],
+                'issuedAt' => $document['issued_at'],
+                'revokedAt' => $document['revoked_at'],
+                'revokedReason' => $document['revoked_reason'],
+            ],
+        ]);
+    }
+
+    Response::json(405, ['success' => false, 'message' => 'Method or action not allowed.']);
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    jsonResponse(405, ['success' => false, 'message' => 'Method not allowed.']);
+if ($request->method() !== 'POST') {
+    Response::json(405, ['success' => false, 'message' => 'Method not allowed.']);
 }
 
-$input = json_decode((string) file_get_contents('php://input'), true);
-if (!is_array($input)) {
-    $input = $_POST;
-}
+CsrfMiddleware::verify($request);
+$input = $request->all();
 
-if (!Security::verifyCsrfToken((string) ($input['csrfToken'] ?? ''))) {
-    jsonResponse(419, ['success' => false, 'message' => 'Security session expired. Refresh and try again.']);
-}
-
+// --- Authentication Endpoints ---
 if ($action === 'login') {
-    $missing = validateRequired($input, ['email', 'password']);
+    $missing = validateRequiredFields($input, ['email', 'password']);
     if ($missing) {
-        jsonResponse(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
-    }
-
-    if (!filter_var((string) $input['email'], FILTER_VALIDATE_EMAIL)) {
-        jsonResponse(422, ['success' => false, 'message' => 'A valid email address is required.']);
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
     }
 
     try {
-        $user = Auth::login(
+        $user = AuthWorkflowService::authenticate(
             $pdo,
             (string) $input['email'],
-            (string) $input['password']
+            (string) $input['password'],
+            Security::cleanText((string) ($input['portalKey'] ?? 'general'), 40),
+            !empty($input['remember'])
         );
-        jsonResponse(200, [
+        setcookie('yserf_session_hint', '1', [
+            'expires' => !empty($input['remember']) ? time() + 604800 : 0,
+            'path' => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        Response::json(200, [
             'success' => true,
             'message' => 'Login successful.',
+            'needsRoleSelection' => !empty($user['needs_role_selection']),
+            'redirectTo' => !empty($user['needs_role_selection']) ? $app->url('workspace.php') : $app->url('portal.php'),
             'user' => $user,
+        ]);
+    } catch (AuthStatusException $exception) {
+        $status = (int) $exception->getCode();
+        Response::json($status >= 400 && $status <= 599 ? $status : 403, [
+            'success' => false,
+            'accountState' => $exception->accountState(),
+            'redirectTo' => $app->url('account-status.php?state=' . urlencode($exception->accountState())),
+            'message' => $exception->getMessage(),
         ]);
     } catch (\RuntimeException $exception) {
         $status = (int) $exception->getCode();
-        jsonResponse($status >= 400 && $status <= 599 ? $status : 401, [
+        Response::json($status >= 400 && $status <= 599 ? $status : 401, [
             'success' => false,
             'message' => $exception->getMessage(),
         ]);
     }
 }
 
-if ($action === 'logout') {
-    Auth::logout();
-    jsonResponse(200, ['success' => true, 'message' => 'Logged out.']);
+if ($action === 'register') {
+    try {
+        $result = AuthWorkflowService::register($pdo, $input);
+        $_SESSION['auth_status_notice'] = [
+            'state' => 'pending_verification',
+            'name' => Security::cleanText((string) ($input['name'] ?? ''), 150),
+            'email' => $result['email'],
+            'reason' => "Application Reference: {$result['application_ref']}. Please check your email for your verification link.",
+        ];
+        Response::json(201, [
+            'success' => true,
+            'message' => 'Registration received! Please verify your email address using the verification link sent to your inbox.',
+            'applicationRef' => $result['application_ref'],
+            'redirectTo' => $app->url('account-status.php?state=pending_verification'),
+        ]);
+    } catch (\RuntimeException $exception) {
+        $status = (int) $exception->getCode();
+        Response::json($status >= 400 && $status <= 599 ? $status : 422, [
+            'success' => false,
+            'message' => $exception->getMessage(),
+        ]);
+    }
 }
 
-if ($action === 'admission') {
-    $missing = validateRequired($input, ['courseId', 'applicantName', 'email', 'phone']);
+if ($action === 'forgot_password') {
+    $missing = validateRequiredFields($input, ['email']);
     if ($missing) {
-        jsonResponse(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+        Response::json(422, ['success' => false, 'message' => 'Email address is required.']);
     }
+    try {
+        AuthWorkflowService::requestPasswordReset($pdo, (string) $input['email']);
+        Response::json(200, [
+            'success' => true,
+            'message' => 'If an account is registered with that email address, password reset instructions have been sent.',
+        ]);
+    } catch (\RuntimeException $exception) {
+        $status = (int) $exception->getCode();
+        Response::json($status >= 400 && $status <= 599 ? $status : 422, [
+            'success' => false,
+            'message' => $exception->getMessage(),
+        ]);
+    }
+}
 
+if ($action === 'reset_password') {
+    $missing = validateRequiredFields($input, ['token', 'password', 'confirmPassword']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
+    try {
+        AuthWorkflowService::resetPasswordWithToken(
+            $pdo,
+            (string) $input['token'],
+            (string) $input['password'],
+            (string) $input['confirmPassword']
+        );
+        Response::json(200, [
+            'success' => true,
+            'message' => 'Password updated successfully. You may now sign in with your new password.',
+            'redirectTo' => $app->url('login.php?state=reset_ok'),
+        ]);
+    } catch (\RuntimeException $exception) {
+        $status = (int) $exception->getCode();
+        Response::json($status >= 400 && $status <= 599 ? $status : 422, [
+            'success' => false,
+            'message' => $exception->getMessage(),
+        ]);
+    }
+}
+
+if ($action === 'resend_verification') {
+    $missing = validateRequiredFields($input, ['email']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => 'Email address is required.']);
+    }
+    AuthWorkflowService::resendVerification($pdo, (string) $input['email']);
+    Response::json(200, [
+        'success' => true,
+        'message' => 'If an unverified account matches that email, a fresh verification link has been sent.',
+    ]);
+}
+
+if ($action === 'logout') {
+    Auth::logout($pdo);
+    setcookie('yserf_session_hint', '', [
+        'expires' => time() - 3600,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    Response::json(200, [
+        'success' => true,
+        'message' => 'Logged out safely.',
+        'redirectTo' => $app->url('account-status.php?state=logged_out'),
+    ]);
+}
+
+// --- Public Submission Endpoints ---
+if ($action === 'admission') {
+    $missing = validateRequiredFields($input, ['courseId', 'applicantName', 'email', 'phone']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
     if (!filter_var((string) $input['email'], FILTER_VALIDATE_EMAIL)) {
-        jsonResponse(422, ['success' => false, 'message' => 'A valid email address is required.']);
+        Response::json(422, ['success' => false, 'message' => 'A valid email address is required.']);
     }
 
-    $reference = 'YSERF-ADM-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)));
+    $reference = SerialAllocator::next($pdo, 'YSERF-ADM');
     $stmt = $pdo->prepare(
         'INSERT INTO admission_applications
-         (reference, course_id, applicant_name, guardian_name, date_of_birth, email, phone, consent_verified)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+         (reference, course_id, applicant_name, guardian_name, mother_name, date_of_birth, email, phone, address, consent_verified)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         $reference,
         (int) $input['courseId'],
         Security::cleanText((string) $input['applicantName'], 150),
         isset($input['guardianName']) ? Security::cleanText((string) $input['guardianName'], 150) : null,
-        isset($input['dateOfBirth']) ? Security::cleanText((string) $input['dateOfBirth'], 10) : null,
+        isset($input['motherName']) ? Security::cleanText((string) $input['motherName'], 150) : null,
+        !empty($input['dateOfBirth']) ? Security::cleanText((string) $input['dateOfBirth'], 10) : null,
         strtolower(Security::cleanText((string) $input['email'], 190)),
-        Security::cleanText((string) $input['phone'], 20),
+        Security::cleanText((string) $input['phone'], 25),
+        isset($input['address']) ? Security::cleanText((string) $input['address'], 255) : null,
         !empty($input['consentVerified']) ? 1 : 0,
     ]);
+    $appId = (int) $pdo->lastInsertId();
+    AuditService::log($pdo, null, 'admission.submit', 'admission_application', $appId, null, ['reference' => $reference], 'Public admission submitted');
 
-    jsonResponse(201, [
+    Response::json(201, [
         'success' => true,
         'reference' => $reference,
         'message' => 'Application submitted. Your application is under review.',
@@ -159,15 +271,15 @@ if ($action === 'admission') {
 }
 
 if ($action === 'volunteer') {
-    $missing = validateRequired($input, ['fullName', 'email', 'phone', 'consentVerified']);
+    $missing = validateRequiredFields($input, ['fullName', 'email', 'phone', 'consentVerified']);
     if ($missing) {
-        jsonResponse(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
     }
     if (!filter_var((string) $input['email'], FILTER_VALIDATE_EMAIL)) {
-        jsonResponse(422, ['success' => false, 'message' => 'A valid email address is required.']);
+        Response::json(422, ['success' => false, 'message' => 'A valid email address is required.']);
     }
 
-    $reference = 'YSERF-VOL-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)));
+    $reference = SerialAllocator::next($pdo, 'YSERF-VAPP');
     $stmt = $pdo->prepare(
         'INSERT INTO volunteer_applications
          (application_ref, full_name, email, phone, skills, availability, consent_verified)
@@ -177,13 +289,13 @@ if ($action === 'volunteer') {
         $reference,
         Security::cleanText((string) $input['fullName'], 150),
         strtolower(Security::cleanText((string) $input['email'], 190)),
-        Security::cleanText((string) $input['phone'], 20),
+        Security::cleanText((string) $input['phone'], 25),
         isset($input['skills']) ? Security::cleanText((string) $input['skills'], 2000) : null,
         isset($input['availability']) ? Security::cleanText((string) $input['availability'], 2000) : null,
-        (int) ((bool) $input['consentVerified']),
+        !empty($input['consentVerified']) ? 1 : 0,
     ]);
 
-    jsonResponse(201, [
+    Response::json(201, [
         'success' => true,
         'reference' => $reference,
         'message' => 'Volunteer application submitted.',
@@ -191,27 +303,249 @@ if ($action === 'volunteer') {
 }
 
 if ($action === 'enquiry') {
-    $missing = validateRequired($input, ['name', 'email', 'subject', 'message']);
+    $missing = validateRequiredFields($input, ['name', 'email', 'subject', 'message']);
     if ($missing) {
-        jsonResponse(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
     }
     if (!filter_var((string) $input['email'], FILTER_VALIDATE_EMAIL)) {
-        jsonResponse(422, ['success' => false, 'message' => 'A valid email address is required.']);
+        Response::json(422, ['success' => false, 'message' => 'A valid email address is required.']);
     }
 
     $stmt = $pdo->prepare(
-        'INSERT INTO contact_enquiries (name, email, phone, subject, message)
-         VALUES (?, ?, ?, ?, ?)'
+        'INSERT INTO contact_enquiries (name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         Security::cleanText((string) $input['name'], 150),
         strtolower(Security::cleanText((string) $input['email'], 190)),
-        isset($input['phone']) ? Security::cleanText((string) $input['phone'], 20) : null,
+        isset($input['phone']) ? Security::cleanText((string) $input['phone'], 25) : null,
         Security::cleanText((string) $input['subject'], 190),
-        Security::cleanText((string) $input['message'], 5000),
+        Security::cleanMultiline((string) $input['message'], 5000),
     ]);
 
-    jsonResponse(201, ['success' => true, 'message' => 'Your enquiry has been submitted.']);
+    Response::json(201, ['success' => true, 'message' => 'Your enquiry has been submitted successfully.']);
 }
 
-jsonResponse(404, ['success' => false, 'message' => 'Unknown API action.']);
+if ($action === 'donate') {
+    $missing = validateRequiredFields($input, ['donorName', 'donorEmail', 'amount', 'campaignId']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
+    $amount = (float) $input['amount'];
+    if ($amount < 100) {
+        Response::json(422, ['success' => false, 'message' => 'Minimum contribution is ₹100.']);
+    }
+
+    $donorName = Security::cleanText((string) $input['donorName'], 150);
+    $donorEmail = strtolower(Security::cleanText((string) $input['donorEmail'], 190));
+    $campaignId = (int) $input['campaignId'];
+    $pan = strtoupper(Security::cleanText((string) ($input['panNumber'] ?? ''), 20));
+    $mode = Security::cleanText((string) ($input['paymentMode'] ?? 'Online'), 40);
+
+    $pdo->beginTransaction();
+    try {
+        $serial = SerialAllocator::next($pdo, 'YSERF-DON');
+        $thanks = 'धन्यवाद: आपके सहयोग से YSERF की शिक्षा, अनुसंधान एवं समाज कल्याण पहलों को संबल प्राप्त हुआ।';
+        $currentUser = Auth::user();
+        $donorUserId = $currentUser ? (int) $currentUser['id'] : null;
+
+        $pdo->prepare(
+            'INSERT INTO donations (receipt_serial, campaign_id, donor_user_id, donor_name, donor_email, pan_number, amount, payment_mode, thanks_message, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, "completed")'
+        )->execute([$serial, $campaignId, $donorUserId, $donorName, $donorEmail, $pan ?: null, $amount, $mode, $thanks]);
+
+        $pdo->prepare('UPDATE donation_campaigns SET raised_amount = raised_amount + ? WHERE id = ?')->execute([$amount, $campaignId]);
+
+        $token = SerialAllocator::verificationToken();
+        $pdo->prepare(
+            'INSERT INTO documents (user_id, document_type, serial_number, verification_token, holder_name, template_theme, status, approved_information)
+             VALUES (?, "80G Donation Receipt (दान रसीद)", ?, ?, ?, "gold", "issued", ?)'
+        )->execute([
+            $donorUserId,
+            $serial,
+            $token,
+            $donorName,
+            json_encode(['amount' => $amount, 'campaign_id' => $campaignId, 'pan' => $pan], JSON_UNESCAPED_UNICODE),
+        ]);
+
+        $pdo->commit();
+        Response::json(201, [
+            'success' => true,
+            'serial' => $serial,
+            'donorName' => $donorName,
+            'amount' => $amount,
+            'message' => 'Donation recorded and receipt issued.',
+        ]);
+    } catch (\Throwable $e) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Unable to process donation right now.']);
+    }
+}
+
+if ($action === 'event_register') {
+    $missing = validateRequiredFields($input, ['eventId', 'participantName', 'email']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
+    $eventId = (int) $input['eventId'];
+    $pdo->beginTransaction();
+    try {
+        $evtStmt = $pdo->prepare('SELECT seats_available FROM events WHERE id = ? FOR UPDATE');
+        $evtStmt->execute([$eventId]);
+        $seats = $evtStmt->fetchColumn();
+        if ($seats === false || (int) $seats <= 0) {
+            $pdo->rollBack();
+            Response::json(409, ['success' => false, 'message' => 'No seats remaining for this event.']);
+        }
+        $pdo->prepare(
+            'INSERT INTO event_registrations (event_id, participant_name, email, phone, role_type) VALUES (?, ?, ?, ?, ?)'
+        )->execute([
+            $eventId,
+            Security::cleanText((string) $input['participantName'], 150),
+            strtolower(Security::cleanText((string) $input['email'], 190)),
+            Security::cleanText((string) ($input['phone'] ?? ''), 25),
+            Security::cleanText((string) ($input['roleType'] ?? 'Participant'), 60),
+        ]);
+        $pdo->prepare('UPDATE events SET seats_available = seats_available - 1 WHERE id = ?')->execute([$eventId]);
+        $pdo->commit();
+        Response::json(201, ['success' => true, 'message' => 'Registration confirmed! Your seat has been reserved.']);
+    } catch (\Throwable) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Unable to register for event.']);
+    }
+}
+
+if ($action === 'award_nominate') {
+    $missing = validateRequiredFields($input, ['categoryId', 'nomineeName', 'email', 'citation']);
+    if ($missing) {
+        Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
+    $pdo->prepare(
+        'INSERT INTO award_nominations (category_id, nominee_name, email, citation, status) VALUES (?, ?, ?, ?, "nominated")'
+    )->execute([
+        (int) $input['categoryId'],
+        Security::cleanText((string) $input['nomineeName'], 150),
+        strtolower(Security::cleanText((string) $input['email'], 190)),
+        Security::cleanMultiline((string) $input['citation'], 2000),
+    ]);
+    Response::json(201, ['success' => true, 'message' => 'Award nomination submitted for Jury evaluation.']);
+}
+
+// --- Authenticated ERP API Endpoints ---
+$user = AuthMiddleware::requireUser($request);
+$userId = (int) $user['id'];
+
+if ($action === 'approve_admission') {
+    PermissionMiddleware::require($pdo, $user, 'admission.manage');
+    $appId = (int) ($input['applicationId'] ?? 0);
+    $stmt = $pdo->prepare('SELECT * FROM admission_applications WHERE id = ? LIMIT 1');
+    $stmt->execute([$appId]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        Response::json(404, ['success' => false, 'message' => 'Admission application not found.']);
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $regNo = 'YSERF/' . date('Y') . '/STU/' . str_pad((string) $appId, 4, '0', STR_PAD_LEFT);
+        $enrNo = 'YSF/' . date('y') . '/ENR/' . str_pad((string) $appId, 4, '0', STR_PAD_LEFT);
+
+        $courseStmt = $pdo->prepare('SELECT department_id FROM courses WHERE id = ?');
+        $courseStmt->execute([(int) $row['course_id']]);
+        $deptId = $courseStmt->fetchColumn() ?: null;
+
+        $pdo->prepare(
+            'INSERT INTO students (admission_id, registration_no, enrollment_no, full_name, father_name, mother_name, dob, email, phone, address, course_id, department_id, centre_name, workflow_step, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "YSERF Main Centre, Kanpur Nagar", 4, "active")'
+        )->execute([
+            $appId, $regNo, $enrNo, $row['applicant_name'], $row['guardian_name'], $row['mother_name'],
+            $row['date_of_birth'], $row['email'], $row['phone'], $row['address'], $row['course_id'], $deptId,
+        ]);
+        $studentId = (int) $pdo->lastInsertId();
+
+        $pdo->prepare('INSERT IGNORE INTO enrolments (student_id, course_id, status) VALUES (?, ?, "active")')
+            ->execute([$studentId, (int) $row['course_id']]);
+
+        $pdo->prepare('UPDATE admission_applications SET status = "approved", reviewed_by = ?, reviewed_at = NOW() WHERE id = ?')
+            ->execute([$userId, $appId]);
+
+        $idSerial = SerialAllocator::next($pdo, 'YSERF-IDC');
+        $pdo->prepare(
+            'INSERT INTO documents (student_id, document_type, serial_number, verification_token, holder_name, template_theme, status, issued_by)
+             VALUES (?, "Student ID Card", ?, ?, ?, "navy", "issued", ?)'
+        )->execute([$studentId, $idSerial, SerialAllocator::verificationToken(), $row['applicant_name'], $userId]);
+
+        AuditService::log($pdo, $userId, 'admission.approve', 'admission_application', $appId, ['status' => $row['status']], ['status' => 'approved', 'student_id' => $studentId], 'Approved and registered student');
+        $pdo->commit();
+        Response::json(200, ['success' => true, 'message' => "Approved! Registered as {$regNo} with ID Card {$idSerial}."]);
+    } catch (\Throwable $e) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Approval failed: ' . $e->getMessage()]);
+    }
+}
+
+if ($action === 'issue_document') {
+    PermissionMiddleware::require($pdo, $user, 'document.issue');
+    $docType = Security::cleanText((string) ($input['documentType'] ?? 'Course Completion Certificate'), 100);
+    $holder = Security::cleanText((string) ($input['holderName'] ?? ''), 150);
+    $theme = Security::cleanText((string) ($input['theme'] ?? 'gold'), 30);
+    $studentId = !empty($input['studentId']) ? (int) $input['studentId'] : null;
+
+    if ($holder === '') {
+        Response::json(422, ['success' => false, 'message' => 'Holder name is required.']);
+    }
+    if (stripos($docType, 'degree') !== false || stripos($docType, 'diploma') !== false) {
+        Response::json(403, ['success' => false, 'message' => 'Degree/Diploma issuance is strictly disabled until statutory authority is documented.']);
+    }
+
+    $prefixMap = [
+        'Student ID Card' => 'YSERF-IDC',
+        'Student Registration Certificate' => 'YSERF-REG',
+        'Examination Marksheet' => 'YSERF-MKS',
+        'FDP Certificate' => 'YSERF-FDP',
+        'Seminar Certificate' => 'YSERF-SEM',
+        'Publication Certificate' => 'YSERF-PUB',
+        'Internship Certificate' => 'YSERF-INT',
+        'Character Certificate' => 'YSERF-CHR',
+    ];
+    $prefix = $prefixMap[$docType] ?? 'YSERF-CRT';
+    $serial = SerialAllocator::next($pdo, $prefix);
+
+    $pdo->prepare(
+        'INSERT INTO documents (student_id, document_type, serial_number, verification_token, holder_name, template_theme, status, issued_by, approved_information)
+         VALUES (?, ?, ?, ?, ?, ?, "issued", ?, ?)'
+    )->execute([
+        $studentId,
+        $docType,
+        $serial,
+        SerialAllocator::verificationToken(),
+        $holder,
+        $theme,
+        $userId,
+        json_encode(['notes' => Security::cleanText((string) ($input['notes'] ?? ''), 255)], JSON_UNESCAPED_UNICODE),
+    ]);
+    AuditService::log($pdo, $userId, 'document.issue', 'document', (int) $pdo->lastInsertId(), null, ['serial' => $serial, 'type' => $docType], 'Issued via Document Studio');
+    Response::json(201, ['success' => true, 'serial' => $serial, 'message' => "Issued {$docType} ({$serial})."]);
+}
+
+if ($action === 'revoke_document') {
+    PermissionMiddleware::require($pdo, $user, 'document.issue');
+    $serial = strtoupper(Security::cleanText((string) ($input['serialNumber'] ?? ''), 80));
+    $reason = Security::cleanText((string) ($input['reason'] ?? 'Revoked by administration'), 255);
+    $pdo->prepare('UPDATE documents SET status = "revoked", revoked_at = NOW(), revoked_reason = ? WHERE serial_number = ?')
+        ->execute([$reason, $serial]);
+    AuditService::log($pdo, $userId, 'document.revoke', 'document', null, ['status' => 'issued'], ['status' => 'revoked', 'serial' => $serial], $reason);
+    Response::json(200, ['success' => true, 'message' => "Document {$serial} marked as revoked."]);
+}
+
+if ($action === 'approve_item') {
+    PermissionMiddleware::require($pdo, $user, 'approvals.manage');
+    $id = (int) ($input['approvalId'] ?? 0);
+    $decision = ($input['decision'] ?? '') === 'rejected' ? 'rejected' : 'approved';
+    $notes = Security::cleanText((string) ($input['notes'] ?? ''), 255);
+    $pdo->prepare('UPDATE approvals SET status = ?, decision_by = ?, decision_notes = ?, decided_at = NOW() WHERE id = ?')
+        ->execute([$decision, $userId, $notes, $id]);
+    AuditService::log($pdo, $userId, 'approval.' . $decision, 'approval', $id, null, ['decision' => $decision], $notes);
+    Response::json(200, ['success' => true, 'message' => "Approval #{$id} marked {$decision}."]);
+}
+
+Response::json(404, ['success' => false, 'message' => 'Unknown API action.']);

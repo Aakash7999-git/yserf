@@ -1,8 +1,8 @@
 # YSERF Project Audit
 
-Audit date: 11 December 2026
-Audit mode: Existing codebase discovery
-Git branch: `audit/restructure`
+Audit date: 11–12 December 2026
+Audit mode: Discovery + Post-Redesign Status (`redesign/platform-v2`)
+Legacy checkpoint commit: `9bb7f37` (`audit/restructure`)
 
 ## Existing architecture
 

@@ -45,4 +45,11 @@ final class Security
         $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value) ?? '';
         return mb_substr($value, 0, $maxLength);
     }
+
+    public static function cleanMultiline(string $value, int $maxLength = 5000): string
+    {
+        $value = trim($value);
+        $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value) ?? '';
+        return mb_substr($value, 0, $maxLength);
+    }
 }
