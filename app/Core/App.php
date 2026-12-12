@@ -18,6 +18,10 @@ final class App
     private function __construct(string $baseDir)
     {
         $this->baseDir = rtrim($baseDir, '/\\');
+        $composerAutoload = $this->baseDir . '/vendor/autoload.php';
+        if (is_file($composerAutoload)) {
+            require_once $composerAutoload;
+        }
         Environment::load($this->baseDir . '/.env');
         $this->config = require $this->baseDir . '/config/app.php';
         Security::startSession();

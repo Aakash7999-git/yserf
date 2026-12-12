@@ -25,14 +25,28 @@ final class DashboardService
         $tasksStmt->execute([$userId, $slug]);
         $tasks = $tasksStmt->fetchAll();
 
-        $activityStmt = $pdo->query(
-            'SELECT a.action, a.entity_type, a.reason, a.created_at, u.name AS actor_name
-             FROM audit_logs a
-             LEFT JOIN users u ON u.id = a.user_id
-             ORDER BY a.created_at DESC
-             LIMIT 8'
-        );
-        $recentActivity = $activityStmt->fetchAll();
+        $isAuditGlobal = in_array($slug, ['super_admin', 'founder_trustee', 'board_trustee'], true);
+        if ($isAuditGlobal) {
+            $activityStmt = $pdo->query(
+                'SELECT a.action, a.entity_type, a.reason, a.created_at, u.name AS actor_name
+                 FROM audit_logs a
+                 LEFT JOIN users u ON u.id = a.user_id
+                 ORDER BY a.created_at DESC
+                 LIMIT 8'
+            );
+            $recentActivity = $activityStmt->fetchAll();
+        } else {
+            $activityStmt = $pdo->prepare(
+                'SELECT a.action, a.entity_type, a.reason, a.created_at, u.name AS actor_name
+                 FROM audit_logs a
+                 LEFT JOIN users u ON u.id = a.user_id
+                 WHERE a.user_id = ?
+                 ORDER BY a.created_at DESC
+                 LIMIT 8'
+            );
+            $activityStmt->execute([$userId]);
+            $recentActivity = $activityStmt->fetchAll();
+        }
 
         $stats = [];
         $quickActions = [];

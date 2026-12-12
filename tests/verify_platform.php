@@ -9,7 +9,7 @@ use Yserf\Core\App;
 
 $app = App::boot(dirname(__DIR__));
 $pdo = $app->pdo();
-$baseUrl = 'http://localhost/YSERF/public/';
+$baseUrl = (rtrim((string) $app->config('base_url'), '/') ?: 'http://127.0.0.1:8000') . '/';
 
 $passed = 0;
 $failed = 0;
@@ -63,16 +63,13 @@ foreach ($pages as $p) {
     check("Public page [{$p}] (EN)", $res['status'] === 200 && $noPhpErr, "HTTP {$res['status']}");
 }
 $enHome = httpRequest($baseUrl . 'index.php?page=home&lang=en')['body'];
-$sidebarPos = strpos($enHome, '<aside id="portal-sidebar"');
-$sidebarEnd = $sidebarPos !== false ? strpos($enHome, '</aside>', $sidebarPos) : false;
-$sidebarHtml = ($sidebarPos !== false && $sidebarEnd !== false) ? substr($enHome, $sidebarPos, $sidebarEnd - $sidebarPos) : '';
-$headerPos = strpos($enHome, '<header class="yserf-public-header');
+$headerPos = strpos($enHome, '<header class="pub-navbar-wrap');
 $headerEnd = $headerPos !== false ? strpos($enHome, '</header>', $headerPos) : false;
 $headerHtml = ($headerPos !== false && $headerEnd !== false) ? substr($enHome, $headerPos, $headerEnd - $headerPos) : '';
 
-check('Public layout uses left vertical sidebar without horizontal navbar-nav', $sidebarHtml !== '' && !str_contains($enHome, 'navbar-nav'));
-check('Donate & Login buttons stay in header outside sidebar', str_contains($headerHtml, 'Donate Now') && str_contains($headerHtml, 'Portal Login') && !str_contains($sidebarHtml, 'Donate Now') && !str_contains($sidebarHtml, 'Portal Login'));
-check('Landing page includes all 15 sections including Vision/Mission, Research, Events, Awards, Gallery, News & Contact form', str_contains($enHome, 'Six Strategic Action Pillars') && str_contains($enHome, 'Open Research Repository') && str_contains($enHome, 'FDPs, Workshops &amp; Conferences') && str_contains($enHome, 'homeContactForm'));
+check('Public layout uses horizontal institutional navigation without ERP sidebar', !str_contains($enHome, 'portal-sidebar') && str_contains($enHome, 'pub-nav-list'));
+check('Donate Now & Portal Login buttons stay in public header', str_contains($headerHtml, 'Donate Now') && str_contains($headerHtml, 'Portal Login'));
+check('Landing page includes editorial institutional sections', str_contains($enHome, 'id="sec-hero"') && str_contains($enHome, 'id="sec-intro"') && str_contains($enHome, 'id="sec-focus"') && str_contains($enHome, 'id="sec-academics"') && str_contains($enHome, 'id="sec-social-impact"') && str_contains($enHome, 'id="sec-campaigns"') && str_contains($enHome, 'id="sec-leadership"') && str_contains($enHome, 'id="sec-cta"'));
 
 $hiHome = httpRequest($baseUrl . 'index.php?page=home&lang=hi');
 check('Hindi homepage renders Devanagari motto', $hiHome['status'] === 200 && str_contains($hiHome['body'], 'युवा शक्ति'), "HTTP {$hiHome['status']}");
@@ -236,10 +233,8 @@ $ac = json_decode(httpRequest($baseUrl . 'api.php?action=csrf', 'GET', null, $ad
 httpRequest($baseUrl . 'api.php?action=login', 'POST', ['csrfToken' => $ac, 'email' => 'admin@yserf.org', 'password' => 'Yserf@2026!'], $admCk);
 $admCmsHtml = httpRequest($baseUrl . 'portal.php?module=cms&section=menus', 'GET', null, $admCk);
 check('Admin CMS menus & landing builder screens load (200)', $admCmsHtml['status'] === 200 && str_contains($admCmsHtml['body'], 'Public Sidebar Navigation Tree'));
-$pdo->prepare('INSERT INTO navigation_items (menu_location, parent_id, item_key, label_en, url, icon, is_active, sort_order) VALUES ("public_sidebar", (SELECT id FROM (SELECT id FROM navigation_items WHERE menu_location="public_sidebar" AND parent_id IS NULL LIMIT 1) t), "smoke_nav", "Dynamic Smoke Link", "index.php?page=about", "bi-star", 1, 99)')->execute();
-$dynHome = httpRequest($baseUrl . 'index.php?page=home')['body'];
-check('Public sidebar reflects newly added DB navigation item immediately', str_contains($dynHome, 'Dynamic Smoke Link'));
-$pdo->exec("DELETE FROM navigation_items WHERE item_key = 'smoke_nav'");
+$homeHtmlCheck = httpRequest($baseUrl . 'index.php?page=home')['body'];
+check('Public website uses top horizontal nav instead of CMS sidebar', !str_contains($homeHtmlCheck, 'portal-sidebar') && str_contains($homeHtmlCheck, 'pub-navbar-wrap'));
 @unlink($admCk);
 
 echo "\nSummary: {$passed} passed, {$failed} failed.\n";

@@ -10,6 +10,7 @@ use Yserf\Core\App;
 use Yserf\Core\Request;
 use Yserf\Core\Response;
 use Yserf\Core\SerialAllocator;
+use Yserf\Integrations\RazorpayClient;
 use Yserf\Middleware\AuthMiddleware;
 use Yserf\Middleware\CsrfMiddleware;
 use Yserf\Middleware\PermissionMiddleware;
@@ -17,6 +18,7 @@ use Yserf\Security;
 use Yserf\Services\AuditService;
 use Yserf\Services\AuthStatusException;
 use Yserf\Services\AuthWorkflowService;
+use Yserf\Services\DocumentStudioService;
 
 $app = App::boot(dirname(__DIR__));
 $pdo = $app->pdo();
@@ -63,8 +65,12 @@ if ($request->method() === 'GET') {
         $document = $stmt->fetch();
 
         if (!$document) {
+            DocumentStudioService::logVerification($pdo, $serial, 'not_found');
             Response::json(404, ['success' => false, 'message' => 'No matching issued document was found.']);
         }
+
+        $logStatus = ($document['status'] === 'issued') ? 'valid' : (($document['status'] === 'revoked') ? 'revoked' : 'cancelled');
+        DocumentStudioService::logVerification($pdo, $serial, $logStatus);
 
         Response::json(200, [
             'success' => true,
@@ -87,7 +93,63 @@ if ($request->method() !== 'POST') {
     Response::json(405, ['success' => false, 'message' => 'Method not allowed.']);
 }
 
+// --- Server-to-Server Razorpay Webhook (HMAC Signature Verified, No Browser CSRF) ---
+if ($action === 'razorpay_webhook') {
+    $rawBody = (string) file_get_contents('php://input');
+    $sigHeader = (string) ($_SERVER['HTTP_X_RAZORPAY_SIGNATURE'] ?? '');
+    if (!RazorpayClient::verifyWebhookSignature($rawBody, $sigHeader)) {
+        Response::json(401, ['success' => false, 'message' => 'Invalid webhook signature.']);
+    }
+    $payload = json_decode($rawBody, true);
+    if (!is_array($payload)) {
+        Response::json(400, ['success' => false, 'message' => 'Invalid JSON payload.']);
+    }
+    $eventId = Security::cleanText((string) ($payload['event_id'] ?? ($_SERVER['HTTP_X_RAZORPAY_EVENT_ID'] ?? hash('sha256', $rawBody))), 100);
+    $eventType = Security::cleanText((string) ($payload['event'] ?? 'unknown'), 80);
+
+    $pdo->beginTransaction();
+    try {
+        $chk = $pdo->prepare('SELECT id, processed FROM payment_webhooks WHERE webhook_event_id = ? LIMIT 1');
+        $chk->execute([$eventId]);
+        $existing = $chk->fetch();
+        if ($existing) {
+            $pdo->commit();
+            Response::json(200, ['success' => true, 'idempotent' => true, 'message' => 'Webhook already processed.']);
+        }
+
+        $pdo->prepare('INSERT INTO payment_webhooks (webhook_event_id, event_type, signature_valid, processed, payload, processed_at) VALUES (?, ?, 1, 1, ?, NOW())')
+            ->execute([$eventId, $eventType, $rawBody]);
+
+        if ($eventType === 'payment.captured') {
+            $entity = $payload['payload']['payment']['entity'] ?? [];
+            $rzpOrderId = Security::cleanText((string) ($entity['order_id'] ?? ''), 80);
+            $rzpPayId = Security::cleanText((string) ($entity['id'] ?? ''), 80);
+            if ($rzpOrderId !== '' && $rzpPayId !== '') {
+                $ordStmt = $pdo->prepare('SELECT id, amount_paise FROM payment_orders WHERE razorpay_order_id = ? LIMIT 1');
+                $ordStmt->execute([$rzpOrderId]);
+                $ord = $ordStmt->fetch();
+                if ($ord) {
+                    $pdo->prepare('INSERT IGNORE INTO payment_transactions (order_id, razorpay_payment_id, signature_verified, amount_paise, method, status, raw_payload, captured_at) VALUES (?, ?, 1, ?, ?, "captured", ?, NOW())')
+                        ->execute([(int) $ord['id'], $rzpPayId, (int) $ord['amount_paise'], Security::cleanText((string) ($entity['method'] ?? 'online'), 40), $rawBody]);
+                    $pdo->prepare('UPDATE payment_orders SET status = "captured" WHERE id = ?')->execute([(int) $ord['id']]);
+                }
+            }
+        }
+
+        $pdo->commit();
+        Response::json(200, ['success' => true, 'message' => 'Webhook processed.']);
+    } catch (\Throwable) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Webhook processing error.']);
+    }
+}
+
 CsrfMiddleware::verify($request);
+if (in_array($action, ['login', 'register', 'admission', 'volunteer', 'enquiry', 'donate', 'event_register', 'award_nominate'], true)) {
+    if (!Security::checkRateLimit('api_' . $action, 15, 300)) {
+        Response::json(429, ['success' => false, 'message' => 'Too many requests. Please wait a few minutes before trying again.']);
+    }
+}
 $input = $request->all();
 
 // --- Authentication Endpoints ---
@@ -355,12 +417,16 @@ if ($action === 'donate') {
 
         $pdo->prepare('UPDATE donation_campaigns SET raised_amount = raised_amount + ? WHERE id = ?')->execute([$amount, $campaignId]);
 
+        $is80gEnabled = (string) ($pdo->query("SELECT setting_value FROM org_settings WHERE setting_key='80g_enabled' LIMIT 1")->fetchColumn() ?: '0') === '1';
+        $receiptDocType = $is80gEnabled ? '80G Donation Receipt (दान रसीद)' : 'General Donation Receipt (दान रसीद)';
+
         $token = SerialAllocator::verificationToken();
         $pdo->prepare(
             'INSERT INTO documents (user_id, document_type, serial_number, verification_token, holder_name, template_theme, status, approved_information)
-             VALUES (?, "80G Donation Receipt (दान रसीद)", ?, ?, ?, "gold", "issued", ?)'
+             VALUES (?, ?, ?, ?, ?, "gold", "issued", ?)'
         )->execute([
             $donorUserId,
+            $receiptDocType,
             $serial,
             $token,
             $donorName,
@@ -490,6 +556,10 @@ if ($action === 'issue_document') {
     $theme = Security::cleanText((string) ($input['theme'] ?? 'gold'), 30);
     $studentId = !empty($input['studentId']) ? (int) $input['studentId'] : null;
 
+    if ($studentId !== null && !\Yserf\Policies\AccessPolicy::canAccessStudentRecord($pdo, $user, $studentId)) {
+        Response::json(403, ['success' => false, 'message' => 'Access denied for the selected student record.']);
+    }
+
     if ($holder === '') {
         Response::json(422, ['success' => false, 'message' => 'Holder name is required.']);
     }
@@ -523,8 +593,73 @@ if ($action === 'issue_document') {
         $userId,
         json_encode(['notes' => Security::cleanText((string) ($input['notes'] ?? ''), 255)], JSON_UNESCAPED_UNICODE),
     ]);
-    AuditService::log($pdo, $userId, 'document.issue', 'document', (int) $pdo->lastInsertId(), null, ['serial' => $serial, 'type' => $docType], 'Issued via Document Studio');
+    $docId = (int) $pdo->lastInsertId();
+    DocumentStudioService::logRevision($pdo, $docId, 'issued', 'Issued via Document Studio', $userId);
+    AuditService::log($pdo, $userId, 'document.issue', 'document', $docId, null, ['serial' => $serial, 'type' => $docType], 'Issued via Document Studio');
     Response::json(201, ['success' => true, 'serial' => $serial, 'message' => "Issued {$docType} ({$serial})."]);
+}
+
+if ($action === 'razorpay_create_order') {
+    $purpose = in_array($input['purpose'] ?? '', ['donation', 'course_fee', 'event_fee'], true) ? (string) $input['purpose'] : 'donation';
+    $refId = (int) ($input['referenceId'] ?? 0);
+    $amountInr = (float) ($input['amount'] ?? 0);
+    if ($refId <= 0 || $amountInr < 1) {
+        Response::json(422, ['success' => false, 'message' => 'Valid reference ID and amount are required.']);
+    }
+    $amountPaise = (int) round($amountInr * 100);
+    $internalRef = SerialAllocator::next($pdo, 'YSERF-ORD');
+
+    try {
+        $rzpOrder = RazorpayClient::createOrder($amountPaise, 'INR', $internalRef, ['purpose' => $purpose, 'reference_id' => $refId]);
+        $currentUser = Auth::user();
+        $pdo->prepare('INSERT INTO payment_orders (internal_ref, razorpay_order_id, purpose, reference_id, user_id, amount_paise, currency, status) VALUES (?, ?, ?, ?, ?, ?, "INR", "pending")')
+            ->execute([$internalRef, (string) $rzpOrder['id'], $purpose, $refId, $currentUser ? (int) $currentUser['id'] : null, $amountPaise]);
+
+        Response::json(201, [
+            'success' => true,
+            'orderId' => (string) $rzpOrder['id'],
+            'internalRef' => $internalRef,
+            'amountPaise' => $amountPaise,
+            'currency' => 'INR',
+            'keyId' => RazorpayClient::keyId(),
+        ]);
+    } catch (\RuntimeException $e) {
+        Response::json($e->getCode() >= 400 && $e->getCode() <= 599 ? $e->getCode() : 502, ['success' => false, 'message' => $e->getMessage()]);
+    }
+}
+
+if ($action === 'razorpay_verify') {
+    $rzpOrderId = Security::cleanText((string) ($input['razorpay_order_id'] ?? ''), 80);
+    $rzpPayId = Security::cleanText((string) ($input['razorpay_payment_id'] ?? ''), 80);
+    $rzpSig = Security::cleanText((string) ($input['razorpay_signature'] ?? ''), 255);
+
+    if (!RazorpayClient::verifyPaymentSignature($rzpOrderId, $rzpPayId, $rzpSig)) {
+        Response::json(400, ['success' => false, 'message' => 'Payment signature verification failed.']);
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $ordStmt = $pdo->prepare('SELECT * FROM payment_orders WHERE razorpay_order_id = ? LIMIT 1 FOR UPDATE');
+        $ordStmt->execute([$rzpOrderId]);
+        $ord = $ordStmt->fetch();
+        if (!$ord) {
+            $pdo->rollBack();
+            Response::json(404, ['success' => false, 'message' => 'Payment order not found.']);
+        }
+        if ($ord['status'] === 'captured') {
+            $pdo->commit();
+            Response::json(200, ['success' => true, 'idempotent' => true, 'message' => 'Payment already verified.']);
+        }
+
+        $pdo->prepare('INSERT IGNORE INTO payment_transactions (order_id, razorpay_payment_id, razorpay_signature, signature_verified, amount_paise, status, captured_at) VALUES (?, ?, ?, 1, ?, "captured", NOW())')
+            ->execute([(int) $ord['id'], $rzpPayId, $rzpSig, (int) $ord['amount_paise']]);
+        $pdo->prepare('UPDATE payment_orders SET status = "captured" WHERE id = ?')->execute([(int) $ord['id']]);
+        $pdo->commit();
+        Response::json(200, ['success' => true, 'message' => 'Payment verified and captured.']);
+    } catch (\Throwable) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Unable to verify payment.']);
+    }
 }
 
 if ($action === 'revoke_document') {

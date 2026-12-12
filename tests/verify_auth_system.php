@@ -10,7 +10,7 @@ use Yserf\Core\App;
 $app = App::boot(dirname(__DIR__));
 $pdo = $app->pdo();
 
-$baseUrl = 'http://localhost/YSERF/public';
+$baseUrl = rtrim((string) $app->config('base_url'), '/') ?: 'http://127.0.0.1:8000';
 $passed = 0;
 $failed = 0;
 $cleanupEmails = [];
@@ -361,7 +361,7 @@ try {
     ], $pubCookie);
     testAssert($pubLogin['status'] === 200, 'Verified Public User logs in');
     $pubPortal = httpReq("{$baseUrl}/portal.php", 'GET', null, $pubCookie);
-    testAssert($pubPortal['status'] === 200 && str_contains($pubPortal['body'], 'Community Member Workspace'), 'Public User loads dedicated dashboard');
+    testAssert($pubPortal['status'] === 302 && str_contains($pubPortal['redirect'], 'index.php'), 'Public User is redirected to public website instead of ERP dashboard', "HTTP {$pubPortal['status']}");
 
     // 6. Multi-Role Workspace Selection (`hod@yserf.org`)
     $hodCookie = $cookieDir . '/hod.txt';

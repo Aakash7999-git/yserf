@@ -34,6 +34,9 @@ final class PortalController
         if (!empty($user['needs_role_selection'])) {
             Response::redirect($app->url('workspace.php'));
         }
+        if (($user['role_slug'] ?? '') === 'public_user') {
+            Response::redirect($app->url('index.php'));
+        }
 
         $module = preg_replace('/[^a-z0-9_-]/', '', strtolower((string) $request->query('module', 'dashboard'))) ?: 'dashboard';
         $section = preg_replace('/[^a-z0-9_-]/', '', strtolower((string) $request->query('section', 'home'))) ?: 'home';
@@ -129,6 +132,9 @@ final class PortalController
                     throw new \RuntimeException('Permission denied.');
                 }
                 $stuId = (int) $request->input('student_id', 0);
+                if (!\Yserf\Policies\AccessPolicy::canAccessStudentRecord($pdo, $user, $stuId)) {
+                    throw new \RuntimeException('Access denied for this student record.');
+                }
                 $status = in_array($request->input('status'), ['present', 'absent', 'late'], true) ? (string) $request->input('status') : 'present';
                 $date = Security::cleanText((string) ($request->input('attendance_date') ?: date('Y-m-d')), 10);
                 $pdo->prepare(
@@ -145,6 +151,9 @@ final class PortalController
                     throw new \RuntimeException('Permission denied.');
                 }
                 $stuId = (int) $request->input('student_id', 0);
+                if (!\Yserf\Policies\AccessPolicy::canAccessStudentRecord($pdo, $user, $stuId)) {
+                    throw new \RuntimeException('Access denied for this student record.');
+                }
                 $t = min(100, max(0, (float) $request->input('theory_marks', 0)));
                 $l = min(100, max(0, (float) $request->input('lab_marks', 0)));
                 $f = min(100, max(0, (float) $request->input('field_marks', 0)));
@@ -164,12 +173,20 @@ final class PortalController
                     throw new \RuntimeException('Permission denied.');
                 }
                 $stuId = (int) $request->input('student_id', 0);
+                if (!\Yserf\Policies\AccessPolicy::canAccessStudentRecord($pdo, $user, $stuId)) {
+                    throw new \RuntimeException('Access denied for this student record.');
+                }
                 $amt = (float) $request->input('amount', 0);
+                if ($amt <= 0) {
+                    throw new \RuntimeException('Fee amount must be greater than zero.');
+                }
                 $mode = Security::cleanText((string) $request->input('payment_mode', 'UPI'), 40);
                 $receipt = SerialAllocator::next($pdo, 'YSERF-FEE');
                 $pdo->prepare('INSERT INTO fee_payments (receipt_no, student_id, amount, payment_mode, status, collected_by) VALUES (?, ?, ?, ?, "paid", ?)')
                     ->execute([$receipt, $stuId, $amt, $mode, $uid]);
-                $stuName = (string) $pdo->query("SELECT full_name FROM students WHERE id = {$stuId}")->fetchColumn();
+                $stuNameStmt = $pdo->prepare('SELECT full_name FROM students WHERE id = ? LIMIT 1');
+                $stuNameStmt->execute([$stuId]);
+                $stuName = (string) $stuNameStmt->fetchColumn();
                 $pdo->prepare('INSERT INTO documents (student_id, document_type, serial_number, verification_token, holder_name, template_theme, status, issued_by) VALUES (?, "Fee Receipt", ?, ?, ?, "emerald", "issued", ?)')
                     ->execute([$stuId, $receipt, SerialAllocator::verificationToken(), $stuName ?: 'Student', $uid]);
                 AuditService::log($pdo, $uid, 'fee.collect', 'fee_payment', $stuId, null, ['receipt' => $receipt, 'amount' => $amt]);
@@ -593,14 +610,44 @@ final class PortalController
                     $students = $pdo->query($stuSql . ' ORDER BY s.id DESC')->fetchAll();
                 }
 
+                if ($isStudent) {
+                    $appStmt = $pdo->prepare('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id WHERE LOWER(a.email) = LOWER(?) ORDER BY a.submitted_at DESC');
+                    $appStmt->execute([$email]);
+                    $applications = $appStmt->fetchAll();
+
+                    $attStmt = $pdo->prepare('SELECT ar.*, s.full_name, s.registration_no FROM attendance_records ar INNER JOIN students s ON s.id = ar.student_id WHERE (s.user_id = ? OR LOWER(s.email) = LOWER(?)) ORDER BY ar.attendance_date DESC LIMIT 50');
+                    $attStmt->execute([$uid, $email]);
+                    $attendance = $attStmt->fetchAll();
+
+                    $resStmt = $pdo->prepare('SELECT r.*, s.full_name, s.registration_no, c.title_en AS course_title FROM results r INNER JOIN students s ON s.id = r.student_id LEFT JOIN courses c ON c.id = s.course_id WHERE (s.user_id = ? OR LOWER(s.email) = LOWER(?)) AND r.published_at IS NOT NULL ORDER BY r.id DESC');
+                    $resStmt->execute([$uid, $email]);
+                    $results = $resStmt->fetchAll();
+                } elseif ($slug === 'department_head' && $deptId) {
+                    $appStmt = $pdo->prepare('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id WHERE c.department_id = ? ORDER BY a.submitted_at DESC');
+                    $appStmt->execute([(int) $deptId]);
+                    $applications = $appStmt->fetchAll();
+
+                    $attStmt = $pdo->prepare('SELECT ar.*, s.full_name, s.registration_no FROM attendance_records ar INNER JOIN students s ON s.id = ar.student_id WHERE s.department_id = ? ORDER BY ar.attendance_date DESC LIMIT 50');
+                    $attStmt->execute([(int) $deptId]);
+                    $attendance = $attStmt->fetchAll();
+
+                    $resStmt = $pdo->prepare('SELECT r.*, s.full_name, s.registration_no, c.title_en AS course_title FROM results r INNER JOIN students s ON s.id = r.student_id LEFT JOIN courses c ON c.id = s.course_id WHERE s.department_id = ? ORDER BY r.id DESC');
+                    $resStmt->execute([(int) $deptId]);
+                    $results = $resStmt->fetchAll();
+                } else {
+                    $applications = $pdo->query('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id ORDER BY a.submitted_at DESC')->fetchAll();
+                    $attendance = $pdo->query('SELECT ar.*, s.full_name, s.registration_no FROM attendance_records ar INNER JOIN students s ON s.id = ar.student_id ORDER BY ar.attendance_date DESC LIMIT 50')->fetchAll();
+                    $results = $pdo->query('SELECT r.*, s.full_name, s.registration_no, c.title_en AS course_title FROM results r INNER JOIN students s ON s.id = r.student_id LEFT JOIN courses c ON c.id = s.course_id ORDER BY r.id DESC')->fetchAll();
+                }
+
                 return [
                     'title' => 'Academic Management — ' . ucfirst(str_replace('-', ' ', $section)),
                     'courses' => $pdo->query('SELECT c.*, d.name_en AS dept_name FROM courses c LEFT JOIN departments d ON d.id = c.department_id ORDER BY c.code ASC')->fetchAll(),
                     'batches' => $pdo->query('SELECT b.*, c.title_en AS course_title FROM batches b LEFT JOIN courses c ON c.id = b.course_id')->fetchAll(),
-                    'applications' => $pdo->query('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id ORDER BY a.submitted_at DESC')->fetchAll(),
+                    'applications' => $applications,
                     'students' => $students,
-                    'attendance' => $pdo->query('SELECT ar.*, s.full_name, s.registration_no FROM attendance_records ar INNER JOIN students s ON s.id = ar.student_id ORDER BY ar.attendance_date DESC LIMIT 50')->fetchAll(),
-                    'results' => $pdo->query('SELECT r.*, s.full_name, s.registration_no, c.title_en AS course_title FROM results r INNER JOIN students s ON s.id = r.student_id LEFT JOIN courses c ON c.id = s.course_id ORDER BY r.id DESC')->fetchAll(),
+                    'attendance' => $attendance,
+                    'results' => $results,
                 ];
 
             case 'fees':
@@ -630,6 +677,22 @@ final class PortalController
                 ];
 
             case 'volunteers':
+                if ($slug === 'volunteer') {
+                    $volStmt = $pdo->prepare('SELECT * FROM volunteers WHERE user_id = ? OR LOWER(email) = LOWER(?) ORDER BY id DESC');
+                    $volStmt->execute([$uid, $email]);
+                    $vols = $volStmt->fetchAll();
+
+                    $assStmt = $pdo->prepare('SELECT va.*, v.full_name, p.title_en AS project_title FROM volunteer_assignments va INNER JOIN volunteers v ON v.id = va.volunteer_id INNER JOIN ngo_projects p ON p.id = va.project_id WHERE v.user_id = ? OR LOWER(v.email) = LOWER(?)');
+                    $assStmt->execute([$uid, $email]);
+                    $assigns = $assStmt->fetchAll();
+
+                    return [
+                        'title' => 'Volunteer Workspace',
+                        'applications' => [],
+                        'volunteers' => $vols,
+                        'assignments' => $assigns,
+                    ];
+                }
                 return [
                     'title' => 'Volunteer Management',
                     'applications' => $pdo->query('SELECT * FROM volunteer_applications ORDER BY submitted_at DESC')->fetchAll(),
@@ -638,9 +701,16 @@ final class PortalController
                 ];
 
             case 'research':
+                if ($slug === 'researcher') {
+                    $resSubStmt = $pdo->prepare('SELECT * FROM research_submissions WHERE user_id = ? OR LOWER(author_email) = LOWER(?) ORDER BY submitted_at DESC');
+                    $resSubStmt->execute([$uid, $email]);
+                    $subs = $resSubStmt->fetchAll();
+                } else {
+                    $subs = $pdo->query('SELECT * FROM research_submissions ORDER BY submitted_at DESC')->fetchAll();
+                }
                 return [
                     'title' => 'Research & Publications',
-                    'submissions' => $pdo->query('SELECT * FROM research_submissions ORDER BY submitted_at DESC')->fetchAll(),
+                    'submissions' => $subs,
                 ];
 
             case 'events':
@@ -682,7 +752,7 @@ final class PortalController
                     $dons = $pdo->query('SELECT d.*, c.title_en AS campaign_title FROM donations d LEFT JOIN donation_campaigns c ON c.id = d.campaign_id ORDER BY d.donated_at DESC')->fetchAll();
                 }
                 return [
-                    'title' => 'Donations & 80G Receipts',
+                    'title' => 'Donations & Receipts',
                     'campaigns' => $pdo->query('SELECT * FROM donation_campaigns')->fetchAll(),
                     'donations' => $dons,
                 ];
