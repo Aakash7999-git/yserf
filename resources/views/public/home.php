@@ -6,520 +6,385 @@ use Yserf\Core\View;
 
 $app = App::get();
 $isHi = Translator::isHindi();
-$homeSections = $homeSections ?? [];
-$orgSettings = $orgSettings ?? [];
-$regOffice = $orgSettings['reg_office'] ?? 'Village Bawan, Post Koriyan, Tehsil Ghatampur, Kanpur Nagar, Uttar Pradesh';
-$contactEmail = $orgSettings['contact_email'] ?? 'info@yserf.org';
-$contactPhone = $orgSettings['contact_phone'] ?? '+91 98390 00001';
-$statutoryStatus = $orgSettings['statutory_status'] ?? 'TBC';
-?>
-<?php foreach ($homeSections as $sec):
-  $key = (string) $sec['section_key'];
-  $badge = Translator::bi((string) ($sec['badge_en'] ?? ''), $sec['badge_hi'] ?? null);
-  $title = Translator::bi((string) ($sec['title_en'] ?? ''), $sec['title_hi'] ?? null);
-  $subtitle = Translator::bi((string) ($sec['subtitle_en'] ?? ''), $sec['subtitle_hi'] ?? null);
-  $body = Translator::bi((string) ($sec['body_en'] ?? ''), $sec['body_hi'] ?? null);
-  $cta1Text = Translator::bi((string) ($sec['cta_primary_text_en'] ?? ''), $sec['cta_primary_text_hi'] ?? null);
-  $cta1Url = (string) ($sec['cta_primary_url'] ?? 'index.php');
-  $cta2Text = Translator::bi((string) ($sec['cta_secondary_text_en'] ?? ''), $sec['cta_secondary_text_hi'] ?? null);
-  $cta2Url = (string) ($sec['cta_secondary_url'] ?? 'index.php');
-  $imgPath = (string) ($sec['image_path'] ?? '');
+$langSuffix = $isHi ? '&lang=hi' : '';
+
+$focusAreas = [
+    [
+        'title' => $isHi ? 'शिक्षा एवं कौशल विकास' : 'Education & Skill Development',
+        'desc' => $isHi ? 'व्यावसायिक प्रशिक्षण और प्रमाणित पाठ्यक्रमों के माध्यम से युवाओं को रोजगारोन्मुखी बनाना।' : 'Certified vocational, digital, and academic programmes preparing learners for meaningful careers.',
+        'img' => 'assets/images/courses/skill-workshop.webp',
+        'url' => 'index.php?page=courses' . $langSuffix,
+    ],
+    [
+        'title' => $isHi ? 'अनुसंधान एवं नवाचार' : 'Research & Innovation',
+        'desc' => $isHi ? 'बहु-विषयक शोध प्रकाशन, संकाय विकास और शैक्षणिक सहयोग।' : 'Peer-reviewed publications, faculty development, and applied policy research.',
+        'img' => 'assets/images/research/research-lab.webp',
+        'url' => 'index.php?page=research' . $langSuffix,
+    ],
+    [
+        'title' => $isHi ? 'समाज कल्याण एवं स्वास्थ्य' : 'Social Welfare & Health',
+        'desc' => $isHi ? 'वंचित समुदायों के लिए स्वास्थ्य शिविर, पोषण और कल्याणकारी पहल।' : 'Grassroots healthcare camps, nutrition awareness, and direct family welfare support.',
+        'img' => 'assets/images/ngo/community-health.webp',
+        'url' => 'index.php?page=ngo' . $langSuffix,
+    ],
+    [
+        'title' => $isHi ? 'ग्रामीण एवं युवा सशक्तिकरण' : 'Rural & Youth Empowerment',
+        'desc' => $isHi ? 'सामुदायिक साक्षरता, स्वयंसेवा और स्थानीय नेतृत्व का विकास।' : 'Rural literacy hubs, environmental stewardship, and structured youth fellowships.',
+        'img' => 'assets/images/volunteers/volunteer-hub.webp',
+        'url' => 'index.php?page=events' . $langSuffix,
+    ],
+];
 ?>
 
-<?php if ($key === 'hero'): ?>
-  <section class="yserf-hero py-4 py-lg-5" id="sec-hero">
-    <img src="<?= View::e($app->url($imgPath ?: 'assets/images/hero/education-banner.webp')) ?>" alt="<?= View::e($title) ?>" class="yserf-hero-bg hero-animate-bg">
-    <div class="yserf-hero-overlay"></div>
-    <div class="container-fluid px-3 px-lg-4 yserf-hero-content py-3 py-lg-4">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-7">
-          <?php if ($badge !== ''): ?>
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-25 text-warning small fw-semibold mb-3 hero-fade-1">
-              <span class="rounded-circle bg-success d-inline-block flex-shrink-0" style="width:8px;height:8px;"></span>
-              <span><?= View::e($badge) ?></span>
-            </div>
-          <?php endif; ?>
-          <h1 class="fw-bolder mb-3 hero-fade-2"><?= View::e($title) ?></h1>
-          <p class="lead text-light opacity-90 mb-4 hero-fade-3" style="font-size: clamp(0.95rem, 1.3vw, 1.15rem);"><?= View::e($body) ?></p>
-          <div class="d-flex flex-wrap gap-2 hero-fade-3">
-            <?php if ($cta1Text !== ''): ?>
-              <a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-gold">
-                <i class="bi bi-compass"></i><span><?= View::e($cta1Text) ?> (<?= (int) $stats['courses'] ?>)</span>
-              </a>
-            <?php endif; ?>
-            <?php if ($cta2Text !== ''): ?>
-              <a href="<?= View::e($app->url($cta2Url)) ?>" class="btn btn-light fw-bold">
-                <i class="bi bi-pencil-square"></i><span><?= View::e($cta2Text) ?></span>
-              </a>
-            <?php endif; ?>
-            <a href="<?= View::e($app->url('index.php?page=about')) ?>" class="btn btn-outline-light fw-semibold">
-              <span><?= View::e(Translator::get('cta_learn_more')) ?></span>
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-5">
-          <div class="row g-3">
-            <div class="col-6"><div class="hero-stat-card h-100"><div class="small text-light opacity-75"><?= $isHi ? 'पंजीकृत विद्यार्थी' : 'Enrolled Students' ?></div><div class="fs-2 fw-bolder text-white mt-1" data-counter="<?= (int) $stats['students'] ?>"><?= (int) $stats['students'] ?></div><div class="small text-warning mt-1"><i class="bi bi-person-vcard me-1"></i>QR Verified ERP</div></div></div>
-            <div class="col-6"><div class="hero-stat-card h-100"><div class="small text-light opacity-75"><?= $isHi ? 'सक्रिय पाठ्यक्रम' : 'Courses & Programs' ?></div><div class="fs-2 fw-bolder text-white mt-1" data-counter="<?= (int) $stats['courses'] ?>"><?= (int) $stats['courses'] ?></div><div class="small text-info mt-1"><i class="bi bi-book me-1"></i>8 Specialised Tracks</div></div></div>
-            <div class="col-6"><div class="hero-stat-card h-100"><div class="small text-light opacity-75"><?= $isHi ? 'जारी दस्तावेज़' : 'Issued Certificates' ?></div><div class="fs-2 fw-bolder text-white mt-1" data-counter="<?= (int) $stats['documents'] ?>"><?= (int) $stats['documents'] ?></div><div class="small text-success mt-1"><i class="bi bi-patch-check me-1"></i>Registry Verified</div></div></div>
-            <div class="col-6"><div class="hero-stat-card h-100"><div class="small text-light opacity-75"><?= $isHi ? 'सत्यापित दान राशि' : 'Verified Donations' ?></div><div class="fs-2 fw-bolder text-white mt-1" data-counter="<?= (int) round($stats['donations']) ?>" data-prefix="₹">₹<?= number_format((float) $stats['donations']) ?></div><div class="small text-warning mt-1"><i class="bi bi-receipt me-1"></i>80G Receipt Ledger</div></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <?php if (!empty($announcements)): ?>
-    <section class="bg-white border-bottom py-2.5 px-3 px-lg-4">
-      <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex align-items-center gap-2 small min-w-0">
-          <span class="badge bg-yserf-navy text-yserf-gold flex-shrink-0"><i class="bi bi-megaphone-fill me-1"></i><?= $isHi ? 'सूचना' : 'Notice' ?></span>
-          <span class="fw-semibold text-dark"><?= View::e(Translator::bi($announcements[0]['title_en'], $announcements[0]['title_hi'])) ?></span>
-        </div>
-        <a href="<?= View::e($app->url('index.php?page=verify')) ?>" class="small fw-bold text-decoration-none text-yserf-navy flex-shrink-0">
-          <?= $isHi ? 'दस्तावेज़ सत्यापित करें' : 'Verify Serial / QR' ?> <i class="bi bi-arrow-right"></i>
+<!-- 1. Editorial Hero -->
+<section class="pub-hero" id="sec-hero">
+  <img src="<?= View::e($app->url('assets/images/hero/education-banner.webp')) ?>" alt="YSERF learners and institutional campus" class="pub-hero-bg">
+  <div class="pub-hero-overlay"></div>
+  <div class="container pub-hero-content">
+    <div style="max-width: 720px;">
+      <h1 class="pub-h1 text-white mb-3">
+        <?= $isHi ? 'युवाओं का सशक्तिकरण। ज्ञान का विस्तार। समुदायों का रूपांतरण।' : 'Empowering Youth. Advancing Knowledge. Transforming Communities.' ?>
+      </h1>
+      <p class="lead text-light opacity-90 mb-4" style="font-size: 1.12rem; line-height: 1.7;">
+        <?= $isHi
+            ? 'एक सशक्त और समावेशी समाज के लिए शिक्षा, अनुसंधान, नवाचार और सार्थक सामाजिक प्रभाव के माध्यम से अवसरों का निर्माण।'
+            : 'Building opportunities through education, research, innovation and meaningful social impact for a stronger and more inclusive society.' ?>
+      </p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#sec-focus" class="btn-pub-gold">
+          <?= $isHi ? 'हमारी पहल देखें' : 'Explore Initiatives' ?>
+        </a>
+        <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn btn-outline-light px-4 py-2" style="border-radius:4px;font-weight:600;font-size:0.9rem;">
+          <?= $isHi ? 'हमारे मिशन का समर्थन करें' : 'Support Our Mission' ?>
         </a>
       </div>
-    </section>
-  <?php endif; ?>
+    </div>
+  </div>
+</section>
 
-<?php elseif ($key === 'about'): ?>
-  <section class="py-5 bg-white border-bottom" id="sec-about">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-5">
-          <div class="yserf-card border-0 shadow">
-            <div class="yserf-card-img-wrap" style="aspect-ratio: 4/3;">
-              <img src="<?= View::e($app->url($imgPath ?: 'assets/images/about/foundation-library.webp')) ?>" alt="<?= View::e($title) ?>" loading="lazy">
+<!-- 2. Introduction (Two-Column Editorial Layout) -->
+<section class="pub-section" id="sec-intro">
+  <div class="container reveal">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <span class="pub-kicker"><?= $isHi ? 'संस्थान परिचय' : 'About YSERF' ?></span>
+        <h2 class="pub-h2 mb-3">
+          <?= $isHi ? 'शिक्षा, अनुसंधान और जनसेवा का एकीकृत दृष्टिकोण' : 'Integrating education, research, and community responsibility' ?>
+        </h2>
+        <p class="pub-lead mb-4">
+          <?= $isHi
+              ? 'युवा शक्ति शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन (YSERF) युवाओं को गुणवत्तापूर्ण शिक्षा, कौशल प्रशिक्षण और जमीनी सामाजिक पहलों से जोड़ने के लिए समर्पित एक संस्था है।'
+              : 'Yuva Shakti Education, Research & Social Welfare Foundation (YSERF) unites vocational and academic education, multidisciplinary research, and grassroots welfare under one accountable institutional framework.' ?>
+        </p>
+        <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix)) ?>" class="pub-link-arrow">
+          <span><?= $isHi ? 'संस्थान के बारे में और जानें' : 'Learn more about YSERF' ?></span>
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <div class="pub-photo-frame" style="aspect-ratio: 4/3;">
+          <img src="<?= View::e($app->url('assets/images/about/foundation-library.webp')) ?>" alt="YSERF Institutional Library" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Verified Institutional Statistics Strip -->
+<section class="pub-stats-strip" id="sec-impact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg">
+        <div class="pub-stat-item">
+          <div class="pub-stat-num"><?= (int) $stats['departments'] ?></div>
+          <div class="pub-stat-label"><?= $isHi ? 'सक्रिय विभाग' : 'Departments' ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="pub-stat-item">
+          <div class="pub-stat-num"><?= count($institutions) ?></div>
+          <div class="pub-stat-label"><?= $isHi ? 'संस्थान एवं प्रभाग' : 'Institutions & Wings' ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg">
+        <div class="pub-stat-item">
+          <div class="pub-stat-num"><?= (int) $stats['courses'] ?></div>
+          <div class="pub-stat-label"><?= $isHi ? 'पाठ्यक्रम एवं कार्यक्रम' : 'Courses & Programmes' ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-6 col-lg">
+        <div class="pub-stat-item">
+          <div class="pub-stat-num"><?= (int) $stats['research'] ?></div>
+          <div class="pub-stat-label"><?= $isHi ? 'अनुसंधान पहल' : 'Research Initiatives' ?></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg">
+        <div class="pub-stat-item">
+          <div class="pub-stat-num"><?= (int) $stats['projects'] ?></div>
+          <div class="pub-stat-label"><?= $isHi ? 'सामुदायिक परियोजनाएँ' : 'Community Projects' ?></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Focus Areas (4 Prominent Image-Led Initiatives) -->
+<section class="pub-section" id="sec-focus">
+  <div class="container reveal">
+    <div class="mb-5" style="max-width: 640px;">
+      <span class="pub-kicker"><?= $isHi ? 'प्रमुख कार्य क्षेत्र' : 'Our Mandate' ?></span>
+      <h2 class="pub-h2 mb-2"><?= $isHi ? 'हमारे चार प्रमुख कार्य क्षेत्र' : 'Core areas of institutional focus' ?></h2>
+      <p class="pub-lead mb-0"><?= $isHi ? 'शिक्षा, शोध, स्वास्थ्य और सामुदायिक उत्थान के माध्यम से सतत विकास।' : 'Focused programmes addressing education, applied research, public health, and rural opportunity.' ?></p>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach ($focusAreas as $area): ?>
+        <div class="col-md-6">
+          <article class="d-flex flex-column h-100">
+            <div class="pub-photo-frame mb-3" style="aspect-ratio: 16/10;">
+              <img src="<?= View::e($app->url($area['img'])) ?>" alt="<?= View::e($area['title']) ?>" loading="lazy">
             </div>
-          </div>
-        </div>
-        <div class="col-lg-7">
-          <span class="section-eyebrow mb-2"><i class="bi bi-bank2"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-3"><?= View::e($title) ?></h2>
-          <p class="text-muted mb-2"><?= View::e($body) ?></p>
-          <?php if ($subtitle !== ''): ?><p class="small text-muted mb-3"><?= View::e($subtitle) ?></p><?php endif; ?>
-          <div class="p-3 rounded-3 bg-light border small mb-4">
-            <strong class="text-yserf-navy"><i class="bi bi-shield-check text-yserf-gold me-1"></i><?= $isHi ? 'वैधानिक स्थिति:' : 'Statutory Registry:' ?></strong>
-            <span class="text-muted"><?= View::e($statutoryStatus) ?></span>
-          </div>
-          <div class="d-flex flex-wrap gap-2">
-            <?php if ($cta1Text !== ''): ?>
-              <a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-primary btn-sm"><span><?= View::e($cta1Text) ?></span> <i class="bi bi-arrow-right"></i></a>
-            <?php endif; ?>
-            <?php if ($cta2Text !== ''): ?>
-              <a href="<?= View::e($app->url($cta2Url)) ?>" class="btn btn-outline-secondary btn-sm"><?= View::e($cta2Text) ?></a>
-            <?php endif; ?>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'vision_mission'): ?>
-  <section class="py-5" id="sec-vision">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="motto-banner p-3 p-md-4 text-center mb-4">
-        <div class="small fw-bold text-uppercase text-yserf-saffron mb-1"><?= View::e($badge) ?></div>
-        <div class="h5 fw-bold text-yserf-navy mb-1"><?= View::e($title) ?></div>
-        <div class="small fw-semibold text-muted"><?= View::e($subtitle) ?></div>
-      </div>
-      <div class="row g-4">
-        <?php foreach ($sec['items'] ?? [] as $card): ?>
-          <div class="col-md-4">
-            <div class="yserf-card p-4 h-100 d-flex flex-column">
-              <div class="kpi-icon tone-<?= View::e($card['tone'] ?: 'navy') ?> mb-3"><i class="bi <?= View::e($card['icon'] ?: 'bi-stars') ?>"></i></div>
-              <span class="section-eyebrow mb-1"><?= View::e(Translator::bi((string) $card['subtitle_en'], $card['subtitle_hi'])) ?></span>
-              <h4 class="fw-bold text-yserf-navy mb-2"><?= View::e(Translator::bi($card['title_en'], $card['title_hi'])) ?></h4>
-              <p class="small text-muted mb-0 mt-auto"><?= View::e(Translator::bi((string) $card['body_en'], $card['body_hi'])) ?></p>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'departments'): ?>
-  <section class="py-5 bg-white border-top border-bottom" id="sec-departments">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-diagram-3-fill"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <div class="d-flex flex-wrap gap-2">
-          <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-outline-primary btn-sm fw-semibold"><?= View::e($cta1Text) ?></a><?php endif; ?>
-          <?php if ($cta2Text !== ''): ?><a href="<?= View::e($app->url($cta2Url)) ?>" class="btn btn-yserf-primary btn-sm"><?= View::e($cta2Text) ?></a><?php endif; ?>
-        </div>
-      </div>
-      <div class="row g-4 mb-4">
-        <?php foreach (array_slice($departments, 0, 6) as $dept): ?>
-          <div class="col-md-6 col-xl-4">
-            <div class="yserf-card h-100 d-flex flex-column">
-              <div class="yserf-card-img-wrap">
-                <img src="<?= View::e($app->url($dept['image_path'] ?: 'assets/images/departments/education.webp')) ?>" alt="<?= View::e($dept['name_en']) ?>" loading="lazy">
-              </div>
-              <div class="p-4 flex-grow-1 d-flex flex-column">
-                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><?= View::e($dept['cluster_group']) ?></span>
-                  <small class="text-muted font-monospace"><?= View::e($dept['code']) ?></small>
-                </div>
-                <h5 class="fw-bold text-yserf-navy mb-1"><?= View::e(Translator::bi($dept['name_en'], $dept['name_hi'])) ?></h5>
-                <p class="small text-muted flex-grow-1 mb-3"><?= View::e($dept['summary_en']) ?></p>
-                <a href="<?= View::e($app->url('index.php?page=departments#dept-' . $dept['code'])) ?>" class="small fw-bold text-decoration-none text-yserf-navy">
-                  <?= $isHi ? 'विभाग देखें' : 'Explore Department' ?> <i class="bi bi-arrow-right"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-      <div class="row g-3">
-        <?php foreach ($institutions as $inst): ?>
-          <div class="col-sm-6 col-xl">
-            <a href="<?= View::e($app->url('index.php?page=institutions#' . $inst['pillar'])) ?>" class="yserf-card d-block p-3 text-decoration-none h-100">
-              <div class="small fw-bold text-yserf-saffron text-uppercase mb-1"><?= View::e($inst['pillar']) ?></div>
-              <div class="fw-bold text-yserf-navy small mb-1"><?= View::e(Translator::bi($inst['name_en'], $inst['name_hi'])) ?></div>
-              <div class="text-muted" style="font-size:0.78rem;"><?= View::e($inst['location']) ?></div>
-            </a>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'courses'): ?>
-  <section class="py-5" id="sec-courses">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-mortarboard-fill"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <?php if ($cta1Text !== ''): ?>
-          <a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-primary btn-sm"><span><?= View::e($cta1Text) ?></span> <i class="bi bi-arrow-right"></i></a>
-        <?php endif; ?>
-      </div>
-      <div class="row g-4">
-        <?php
-        $featuredCourses = [];
-        $seenCats = [];
-        foreach ($courses as $c) {
-            if (!isset($seenCats[$c['category_en']])) {
-                $seenCats[$c['category_en']] = true;
-                $featuredCourses[] = $c;
-                if (count($featuredCourses) >= 6) break;
-            }
-        }
-        foreach ($featuredCourses as $course): ?>
-          <div class="col-md-6 col-xl-4">
-            <div class="yserf-card h-100 d-flex flex-column">
-              <div class="yserf-card-img-wrap">
-                <img src="<?= View::e($app->url($course['image_path'] ?: 'assets/images/courses/it-classroom.webp')) ?>" alt="<?= View::e($course['title_en']) ?>" loading="lazy">
-              </div>
-              <div class="p-4 flex-grow-1 d-flex flex-column">
-                <span class="badge bg-success-subtle text-success border border-success-subtle align-self-start mb-2"><?= View::e(Translator::bi($course['category_en'], $course['category_hi'])) ?></span>
-                <h5 class="fw-bold text-yserf-navy mb-2"><?= View::e($course['title_en']) ?></h5>
-                <div class="small text-muted mb-3 d-grid gap-1">
-                  <div><i class="bi bi-clock me-1 text-yserf-gold"></i><strong><?= $isHi ? 'अवधि:' : 'Duration:' ?></strong> <?= View::e($course['duration']) ?></div>
-                  <div><i class="bi bi-person-check me-1 text-yserf-gold"></i><strong><?= $isHi ? 'पात्रता:' : 'Eligibility:' ?></strong> <?= View::e($course['eligibility']) ?></div>
-                </div>
-                <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top">
-                  <span class="fw-bolder text-yserf-navy">₹<?= number_format((float) $course['fees']) ?></span>
-                  <a href="<?= View::e($app->url('index.php?page=admissions&course_id=' . (int) $course['id'])) ?>" class="btn btn-yserf-primary btn-sm"><?= View::e(Translator::get('cta_apply_now')) ?></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'research'): ?>
-  <section class="py-5 bg-white border-top border-bottom" id="sec-research">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="row g-4 align-items-center mb-4">
-        <div class="col-lg-5">
-          <div class="yserf-card border-0 shadow-sm"><div class="yserf-card-img-wrap"><img src="<?= View::e($app->url($imgPath ?: 'assets/images/research/research-lab.webp')) ?>" alt="<?= View::e($title) ?>" loading="lazy"></div></div>
-        </div>
-        <div class="col-lg-7">
-          <span class="section-eyebrow mb-1"><i class="bi bi-journal-richtext"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-2"><?= View::e($title) ?></h2>
-          <p class="small text-muted mb-3"><?= View::e($body) ?></p>
-          <div class="d-flex flex-wrap gap-2">
-            <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-primary btn-sm"><?= View::e($cta1Text) ?></a><?php endif; ?>
-            <?php if ($cta2Text !== ''): ?><a href="<?= View::e($app->url($cta2Url)) ?>" class="btn btn-outline-secondary btn-sm"><?= View::e($cta2Text) ?></a><?php endif; ?>
-          </div>
-        </div>
-      </div>
-      <div class="row g-3">
-        <?php foreach (array_slice($research, 0, 3) as $paper): ?>
-          <div class="col-md-4">
-            <div class="yserf-card p-4 h-100 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                <span class="badge bg-yserf-navy text-white"><?= View::e($paper['category']) ?></span>
-                <small class="font-monospace text-muted"><?= View::e($paper['publication_serial'] ?: $paper['submission_ref']) ?></small>
-              </div>
-              <h6 class="fw-bold text-yserf-navy mb-2"><?= View::e($paper['title']) ?></h6>
-              <p class="small text-muted flex-grow-1 mb-2"><?= View::e($paper['abstract']) ?></p>
-              <div class="small text-dark fw-semibold pt-2 border-top"><?= View::e($paper['authors']) ?></div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'events'): ?>
-  <section class="py-5" id="sec-events">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-calendar-event-fill"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-primary btn-sm"><span><?= View::e($cta1Text) ?></span> <i class="bi bi-arrow-right"></i></a><?php endif; ?>
-      </div>
-      <div class="row g-4">
-        <?php foreach (array_slice($events, 0, 3) as $evt): ?>
-          <div class="col-md-6 col-xl-4">
-            <div class="yserf-card h-100 d-flex flex-column">
-              <div class="yserf-card-img-wrap"><img src="<?= View::e($app->url($evt['image_path'] ?: 'assets/images/events/conference-fdp.webp')) ?>" alt="<?= View::e($evt['title_en']) ?>" loading="lazy"></div>
-              <div class="p-4 flex-grow-1 d-flex flex-column">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle text-uppercase"><?= View::e($evt['event_type']) ?></span>
-                  <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> <?= $isHi ? 'सीटें' : 'Seats Left' ?></span>
-                </div>
-                <h5 class="fw-bold text-yserf-navy mb-2"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h5>
-                <div class="small text-muted d-grid gap-1 mb-3">
-                  <div><i class="bi bi-calendar3 me-1"></i><?= View::e($evt['schedule_text']) ?></div>
-                  <div><i class="bi bi-geo-alt me-1"></i><?= View::e($evt['venue']) ?></div>
-                </div>
-                <a href="<?= View::e($app->url('index.php?page=events#event-' . (int) $evt['id'])) ?>" class="btn btn-outline-primary btn-sm mt-auto align-self-start"><?= $isHi ? 'सीट आरक्षित करें' : 'Register Now' ?></a>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'ngo'): ?>
-  <section class="py-5 bg-white border-top border-bottom" id="sec-ngo">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-heart-pulse-fill"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-green btn-sm"><i class="bi bi-person-hearts"></i><span><?= View::e($cta1Text) ?></span></a><?php endif; ?>
-      </div>
-      <div class="row g-4">
-        <?php foreach ($ngoProjects as $proj):
-          $pct = $proj['beneficiaries_target'] > 0 ? min(100, round(($proj['beneficiaries_reached'] / $proj['beneficiaries_target']) * 100)) : 0;
-        ?>
-          <div class="col-md-6 col-xl-4">
-            <div class="yserf-card h-100 d-flex flex-column">
-              <div class="yserf-card-img-wrap"><img src="<?= View::e($app->url($proj['image_path'] ?: 'assets/images/ngo/community-development.webp')) ?>" alt="<?= View::e($proj['title_en']) ?>" loading="lazy"></div>
-              <div class="p-4 flex-grow-1 d-flex flex-column">
-                <div class="small text-yserf-green fw-bold mb-1"><i class="bi bi-geo-alt-fill me-1"></i><?= View::e($proj['location']) ?></div>
-                <h5 class="fw-bold text-yserf-navy mb-2"><?= View::e(Translator::bi($proj['title_en'], $proj['title_hi'])) ?></h5>
-                <p class="small text-muted flex-grow-1"><?= View::e($proj['description_en']) ?></p>
-                <div class="mt-3">
-                  <div class="d-flex justify-content-between small fw-semibold mb-1"><span><?= $isHi ? 'लाभार्थी पहुंच' : 'Beneficiaries Reached' ?></span><span><?= (int) $proj['beneficiaries_reached'] ?> / <?= (int) $proj['beneficiaries_target'] ?></span></div>
-                  <div class="progress" style="height:7px;"><div class="progress-bar bg-success" style="width: <?= $pct ?>%"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'awards'): ?>
-  <section class="py-5" id="sec-awards">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-5">
-          <div class="yserf-card border-0 shadow-sm"><div class="yserf-card-img-wrap" style="aspect-ratio: 4/3;"><img src="<?= View::e($app->url($imgPath ?: 'assets/images/awards/awards-ceremony.webp')) ?>" alt="<?= View::e($title) ?>" loading="lazy"></div></div>
-        </div>
-        <div class="col-lg-7">
-          <span class="section-eyebrow mb-1"><i class="bi bi-trophy-fill"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-2"><?= View::e($title) ?></h2>
-          <p class="small text-muted mb-3"><?= View::e($body) ?></p>
-          <div class="row g-2 mb-4">
-            <?php foreach (array_slice($awardees, 0, 2) as $awd): ?>
-              <div class="col-sm-6">
-                <div class="p-3 rounded-3 bg-white border shadow-sm h-100">
-                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-1"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
-                  <div class="fw-bold text-yserf-navy small"><?= View::e($awd['nominee_name']) ?></div>
-                  <div class="text-muted" style="font-size:0.78rem;"><?= View::e($awd['citation']) ?></div>
-                </div>
-              </div>
-            <?php endforeach; ?>
-          </div>
-          <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-gold btn-sm"><i class="bi bi-award"></i><span><?= View::e($cta1Text) ?></span></a><?php endif; ?>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'gallery'): ?>
-  <section class="py-5 bg-white border-top border-bottom" id="sec-gallery">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-images"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-outline-primary btn-sm"><?= View::e($cta1Text) ?></a><?php endif; ?>
-      </div>
-      <div class="row g-3">
-        <?php foreach (array_slice($galleryPosts, 0, 6) as $g): ?>
-          <div class="col-sm-6 col-lg-4">
-            <div class="gallery-tile" role="button" tabindex="0" data-gallery-src="<?= View::e($app->url($g['image_path'])) ?>" data-gallery-title="<?= View::e(Translator::bi($g['title_en'], $g['title_hi'])) ?>" data-gallery-caption="<?= View::e(Translator::bi($g['summary_en'], $g['summary_hi'])) ?>">
-              <img src="<?= View::e($app->url($g['image_path'])) ?>" alt="<?= View::e($g['title_en']) ?>" loading="lazy">
-              <div class="gallery-tile-caption"><div class="small fw-bold"><?= View::e(Translator::bi($g['title_en'], $g['title_hi'])) ?></div><div style="font-size:0.74rem;" class="opacity-75"><?= View::e($g['category']) ?></div></div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'donations'): ?>
-  <section class="py-5 bg-yserf-navy text-white" id="sec-donations">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-6">
-          <span class="badge bg-warning text-dark fw-bold mb-2"><i class="bi bi-gift-fill me-1"></i><?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold mb-3"><?= View::e($title) ?></h2>
-          <p class="text-light opacity-75 mb-4"><?= View::e($body) ?></p>
-          <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-yserf-gold"><i class="bi bi-heart-fill"></i><span><?= View::e($cta1Text) ?></span></a><?php endif; ?>
-        </div>
-        <div class="col-lg-6">
-          <div class="row g-3">
-            <?php foreach ($campaigns as $cmp):
-              $goal = max(1, (float) $cmp['goal_amount']);
-              $pct = min(100, round(((float) $cmp['raised_amount'] / $goal) * 100));
-            ?>
-              <div class="col-12">
-                <div class="p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-15">
-                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-                    <strong class="text-white"><?= View::e(Translator::bi($cmp['title_en'], $cmp['title_hi'])) ?></strong>
-                    <span class="small text-yserf-gold fw-bold">₹<?= number_format((float) $cmp['raised_amount']) ?> / ₹<?= number_format($goal) ?></span>
-                  </div>
-                  <div class="progress bg-dark" style="height:7px;"><div class="progress-bar bg-warning" style="width:<?= $pct ?>%"></div></div>
-                </div>
-              </div>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'news'): ?>
-  <section class="py-5 bg-white border-bottom" id="sec-news">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <span class="section-eyebrow"><i class="bi bi-newspaper"></i> <?= View::e($badge) ?></span>
-          <h2 class="fw-extrabold text-yserf-navy mb-0 mt-1"><?= View::e($title) ?></h2>
-        </div>
-        <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-outline-primary btn-sm"><?= View::e($cta1Text) ?></a><?php endif; ?>
-      </div>
-      <div class="row g-4">
-        <?php foreach (array_slice($newsPosts, 0, 3) as $post): ?>
-          <div class="col-md-4">
-            <div class="yserf-card h-100 d-flex flex-column">
-              <div class="yserf-card-img-wrap"><img src="<?= View::e($app->url($post['image_path'] ?: 'assets/images/courses/it-classroom.webp')) ?>" alt="<?= View::e($post['title_en']) ?>" loading="lazy"></div>
-              <div class="p-4 flex-grow-1 d-flex flex-column">
-                <div class="d-flex justify-content-between small text-muted mb-2"><span class="fw-bold text-yserf-green"><?= View::e($post['category']) ?></span><span><i class="bi bi-calendar3 me-1"></i><?= View::e($post['published_at']) ?></span></div>
-                <h5 class="fw-bold text-yserf-navy mb-2"><?= View::e(Translator::bi($post['title_en'], $post['title_hi'])) ?></h5>
-                <p class="small text-muted flex-grow-1 mb-3"><?= View::e(Translator::bi($post['summary_en'], $post['summary_hi'])) ?></p>
-                <a href="<?= View::e($app->url('index.php?page=gallery')) ?>" class="small fw-bold text-decoration-none text-yserf-navy mt-auto"><?= $isHi ? 'विस्तार से पढ़ें' : 'Read More' ?> <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-<?php elseif ($key === 'contact'): ?>
-  <section class="py-5" id="sec-contact">
-    <div class="container-fluid px-3 px-lg-4 reveal">
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-5">
-          <div class="yserf-card p-4 h-100 d-flex flex-column justify-content-between">
+            <h3 class="pub-h3 mb-2"><?= View::e($area['title']) ?></h3>
+            <p class="text-muted mb-3 flex-grow-1" style="font-size:0.95rem;"><?= View::e($area['desc']) ?></p>
             <div>
-              <span class="section-eyebrow mb-2"><i class="bi bi-geo-alt-fill"></i> <?= View::e($badge) ?></span>
-              <h2 class="fw-extrabold text-yserf-navy mb-3"><?= View::e($title) ?></h2>
-              <p class="small text-muted mb-4"><?= View::e($body) ?></p>
-              <div class="d-grid gap-3 small">
-                <div class="d-flex gap-2.5"><i class="bi bi-geo-alt-fill text-yserf-saffron fs-5"></i><div><strong>Registered Office:</strong><br><?= View::e($regOffice) ?></div></div>
-                <div class="d-flex gap-2.5"><i class="bi bi-envelope-fill text-yserf-gold fs-5"></i><div><strong>Email:</strong><br><?= View::e($contactEmail) ?></div></div>
-                <div class="d-flex gap-2.5"><i class="bi bi-telephone-fill text-yserf-green fs-5"></i><div><strong>Phone:</strong><br><?= View::e($contactPhone) ?></div></div>
-              </div>
+              <a href="<?= View::e($app->url($area['url'])) ?>" class="pub-link-arrow">
+                <span><?= $isHi ? 'विस्तार से देखें' : 'Explore' ?></span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
             </div>
-            <div class="pt-4 mt-4 border-top d-flex flex-wrap gap-2">
-              <?php if ($cta1Text !== ''): ?><a href="<?= View::e($app->url($cta1Url)) ?>" class="btn btn-outline-primary btn-sm"><?= View::e($cta1Text) ?></a><?php endif; ?>
-              <?php if ($cta2Text !== ''): ?><a href="<?= View::e($app->url($cta2Url)) ?>" class="btn btn-outline-secondary btn-sm"><?= View::e($cta2Text) ?></a><?php endif; ?>
-            </div>
-          </div>
+          </article>
         </div>
-        <div class="col-lg-7">
-          <div class="yserf-card p-4 h-100">
-            <h4 class="fw-bold text-yserf-navy mb-3"><?= $isHi ? 'ऑनलाइन पूछताछ भेजें' : 'Send an Institutional Enquiry' ?></h4>
-            <form id="homeContactForm" class="row g-3">
-              <div class="col-sm-6"><label for="hc-name" class="form-label small fw-bold">Your Name *</label><input type="text" id="hc-name" class="form-control" required placeholder="Full Name"></div>
-              <div class="col-sm-6"><label for="hc-email" class="form-label small fw-bold">Email Address *</label><input type="email" id="hc-email" class="form-control" required placeholder="you@example.org"></div>
-              <div class="col-sm-6"><label for="hc-phone" class="form-label small fw-bold">Phone</label><input type="tel" id="hc-phone" class="form-control" placeholder="+91 98390 00000"></div>
-              <div class="col-sm-6"><label for="hc-subject" class="form-label small fw-bold">Subject *</label><input type="text" id="hc-subject" class="form-control" required placeholder="Admissions / Research / CSR"></div>
-              <div class="col-12"><label for="hc-message" class="form-label small fw-bold">Message *</label><textarea id="hc-message" rows="3" class="form-control" required placeholder="How can YSERF assist you?"></textarea></div>
-              <div class="col-12"><div id="hc-feedback" class="alert d-none mb-2" role="alert"></div><button type="submit" class="btn btn-yserf-primary"><i class="bi bi-send"></i><span>Submit Enquiry</span></button></div>
-            </form>
-          </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Academics & Research (Editorial Alternating Splits) -->
+<section class="pub-section pub-section-tinted" id="sec-academics">
+  <div class="container reveal">
+    <div class="row g-5 align-items-center mb-5 pb-lg-4">
+      <div class="col-lg-6">
+        <div class="pub-photo-frame" style="aspect-ratio: 4/3;">
+          <img src="<?= View::e($app->url('assets/images/courses/it-classroom.webp')) ?>" alt="YSERF Academic Classroom" loading="lazy">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="pub-kicker"><?= $isHi ? 'शैक्षणिक एवं संस्थान' : 'Academics & Institutions' ?></span>
+        <h2 class="pub-h2 mb-3"><?= $isHi ? 'संरचित विभाग और प्रमाणित पाठ्यक्रम' : 'Structured departments and career-ready programmes' ?></h2>
+        <p class="pub-lead mb-4">
+          <?= $isHi
+              ? 'YSERF अपने विभागों और विशेष संस्थानों के माध्यम से तकनीकी, व्यावसायिक और शैक्षणिक प्रमाणपत्र पाठ्यक्रम संचालित करता है।'
+              : 'Across ' . (int) $stats['departments'] . ' academic departments and ' . count($institutions) . ' specialised wings, YSERF delivers ' . (int) $stats['courses'] . ' structured certificate and skill development programmes with transparent online admissions.' ?>
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>" class="btn-pub-navy"><?= $isHi ? 'पाठ्यक्रम देखें' : 'Browse Courses' ?></a>
+          <a href="<?= View::e($app->url('index.php?page=admissions' . $langSuffix)) ?>" class="btn-pub-outline"><?= $isHi ? 'प्रवेश आवेदन' : 'Apply for Admission' ?></a>
         </div>
       </div>
     </div>
-  </section>
-<?php endif; ?>
-<?php endforeach; ?>
 
-<script>
-  document.getElementById('homeContactForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('hc-feedback');
-    const btn = this.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    box.className = 'alert d-none mb-2';
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=enquiry')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          name: document.getElementById('hc-name').value,
-          email: document.getElementById('hc-email').value,
-          phone: document.getElementById('hc-phone').value,
-          subject: document.getElementById('hc-subject').value,
-          message: document.getElementById('hc-message').value
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Unable to send enquiry.');
-      box.className = 'alert alert-success mb-2';
-      box.textContent = data.message;
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger mb-2';
-      box.textContent = err.message;
-    } finally {
-      btn.disabled = false;
-    }
-  });
-</script>
+    <div class="row g-5 align-items-center flex-lg-row-reverse pt-lg-2" id="sec-research">
+      <div class="col-lg-6">
+        <div class="pub-photo-frame" style="aspect-ratio: 4/3;">
+          <img src="<?= View::e($app->url('assets/images/research/research-lab.webp')) ?>" alt="YSERF Research & Innovation" loading="lazy">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="pub-kicker"><?= $isHi ? 'अनुसंधान एवं नवाचार' : 'Research & Innovation' ?></span>
+        <h2 class="pub-h2 mb-3"><?= $isHi ? 'खुला शोध, संगोष्ठियाँ और संकाय विकास' : 'Advancing scholarly enquiry and open publications' ?></h2>
+        <p class="pub-lead mb-4">
+          <?= $isHi
+              ? 'हमारे शोध प्रभाग सहकर्मी-समीक्षित प्रकाशनों, नीतिगत अध्ययनों और संकाय विकास कार्यक्रमों को प्रोत्साहित करते हैं।'
+              : 'Our research division supports peer-reviewed publications, faculty development workshops, and national fellowships grounded in verifiable academic rigour.' ?>
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>" class="pub-link-arrow">
+            <span><?= $isHi ? 'शोध प्रकाशन देखें' : 'Explore research & publications' ?></span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Social Impact (Visual Storytelling) -->
+<section class="pub-section" id="sec-social-impact">
+  <div class="container reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div style="max-width: 600px;">
+        <span class="pub-kicker"><?= $isHi ? 'सामाजिक प्रभाव' : 'Social Impact' ?></span>
+        <h2 class="pub-h2 mb-2"><?= $isHi ? 'जमीनी सामुदायिक पहल' : 'Community initiatives in action' ?></h2>
+        <p class="pub-lead mb-0"><?= $isHi ? 'ग्रामीण साक्षरता, स्वास्थ्य सेवा और पर्यावरण संरक्षण की प्रत्यक्ष परियोजनाएँ।' : 'Direct outreach programmes supporting rural literacy, preventive health, and community resilience.' ?></p>
+      </div>
+      <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="pub-link-arrow">
+        <span><?= $isHi ? 'सभी परियोजनाएँ एवं स्वयंसेवा' : 'View all initiatives & volunteer' ?></span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach (array_slice($ngoProjects, 0, 3) as $proj): ?>
+        <div class="col-md-4">
+          <article class="d-flex flex-column h-100">
+            <div class="pub-photo-frame mb-3" style="aspect-ratio: 16/10;">
+              <img src="<?= View::e($app->url($proj['image_path'] ?: 'assets/images/ngo/community-development.webp')) ?>" alt="<?= View::e($proj['title_en']) ?>" loading="lazy">
+            </div>
+            <div class="small text-muted mb-1"><?= View::e($proj['location']) ?></div>
+            <h3 class="pub-h3 mb-2" style="font-size:1.22rem;"><?= View::e(Translator::bi($proj['title_en'], $proj['title_hi'])) ?></h3>
+            <p class="text-muted small mb-0 flex-grow-1"><?= View::e($proj['description_en']) ?></p>
+          </article>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Latest News & Events (3 Recent Items) -->
+<section class="pub-section pub-section-tinted" id="sec-news-events">
+  <div class="container reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div>
+        <span class="pub-kicker"><?= $isHi ? 'समाचार एवं कार्यक्रम' : 'News & Events' ?></span>
+        <h2 class="pub-h2 mb-0"><?= $isHi ? 'नवीनतम अद्यतन और आगामी कार्यक्रम' : 'Recent updates and upcoming programmes' ?></h2>
+      </div>
+      <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="pub-link-arrow">
+        <span><?= $isHi ? 'सभी समाचार देखें' : 'View all news' ?></span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach (array_slice($newsPosts, 0, 2) as $post): ?>
+        <div class="col-md-4">
+          <article class="pub-card h-100 d-flex flex-column">
+            <div class="pub-card-media">
+              <img src="<?= View::e($app->url($post['image_path'] ?: 'assets/images/courses/it-classroom.webp')) ?>" alt="<?= View::e($post['title_en']) ?>" loading="lazy">
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="small text-muted mb-2"><?= View::e($post['category']) ?> &bull; <?= View::e($post['published_at']) ?></div>
+              <h3 class="pub-h3 mb-2" style="font-size:1.18rem;"><?= View::e(Translator::bi($post['title_en'], $post['title_hi'])) ?></h3>
+              <p class="small text-muted flex-grow-1 mb-3"><?= View::e(Translator::bi($post['summary_en'], $post['summary_hi'])) ?></p>
+              <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="pub-link-arrow small">
+                <span><?= $isHi ? 'विस्तार से पढ़ें' : 'Read more' ?></span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      <?php endforeach; ?>
+
+      <?php if (!empty($events)): $evt = $events[0]; ?>
+        <div class="col-md-4">
+          <article class="pub-card h-100 d-flex flex-column">
+            <div class="pub-card-media">
+              <img src="<?= View::e($app->url($evt['image_path'] ?: 'assets/images/events/conference-fdp.webp')) ?>" alt="<?= View::e($evt['title_en']) ?>" loading="lazy">
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="small text-muted mb-2"><?= View::e(strtoupper($evt['event_type'])) ?> &bull; <?= View::e($evt['schedule_text']) ?></div>
+              <h3 class="pub-h3 mb-2" style="font-size:1.18rem;"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h3>
+              <p class="small text-muted flex-grow-1 mb-3"><?= View::e($evt['venue']) ?></p>
+              <a href="<?= View::e($app->url('index.php?page=events#event-' . (int) $evt['id'])) ?>" class="pub-link-arrow small">
+                <span><?= $isHi ? 'कार्यक्रम विवरण' : 'Event details' ?></span><i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Donation Campaigns (Max 3 Featured) -->
+<section class="pub-section" id="sec-campaigns">
+  <div class="container reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div style="max-width: 600px;">
+        <span class="pub-kicker"><?= $isHi ? 'परोपकार एवं सहयोग' : 'Support Our Work' ?></span>
+        <h2 class="pub-h2 mb-2"><?= $isHi ? 'प्रमुख दान अभियान' : 'Featured fundraising campaigns' ?></h2>
+        <p class="pub-lead mb-0"><?= $isHi ? 'प्रत्येक योगदान के लिए सत्यापित रसीद क्रमांक जारी किया जाता है।' : 'Every contribution supports verified programmes and receives a server-issued receipt serial.' ?></p>
+      </div>
+      <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="pub-link-arrow">
+        <span><?= $isHi ? 'सभी अभियान देखें' : 'View all campaigns' ?></span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach (array_slice($campaigns, 0, 3) as $cmp):
+        $goal = max(1, (float) $cmp['goal_amount']);
+        $raised = (float) $cmp['raised_amount'];
+        $pct = min(100, round(($raised / $goal) * 100));
+      ?>
+        <div class="col-md-4">
+          <div class="pub-card h-100 d-flex flex-column">
+            <div class="pub-card-media">
+              <img src="<?= View::e($app->url($cmp['image_path'] ?: 'assets/images/ngo/community-health.webp')) ?>" alt="<?= View::e($cmp['title_en']) ?>" loading="lazy">
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <h3 class="pub-h3 mb-2" style="font-size:1.18rem;"><?= View::e(Translator::bi($cmp['title_en'], $cmp['title_hi'])) ?></h3>
+              <p class="small text-muted flex-grow-1 mb-3"><?= View::e($cmp['description_en']) ?></p>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold" style="color:var(--pub-navy);">₹<?= number_format($raised) ?> raised</span>
+                  <span class="text-muted">of ₹<?= number_format($goal) ?></span>
+                </div>
+                <div class="progress" style="height:5px;"><div class="progress-bar bg-warning" style="width:<?= $pct ?>%"></div></div>
+              </div>
+              <a href="<?= View::e($app->url('index.php?page=donate&campaign_id=' . (int) $cmp['id'] . $langSuffix)) ?>" class="btn-pub-gold w-100">
+                <?= $isHi ? 'सहयोग करें' : 'Contribute Now' ?>
+              </a>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Leadership & Trustees -->
+<section class="pub-section pub-section-tinted" id="sec-leadership">
+  <div class="container reveal">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+      <div>
+        <span class="pub-kicker"><?= $isHi ? 'शासन एवं न्यासी' : 'Governance & Stewardship' ?></span>
+        <h2 class="pub-h2 mb-0"><?= $isHi ? 'न्यासी मंडल एवं नेतृत्व' : 'Leadership & Trustees' ?></h2>
+      </div>
+      <a href="<?= View::e($app->url('index.php?page=leadership' . $langSuffix)) ?>" class="pub-link-arrow">
+        <span><?= $isHi ? 'पूर्ण नेतृत्व देखें' : 'View full leadership' ?></span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <?php foreach (array_slice($trustees, 0, 3) as $t): ?>
+        <div class="col-md-4">
+          <div class="pt-3 border-top border-2" style="border-color: var(--pub-border) !important;">
+            <h3 class="pub-h3 mb-1" style="font-size:1.2rem;"><?= View::e(Translator::bi($t['name_en'], $t['name_hi'])) ?></h3>
+            <div class="small fw-semibold mb-2" style="color:var(--pub-blue);"><?= View::e(Translator::bi($t['designation_en'], $t['designation_hi'])) ?></div>
+            <p class="small text-muted mb-0"><?= View::e($t['bio_en']) ?></p>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Final Call to Action -->
+<section class="pub-cta-band" id="sec-cta">
+  <div class="container text-center reveal" style="max-width: 700px;">
+    <h2 class="pub-h2 text-white mb-3"><?= $isHi ? 'सार्थक परिवर्तन का हिस्सा बनें।' : 'Be a part of meaningful change.' ?></h2>
+    <p class="lead text-light opacity-90 mb-4" style="font-size: 1.05rem;">
+      <?= $isHi
+          ? 'मिलकर हम शिक्षा, अनुसंधान और सामाजिक उत्तरदायित्व के माध्यम से सशक्त समुदायों का निर्माण कर सकते हैं।'
+          : 'Together, we can build stronger communities through education, research and social responsibility.' ?>
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn-pub-gold">
+        <?= $isHi ? 'हमारे मिशन का समर्थन करें' : 'Support Our Mission' ?>
+      </a>
+      <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="btn btn-outline-light px-4 py-2" style="border-radius:4px;font-weight:600;font-size:0.9rem;">
+        <?= $isHi ? 'वाईएसईआरएफ से जुड़ें' : 'Partner With YSERF' ?>
+      </a>
+    </div>
+  </div>
+</section>

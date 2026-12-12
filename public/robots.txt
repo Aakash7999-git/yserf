@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /portal.php
+Disallow: /admin.php
+Disallow: /workspace.php
+Disallow: /api.php
+
+Sitemap: /sitemap.xml

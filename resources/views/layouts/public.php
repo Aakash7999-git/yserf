@@ -11,24 +11,29 @@ $isHi = Translator::isHindi();
 $currentPage = $currentPage ?? 'home';
 $currentUser = Auth::user();
 $orgSettings = $orgSettings ?? [];
-$publicSidebarGroups = $publicSidebarGroups ?? [];
 
 $brandShort = $orgSettings['brand_short'] ?? 'YSERF';
 $estdYear = $orgSettings['estd_year'] ?? 'ESTD. 2026';
 $logoPath = $orgSettings['brand_logo_path'] ?? 'assets/images/logo/yserf-crest.webp';
 $orgFullName = Translator::bi($orgSettings['org_name_en'] ?? Translator::get('org_name'), $orgSettings['org_name_hi'] ?? null);
 $mottoText = Translator::bi($orgSettings['motto_en'] ?? Translator::get('org_motto'), $orgSettings['motto_hi'] ?? null);
-$regOffice = $orgSettings['reg_office'] ?? 'Village Bawan, Post Koriyan, Tehsil Ghatampur, Kanpur Nagar, Uttar Pradesh';
+$regOffice = $orgSettings['reg_office'] ?? 'Ghatampur, Kanpur Nagar, Uttar Pradesh';
 $contactEmail = $orgSettings['contact_email'] ?? 'info@yserf.org';
 $contactPhone = $orgSettings['contact_phone'] ?? '+91 98390 00001';
-$statutoryStatus = $orgSettings['statutory_status'] ?? 'TBC';
 $footerAbout = Translator::bi($orgSettings['footer_about_en'] ?? '', $orgSettings['footer_about_hi'] ?? null);
-$copyrightText = $orgSettings['copyright_text'] ?? 'Yuva Shakti Education, Research & Social Welfare Foundation (YSERF). All rights reserved.';
 
 $otherLang = $isHi ? 'en' : 'hi';
 $queryParams = $_GET;
 $queryParams['lang'] = $otherLang;
 $langToggleUrl = '?' . http_build_query($queryParams);
+$langSuffix = $isHi ? '&lang=hi' : '';
+$langHomeSuffix = $isHi ? '?lang=hi' : '';
+
+$aboutPages = ['about', 'vision', 'leadership'];
+$academicPages = ['departments', 'institutions', 'courses', 'admissions'];
+$researchPages = ['research', 'events', 'awards'];
+$impactPages = ['ngo', 'gallery'];
+$governancePages = ['verify', 'policies'];
 ?>
 <!doctype html>
 <html lang="<?= View::e($lang) ?>">
@@ -44,242 +49,316 @@ $langToggleUrl = '?' . http_build_query($queryParams);
   <?php if (!empty($canonicalUrl)): ?>
     <link rel="canonical" href="<?= View::e($canonicalUrl) ?>">
   <?php endif; ?>
+  <meta property="og:type" content="website">
   <meta property="og:title" content="<?= View::e($pageTitle ?? 'YSERF') ?>">
   <meta property="og:description" content="<?= View::e($metaDescription ?? '') ?>">
   <meta property="og:image" content="<?= View::e($app->url($ogImage ?? $logoPath)) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= View::e($app->asset('css/yserf-design-system.css')) ?>" rel="stylesheet">
+  <link href="<?= View::e($app->asset('css/public-website.css')) ?>" rel="stylesheet">
   <link href="<?= View::e($app->asset('css/animations.css')) ?>" rel="stylesheet">
+  <script type="application/ld+json">
+  <?= json_encode([
+      '@context' => 'https://schema.org',
+      '@type' => 'NGO',
+      'name' => $orgFullName,
+      'alternateName' => $brandShort,
+      'email' => $contactEmail,
+      'telephone' => $contactPhone,
+      'address' => [
+          '@type' => 'PostalAddress',
+          'streetAddress' => $regOffice,
+          'addressRegion' => 'Uttar Pradesh',
+          'addressCountry' => 'IN',
+      ],
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+  </script>
 </head>
-<body class="portal-shell">
+<body class="public-site d-flex flex-column min-vh-100">
 
-  <div id="sidebar-backdrop" class="sidebar-backdrop no-print" aria-hidden="true"></div>
-
-  <!-- Database-Driven Left Vertical Public Navigation Sidebar (Donate & Login remain in Header) -->
-  <aside id="portal-sidebar" class="portal-sidebar no-print" data-storage-key="yserf_public_sidebar" aria-label="Public Website Sidebar Navigation">
-    <a href="<?= View::e($app->url('index.php')) ?>" class="sidebar-brand">
-      <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?> Official Crest" class="sidebar-brand-img">
-      <div class="sidebar-brand-text">
-        <strong><?= View::e($brandShort) ?></strong>
-        <small><?= View::e($estdYear) ?> &bull; <?= $isHi ? 'मुख्य मेनू' : 'Navigation' ?></small>
-      </div>
-    </a>
-
-    <button id="sidebar-collapse-btn" class="sidebar-collapse-btn" type="button" aria-label="Collapse or expand sidebar" aria-expanded="true" title="Collapse / Expand Sidebar">
-      <i class="bi bi-chevron-left"></i>
-    </button>
-
-    <nav class="sidebar-scroll" aria-label="Website Sections">
-      <?php foreach ($publicSidebarGroups as $gIdx => $group):
-        $groupActive = false;
-        foreach ($group['items'] as $it) {
-            if (($it['item_key'] ?? '') === $currentPage || str_contains((string) ($it['url'] ?? ''), 'page=' . $currentPage)) {
-                $groupActive = true;
-                break;
-            }
-        }
-        $expanded = $groupActive || $gIdx <= 1;
-        $submenuId = 'pub-sidebar-group-' . $group['item_key'];
-      ?>
-        <div>
-          <button type="button"
-                  class="sidebar-group-btn"
-                  data-target="<?= View::e($submenuId) ?>"
-                  aria-expanded="<?= $expanded ? 'true' : 'false' ?>"
-                  data-bs-toggle="tooltip"
-                  data-bs-placement="right"
-                  title="<?= View::e(Translator::bi($group['label_en'], $group['label_hi'])) ?>">
-            <span class="d-flex align-items-center gap-2">
-              <i class="bi <?= View::e($group['icon']) ?>"></i>
-              <span class="sidebar-group-label"><?= View::e(Translator::bi($group['label_en'], $group['label_hi'])) ?></span>
-            </span>
-            <i class="bi bi-chevron-right sidebar-group-chevron"></i>
-          </button>
-
-          <div id="<?= View::e($submenuId) ?>" class="sidebar-submenu <?= $expanded ? '' : 'collapsed-group' ?>">
-            <?php foreach ($group['items'] as $item):
-              $rawUrl = (string) ($item['url'] ?? 'index.php');
-              $isExternal = !empty($item['is_external']) || str_starts_with($rawUrl, 'http');
-              $href = $isExternal ? $rawUrl : $app->url($rawUrl . ($isHi && !str_contains($rawUrl, 'lang=') ? (str_contains($rawUrl, '?') ? '&lang=hi' : '?lang=hi') : ''));
-              $isCurrent = ($item['item_key'] === $currentPage) || str_contains($rawUrl, 'page=' . $currentPage);
-              $itemLabel = Translator::bi($item['label_en'], $item['label_hi']);
-            ?>
-              <a href="<?= View::e($href) ?>"
-                 class="sidebar-link <?= $isCurrent ? 'active' : '' ?>"
-                 <?= $isCurrent ? 'aria-current="page"' : '' ?>
-                 <?= $isExternal ? 'target="_blank" rel="noopener"' : '' ?>
-                 data-bs-toggle="tooltip"
-                 data-bs-placement="right"
-                 title="<?= View::e($itemLabel) ?>">
-                <i class="bi <?= View::e($item['icon']) ?>"></i>
-                <span class="sidebar-link-label"><?= View::e($itemLabel) ?></span>
-              </a>
-            <?php endforeach; ?>
-          </div>
-        </div>
-      <?php endforeach; ?>
-    </nav>
-
-    <div class="sidebar-footer-user">
-      <div class="sidebar-avatar" aria-hidden="true"><i class="bi bi-award-fill"></i></div>
-      <div class="sidebar-user-meta flex-grow-1 min-w-0">
-        <div class="text-white fw-bold text-truncate" style="font-size:0.78rem;"><?= View::e($brandShort) ?> &bull; <?= View::e($estdYear) ?></div>
-        <div class="text-yserf-gold text-truncate" style="font-size:0.68rem;">विद्या &bull; अनुसंधान &bull; सेवा</div>
-      </div>
+  <?php if (!empty($previewMode)): ?>
+    <div class="bg-warning text-dark text-center py-2 px-3 small fw-semibold no-print">
+      CMS Draft Preview Mode Active &mdash;
+      <a href="<?= View::e($app->url('portal.php?module=cms&section=pages')) ?>" class="text-dark">Return to CMS Studio</a>
     </div>
-  </aside>
+  <?php endif; ?>
 
-  <!-- Right Workspace Container -->
-  <div class="portal-main d-flex flex-column min-vh-100">
-    <?php if (!empty($previewMode)): ?>
-      <div class="bg-warning text-dark text-center py-1.5 px-3 small fw-bold no-print">
-        <i class="bi bi-eye-fill me-1"></i>CMS Draft Preview Mode Active &mdash;
-        <a href="<?= View::e($app->url('portal.php?module=cms&section=pages')) ?>" class="text-dark">Return to CMS Studio</a>
+  <!-- Top Institutional Strip -->
+  <div class="pub-top-strip no-print">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="fw-semibold text-white"><?= View::e($brandShort) ?></span>
+        <span class="opacity-50">&bull;</span>
+        <span><?= View::e($estdYear) ?></span>
+        <span class="d-none d-md-inline opacity-50">&bull;</span>
+        <span class="d-none d-md-inline"><?= View::e($mottoText) ?></span>
       </div>
-    <?php endif; ?>
-
-    <!-- Top Utility Strip -->
-    <div class="yserf-utility-strip py-2 px-3 no-print">
-      <div class="container-fluid px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="fw-bold text-yserf-gold"><i class="bi bi-shield-check me-1"></i><?= View::e($brandShort) ?></span>
-          <span class="badge rounded-pill bg-dark border border-secondary text-light"><?= View::e($estdYear) ?></span>
-          <span class="d-none d-md-inline text-secondary">|</span>
-          <span class="d-none d-md-inline"><?= View::e($mottoText) ?></span>
-        </div>
-        <div class="d-flex align-items-center gap-2 small">
-          <span class="d-none d-sm-inline text-secondary">Kanpur Nagar, U.P.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Top Header: Brand + Mobile Sidebar Toggle + Persistent Donate & Login Buttons -->
-    <header class="yserf-public-header px-3 px-lg-4 py-2 d-flex align-items-center justify-content-between gap-2 no-print">
-      <div class="d-flex align-items-center gap-2 yserf-header-brand">
-        <button id="mobile-sidebar-btn" class="btn btn-light border d-lg-none flex-shrink-0 px-2.5 py-1.5" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <i class="bi bi-list fs-5"></i>
-        </button>
-
-        <a class="d-flex align-items-center gap-2 text-decoration-none min-w-0" href="<?= View::e($app->url('index.php')) ?>">
-          <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?> Official Crest" class="yserf-brand-crest d-lg-none">
-          <div class="min-w-0">
-            <div class="d-flex align-items-center gap-2">
-              <span class="fw-bolder fs-5 text-yserf-navy lh-1"><?= View::e($brandShort) ?></span>
-              <span class="badge rounded-pill text-bg-warning bg-opacity-25 text-dark border border-warning-subtle d-none d-md-inline" style="font-size:0.65rem;"><?= View::e($estdYear) ?></span>
-            </div>
-            <small class="d-none d-sm-block text-muted text-truncate" style="max-width: 280px; font-size: 0.72rem;">
-              <?= View::e($orgFullName) ?>
-            </small>
-          </div>
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <a href="tel:<?= View::e(preg_replace('/\s+/', '', $contactPhone)) ?>" class="d-none d-lg-inline-flex align-items-center gap-1">
+          <i class="bi bi-telephone"></i><span><?= View::e($contactPhone) ?></span>
+        </a>
+        <a href="mailto:<?= View::e($contactEmail) ?>" class="d-none d-sm-inline-flex align-items-center gap-1">
+          <i class="bi bi-envelope"></i><span><?= View::e($contactEmail) ?></span>
+        </a>
+        <a href="<?= View::e($langToggleUrl) ?>" class="pub-lang-btn" title="Switch Language">
+          <span><?= $isHi ? 'English' : 'हिन्दी' ?></span>
         </a>
       </div>
-
-      <!-- Existing Header Action Position: Language Switcher + Donate + Login (NOT inside sidebar) -->
-      <div class="yserf-header-actions">
-        <a href="<?= View::e($langToggleUrl) ?>" class="btn btn-sm btn-light border fw-semibold yserf-header-cta" title="Switch Language">
-          <i class="bi bi-translate"></i><span class="d-none d-md-inline"><?= $isHi ? 'English' : 'हिन्दी' ?></span><span class="d-md-none"><?= $isHi ? 'EN' : 'हिं' ?></span>
-        </a>
-        <a href="<?= View::e($app->url('index.php?page=donate')) ?>" class="btn btn-yserf-gold btn-sm yserf-header-cta">
-          <i class="bi bi-heart-fill"></i><span><?= View::e(Translator::get('cta_donate_now')) ?></span>
-        </a>
-        <?php if ($currentUser): ?>
-          <a href="<?= View::e($app->url('portal.php')) ?>" class="btn btn-yserf-primary btn-sm yserf-header-cta">
-            <i class="bi bi-speedometer2"></i><span><?= View::e(Translator::get('nav_portal')) ?></span>
-          </a>
-        <?php else: ?>
-          <a href="<?= View::e($app->url('login.php')) ?>" class="btn btn-yserf-primary btn-sm yserf-header-cta">
-            <i class="bi bi-box-arrow-in-right"></i><span><?= View::e(Translator::get('nav_login')) ?></span>
-          </a>
-        <?php endif; ?>
-      </div>
-    </header>
-
-    <!-- Main Public Content -->
-    <main class="flex-grow-1">
-      <?= $content ?>
-    </main>
-
-    <!-- Gallery Lightbox -->
-    <div id="yserf-lightbox" class="lightbox-backdrop no-print" aria-hidden="true" role="dialog" aria-label="Image Preview">
-      <div class="text-center position-relative">
-        <button type="button" data-lb-close class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow" aria-label="Close Preview">
-          <i class="bi bi-x-lg"></i>
-        </button>
-        <img src="" alt="Gallery Preview">
-        <div class="mt-3 text-white">
-          <h5 data-lb-title class="fw-bold mb-1"></h5>
-          <p data-lb-caption class="small text-light opacity-75 mb-0"></p>
-        </div>
-      </div>
     </div>
-
-    <!-- Database-Driven Institutional Footer -->
-    <footer class="yserf-footer pt-5 pb-4 mt-5 no-print">
-      <div class="container px-lg-4">
-        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
-          <div class="col-lg-4">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?> Crest" class="yserf-brand-crest">
-              <div>
-                <h5 class="fw-bold text-white mb-0"><?= View::e($brandShort) ?> (<?= View::e($estdYear) ?>)</h5>
-                <small class="text-yserf-gold fw-semibold"><?= View::e($mottoText) ?></small>
-              </div>
-            </div>
-            <p class="small text-secondary mb-2"><?= View::e($footerAbout) ?></p>
-            <p class="small text-secondary mb-0">
-              <i class="bi bi-geo-alt text-yserf-gold me-1"></i><?= View::e($regOffice) ?>
-            </p>
-          </div>
-
-          <div class="col-6 col-lg-2">
-            <h6 class="text-white fw-bold mb-3"><?= $isHi ? 'त्वरित लिंक' : 'Quick Links' ?></h6>
-            <ul class="list-unstyled small d-grid gap-2">
-              <li><a href="<?= View::e($app->url('index.php?page=about')) ?>"><?= $isHi ? 'परिचय' : 'About YSERF' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=departments')) ?>"><?= $isHi ? '13 विभाग' : 'Departments' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=courses')) ?>"><?= $isHi ? '73 पाठ्यक्रम' : 'Courses & Programs' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=admissions')) ?>"><?= $isHi ? 'प्रवेश' : 'Admissions' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=research')) ?>"><?= $isHi ? 'अनुसंधान' : 'Research & FDP' ?></a></li>
-            </ul>
-          </div>
-
-          <div class="col-6 col-lg-3">
-            <h6 class="text-white fw-bold mb-3"><?= $isHi ? 'पोर्टल एवं सेवाएँ' : 'Portals & Governance' ?></h6>
-            <ul class="list-unstyled small d-grid gap-2">
-              <li><a href="<?= View::e($app->url('login.php')) ?>"><?= $isHi ? 'भूमिका-आधारित लॉगिन' : 'Role-Based Portal Login' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=verify')) ?>"><?= $isHi ? 'क्यूआर प्रमाणपत्र सत्यापन' : 'QR Certificate Verification' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=donate')) ?>"><?= $isHi ? 'दान एवं 80G रसीद' : 'Donations & 80G Receipts' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=policies')) ?>"><?= $isHi ? 'गोपनीयता एवं नियम' : 'Policies, Privacy & Legal' ?></a></li>
-              <li><a href="<?= View::e($app->url('index.php?page=contact')) ?>"><?= $isHi ? 'संपर्क करें' : 'Contact & Enquiries' ?></a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-3">
-            <h6 class="text-white fw-bold mb-3"><?= $isHi ? 'वैधानिक स्थिति एवं संपर्क' : 'Registry & Support' ?></h6>
-            <div class="p-3 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-10 small mb-3">
-              <div class="text-yserf-gold fw-bold mb-1">Statutory Registry: <?= View::e($statutoryStatus) ?></div>
-              <div class="text-light opacity-75">Official registrations published as verified Board filings are approved.</div>
-            </div>
-            <div class="small text-secondary">
-              <div><i class="bi bi-envelope me-2 text-yserf-gold"></i><?= View::e($contactEmail) ?></div>
-              <div><i class="bi bi-telephone me-2 text-yserf-gold"></i><?= View::e($contactPhone) ?></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary">
-          <div>&copy; <?= date('Y') ?> <?= View::e($copyrightText) ?></div>
-          <div>13 Departments &bull; 73 Courses &bull; 80 Institutional Wings &bull; 14-Role ERP</div>
-        </div>
-      </div>
-    </footer>
   </div>
 
+  <!-- Main Sticky Institutional Navigation -->
+  <header class="pub-navbar-wrap no-print">
+    <div class="container py-2 d-flex align-items-center justify-content-between gap-3">
+      <a class="pub-brand" href="<?= View::e($app->url('index.php' . $langHomeSuffix)) ?>">
+        <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?> Official Crest" class="pub-brand-crest">
+        <div class="min-w-0">
+          <div class="pub-brand-title"><?= View::e($brandShort) ?></div>
+          <div class="pub-brand-sub d-none d-sm-block"><?= View::e($orgFullName) ?></div>
+        </div>
+      </a>
+
+      <!-- Desktop Horizontal Menu -->
+      <nav class="d-none d-xl-block" aria-label="Primary Navigation">
+        <ul class="pub-nav-list">
+          <li class="pub-nav-item">
+            <a href="<?= View::e($app->url('index.php' . $langHomeSuffix)) ?>" class="pub-nav-link <?= $currentPage === 'home' ? 'active' : '' ?>">
+              <?= $isHi ? 'मुख्य पृष्ठ' : 'Home' ?>
+            </a>
+          </li>
+
+          <li class="pub-nav-item" data-has-dropdown>
+            <button type="button" class="pub-nav-link <?= in_array($currentPage, $aboutPages, true) ? 'active' : '' ?>" aria-expanded="false">
+              <span><?= $isHi ? 'हमारे बारे में' : 'About Us' ?></span><i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+            <ul class="pub-dropdown-menu">
+              <li><a class="pub-dropdown-item <?= $currentPage === 'about' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=about' . $langSuffix)) ?>"><?= $isHi ? 'वाईएसईआरएफ परिचय' : 'About YSERF' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'vision' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=vision' . $langSuffix)) ?>"><?= $isHi ? 'दृष्टि, मिशन एवं ध्येय' : 'Vision, Mission & Motto' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'leadership' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=leadership' . $langSuffix)) ?>"><?= $isHi ? 'न्यासी एवं नेतृत्व' : 'Trustees & Leadership' ?></a></li>
+            </ul>
+          </li>
+
+          <li class="pub-nav-item" data-has-dropdown>
+            <button type="button" class="pub-nav-link <?= in_array($currentPage, $academicPages, true) ? 'active' : '' ?>" aria-expanded="false">
+              <span><?= $isHi ? 'शैक्षणिक' : 'Academics' ?></span><i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+            <ul class="pub-dropdown-menu">
+              <li><a class="pub-dropdown-item <?= $currentPage === 'departments' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>"><?= $isHi ? 'विभाग' : 'Departments' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'institutions' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=institutions' . $langSuffix)) ?>"><?= $isHi ? 'संस्थान एवं प्रभाग' : 'Institutions & Wings' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'courses' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>"><?= $isHi ? 'पाठ्यक्रम एवं कार्यक्रम' : 'Courses & Programs' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'admissions' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=admissions' . $langSuffix)) ?>"><?= $isHi ? 'प्रवेश एवं आवेदन' : 'Student & Admissions' ?></a></li>
+            </ul>
+          </li>
+
+          <li class="pub-nav-item" data-has-dropdown>
+            <button type="button" class="pub-nav-link <?= in_array($currentPage, $researchPages, true) ? 'active' : '' ?>" aria-expanded="false">
+              <span><?= $isHi ? 'अनुसंधान' : 'Research' ?></span><i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+            <ul class="pub-dropdown-menu">
+              <li><a class="pub-dropdown-item <?= $currentPage === 'research' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>"><?= $isHi ? 'शोध एवं प्रकाशन' : 'Research & Recognition' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'events' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=events' . $langSuffix)) ?>"><?= $isHi ? 'कार्यशाला एवं सम्मेलन' : 'FDPs, Workshops & Events' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'awards' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=awards' . $langSuffix)) ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a></li>
+            </ul>
+          </li>
+
+          <li class="pub-nav-item" data-has-dropdown>
+            <button type="button" class="pub-nav-link <?= in_array($currentPage, $impactPages, true) ? 'active' : '' ?>" aria-expanded="false">
+              <span><?= $isHi ? 'सामाजिक प्रभाव' : 'Social Impact' ?></span><i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+            <ul class="pub-dropdown-menu">
+              <li><a class="pub-dropdown-item <?= $currentPage === 'ngo' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'समाज कल्याण एवं स्वयंसेवक' : 'NGO & Volunteer Program' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'gallery' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>"><?= $isHi ? 'समाचार एवं मीडिया गैलरी' : 'News, Events & Media' ?></a></li>
+            </ul>
+          </li>
+
+          <li class="pub-nav-item" data-has-dropdown>
+            <button type="button" class="pub-nav-link <?= in_array($currentPage, $governancePages, true) ? 'active' : '' ?>" aria-expanded="false">
+              <span><?= $isHi ? 'शासन' : 'Governance' ?></span><i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>
+            </button>
+            <ul class="pub-dropdown-menu">
+              <li><a class="pub-dropdown-item <?= $currentPage === 'verify' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Document Verification' ?></a></li>
+              <li><a class="pub-dropdown-item <?= $currentPage === 'policies' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=policies' . $langSuffix)) ?>"><?= $isHi ? 'नीतियां एवं वैधानिक अभिलेख' : 'Policies & Statutory Registry' ?></a></li>
+            </ul>
+          </li>
+
+          <li class="pub-nav-item">
+            <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="pub-nav-link <?= $currentPage === 'contact' ? 'active' : '' ?>">
+              <?= $isHi ? 'संपर्क' : 'Contact' ?>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Primary Actions + Mobile Trigger -->
+      <div class="pub-header-actions">
+        <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn-pub-gold pub-header-cta">
+          <span><?= $isHi ? 'दान करें' : 'Donate Now' ?></span>
+        </a>
+        <?php if ($currentUser): ?>
+          <a href="<?= View::e($app->url('portal.php')) ?>" class="btn-pub-navy pub-header-cta">
+            <i class="bi bi-speedometer2"></i><span class="d-none d-sm-inline"><?= $isHi ? 'ईआरपी पोर्टल' : 'ERP Portal' ?></span><span class="d-sm-none">Portal</span>
+          </a>
+        <?php else: ?>
+          <a href="<?= View::e($app->url('login.php')) ?>" class="btn-pub-navy pub-header-cta">
+            <i class="bi bi-box-arrow-in-right"></i><span class="d-none d-sm-inline"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></span><span class="d-sm-none">Login</span>
+          </a>
+        <?php endif; ?>
+        <button class="btn btn-light border d-xl-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#pubMobileMenu" aria-controls="pubMobileMenu" aria-label="Open navigation menu">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Navigation -->
+  <div class="offcanvas offcanvas-end pub-mobile-drawer no-print" tabindex="-1" id="pubMobileMenu" aria-labelledby="pubMobileMenuLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2" id="pubMobileMenuLabel">
+        <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?>" class="pub-brand-crest" style="width:36px;height:36px;">
+        <div>
+          <div class="fw-bold text-dark lh-1"><?= View::e($brandShort) ?></div>
+          <small class="text-muted"><?= View::e($estdYear) ?></small>
+        </div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-1">
+      <a href="<?= View::e($app->url('index.php' . $langHomeSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'home' ? 'active' : '' ?>"><?= $isHi ? 'मुख्य पृष्ठ' : 'Home' ?></a>
+
+      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'हमारे बारे में' : 'About Us' ?></div>
+      <div class="pub-mobile-sub">
+        <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix)) ?>" class="<?= $currentPage === 'about' ? 'active' : '' ?>"><?= $isHi ? 'वाईएसईआरएफ परिचय' : 'About YSERF' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=vision' . $langSuffix)) ?>" class="<?= $currentPage === 'vision' ? 'active' : '' ?>"><?= $isHi ? 'दृष्टि, मिशन एवं ध्येय' : 'Vision, Mission & Motto' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=leadership' . $langSuffix)) ?>" class="<?= $currentPage === 'leadership' ? 'active' : '' ?>"><?= $isHi ? 'न्यासी एवं नेतृत्व' : 'Trustees & Leadership' ?></a>
+      </div>
+
+      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'शैक्षणिक' : 'Academics' ?></div>
+      <div class="pub-mobile-sub">
+        <a href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>" class="<?= $currentPage === 'departments' ? 'active' : '' ?>"><?= $isHi ? 'विभाग' : 'Departments' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=institutions' . $langSuffix)) ?>" class="<?= $currentPage === 'institutions' ? 'active' : '' ?>"><?= $isHi ? 'संस्थान एवं प्रभाग' : 'Institutions & Wings' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>" class="<?= $currentPage === 'courses' ? 'active' : '' ?>"><?= $isHi ? 'पाठ्यक्रम एवं कार्यक्रम' : 'Courses & Programs' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=admissions' . $langSuffix)) ?>" class="<?= $currentPage === 'admissions' ? 'active' : '' ?>"><?= $isHi ? 'प्रवेश एवं आवेदन' : 'Student & Admissions' ?></a>
+      </div>
+
+      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'अनुसंधान एवं कार्यक्रम' : 'Research & Events' ?></div>
+      <div class="pub-mobile-sub">
+        <a href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>" class="<?= $currentPage === 'research' ? 'active' : '' ?>"><?= $isHi ? 'शोध एवं प्रकाशन' : 'Research & Recognition' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=events' . $langSuffix)) ?>" class="<?= $currentPage === 'events' ? 'active' : '' ?>"><?= $isHi ? 'कार्यशाला एवं सम्मेलन' : 'FDPs, Workshops & Events' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=awards' . $langSuffix)) ?>" class="<?= $currentPage === 'awards' ? 'active' : '' ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a>
+      </div>
+
+      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'सामाजिक प्रभाव एवं शासन' : 'Social Impact & Governance' ?></div>
+      <div class="pub-mobile-sub">
+        <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="<?= $currentPage === 'ngo' ? 'active' : '' ?>"><?= $isHi ? 'समाज कल्याण एवं स्वयंसेवक' : 'NGO & Volunteer Program' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="<?= $currentPage === 'gallery' ? 'active' : '' ?>"><?= $isHi ? 'समाचार एवं मीडिया गैलरी' : 'News, Events & Media' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>" class="<?= $currentPage === 'verify' ? 'active' : '' ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Document Verification' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=policies' . $langSuffix)) ?>" class="<?= $currentPage === 'policies' ? 'active' : '' ?>"><?= $isHi ? 'नीतियां एवं वैधानिक अभिलेख' : 'Policies & Statutory Registry' ?></a>
+      </div>
+
+      <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'contact' ? 'active' : '' ?>"><?= $isHi ? 'संपर्क करें' : 'Contact Us' ?></a>
+
+      <div class="mt-3 pt-3 border-top d-grid gap-2">
+        <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn-pub-gold"><?= $isHi ? 'दान करें' : 'Donate Now' ?></a>
+        <a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>" class="btn-pub-navy"><i class="bi bi-box-arrow-in-right"></i><span><?= $currentUser ? ($isHi ? 'ईआरपी पोर्टल' : 'ERP Portal') : ($isHi ? 'पोर्टल लॉगिन' : 'Portal Login') ?></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+    <?= $content ?>
+  </main>
+
+  <!-- Gallery Lightbox -->
+  <div id="yserf-lightbox" class="lightbox-backdrop no-print" aria-hidden="true" role="dialog" aria-label="Image Preview">
+    <div class="text-center position-relative">
+      <button type="button" data-lb-close class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow" aria-label="Close Preview">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <img src="" alt="Gallery Preview">
+      <div class="mt-3 text-white">
+        <h5 data-lb-title class="fw-semibold mb-1 text-white"></h5>
+        <p data-lb-caption class="small text-light opacity-75 mb-0"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist 4-Column Institutional Footer -->
+  <footer class="pub-footer pt-5 pb-4 mt-auto no-print">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <!-- Column 1: Foundation -->
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandShort) ?> Crest" class="pub-brand-crest">
+            <div>
+              <div class="fw-semibold text-white fs-5 lh-1"><?= View::e($brandShort) ?></div>
+              <small class="text-light opacity-75"><?= View::e($orgFullName) ?></small>
+            </div>
+          </div>
+          <p class="small text-light opacity-75 mb-3" style="max-width: 340px;">
+            <?= View::e($footerAbout ?: 'Advancing accessible education, multidisciplinary research, and grassroots social welfare across communities.') ?>
+          </p>
+          <div class="d-flex gap-2">
+            <a href="<?= View::e($app->url('index.php?page=institutions#media' . $langSuffix)) ?>" class="pub-social-btn" aria-label="YSERF Media"><i class="bi bi-globe2"></i></a>
+            <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="pub-social-btn" aria-label="Media Gallery"><i class="bi bi-images"></i></a>
+            <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="pub-social-btn" aria-label="Contact YSERF"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: About -->
+        <div class="col-6 col-lg-2">
+          <h6><?= $isHi ? 'संस्थान' : 'About' ?></h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="<?= View::e($app->url('index.php?page=about' . $langSuffix)) ?>"><?= $isHi ? 'परिचय' : 'About YSERF' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=vision' . $langSuffix)) ?>"><?= $isHi ? 'दृष्टि एवं मिशन' : 'Vision & Mission' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=leadership' . $langSuffix)) ?>"><?= $isHi ? 'न्यासी एवं नेतृत्व' : 'Trustees & Leadership' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>"><?= $isHi ? 'संपर्क' : 'Contact' ?></a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Explore -->
+        <div class="col-6 col-lg-3">
+          <h6><?= $isHi ? 'अन्वेषण' : 'Explore' ?></h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>"><?= $isHi ? 'शैक्षणिक पाठ्यक्रम' : 'Academics' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>"><?= $isHi ? 'विभाग' : 'Departments' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=institutions' . $langSuffix)) ?>"><?= $isHi ? 'संस्थान' : 'Institutions' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>"><?= $isHi ? 'अनुसंधान' : 'Research' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'सामाजिक प्रभाव' : 'Social Impact' ?></a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Connect -->
+        <div class="col-lg-3">
+          <h6><?= $isHi ? 'जुड़ें' : 'Connect' ?></h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="mailto:<?= View::e($contactEmail) ?>"><?= View::e($contactEmail) ?></a></li>
+            <li><a href="tel:<?= View::e(preg_replace('/\s+/', '', $contactPhone)) ?>"><?= View::e($contactPhone) ?></a></li>
+            <li class="text-light opacity-75"><?= View::e($regOffice) ?></li>
+            <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="text-warning fw-semibold"><?= $isHi ? 'दान करें' : 'Donate Now' ?></a></li>
+            <li><a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
+        <div>Copyright &copy; <?= date('Y') ?> <?= View::e($brandShort) ?>. All rights reserved.</div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="<?= View::e($app->url('index.php?page=policies#privacy' . $langSuffix)) ?>">Privacy Policy</a>
+          <span class="opacity-50">|</span>
+          <a href="<?= View::e($app->url('index.php?page=policies#terms' . $langSuffix)) ?>">Terms &amp; Conditions</a>
+          <span class="opacity-50">|</span>
+          <a href="<?= View::e($app->url('index.php?page=policies#disclaimer' . $langSuffix)) ?>">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="<?= View::e($app->asset('js/yserf-app.js')) ?>"></script>
-  <script src="<?= View::e($app->asset('js/sidebar.js')) ?>"></script>
+  <script src="<?= View::e($app->asset('js/public-website.js')) ?>"></script>
 </body>
 </html>

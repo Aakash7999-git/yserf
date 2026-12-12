@@ -6,20 +6,21 @@ use Yserf\Core\View;
 
 $app = App::get();
 $isHi = Translator::isHindi();
+
+View::partial('public/_page_hero', [
+    'eyebrow' => $isHi ? 'कार्यक्रम एवं संगोष्ठी' : 'Academic & Community Gatherings',
+    'title' => $isHi ? 'एफडीपी, कार्यशालाएँ, संगोष्ठी एवं सम्मेलन' : 'FDPs, Workshops, Seminars & Conferences',
+    'subtitle' => 'Register online for upcoming faculty development programs, symposia, and skill workshops.',
+    'sectionLabel' => $isHi ? 'अनुसंधान' : 'Research',
+]);
 ?>
-<section class="bg-yserf-navy text-white py-5">
-  <div class="container py-3">
-    <h1 class="fw-extrabold mb-2"><?= $isHi ? 'एफडीपी, कार्यशालाएँ, संगोष्ठी एवं सम्मेलन' : 'FDPs, Workshops, Seminars & Conferences' ?></h1>
-    <p class="text-light opacity-75 mb-0">Register online for upcoming faculty development programs, symposia, and skill workshops.</p>
-  </div>
-</section>
 
 <section class="py-5">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-7 d-grid gap-4">
+      <div class="col-lg-7 d-grid gap-4 align-content-start">
         <?php foreach ($events as $evt): ?>
-          <div id="event-<?= (int) $evt['id'] ?>" class="yserf-card">
+          <div id="event-<?= (int) $evt['id'] ?>" class="pub-card">
             <div class="row g-0">
               <div class="col-md-5">
                 <img src="<?= View::e($app->url($evt['image_path'] ?: 'assets/images/events/conference-fdp.webp')) ?>" alt="<?= View::e($evt['title_en']) ?>" class="w-100 h-100 object-fit-cover" style="min-height:190px;" loading="lazy">
@@ -29,7 +30,7 @@ $isHi = Translator::isHindi();
                   <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle text-uppercase"><?= View::e($evt['event_type']) ?></span>
                   <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> seats left</span>
                 </div>
-                <h5 class="fw-bold text-yserf-navy mb-2"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h5>
+                <h5 class="fw-bold mb-2" style="color:var(--pub-navy);"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h5>
                 <div class="small text-muted d-grid gap-1">
                   <div><i class="bi bi-calendar3 me-1"></i><?= View::e($evt['schedule_text']) ?></div>
                   <div><i class="bi bi-geo-alt me-1"></i><?= View::e($evt['venue']) ?></div>
@@ -42,8 +43,8 @@ $isHi = Translator::isHindi();
       </div>
 
       <div class="col-lg-5">
-        <div class="yserf-card p-4 yserf-sticky-panel">
-          <h4 class="fw-bold text-yserf-navy mb-1">Event / FDP Registration</h4>
+        <div class="pub-card p-4 position-sticky" style="top: 90px;">
+          <h4 class="fw-bold mb-1" style="color:var(--pub-navy);">Event / FDP Registration</h4>
           <p class="small text-muted mb-3">Reserve your seat and link your participation record.</p>
           <form id="publicEventRegForm" class="d-grid gap-3">
             <div>
@@ -75,7 +76,7 @@ $isHi = Translator::isHindi();
               </select>
             </div>
             <div id="evt-feedback" class="alert d-none mb-0" role="alert"></div>
-            <button type="submit" class="btn btn-yserf-primary py-2.5">Register Now</button>
+            <button type="submit" class="btn-pub-navy">Register Now</button>
           </form>
         </div>
       </div>

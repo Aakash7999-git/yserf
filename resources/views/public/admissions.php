@@ -7,21 +7,21 @@ use Yserf\Core\View;
 $app = App::get();
 $isHi = Translator::isHindi();
 $preselectedCourseId = $preselectedCourseId ?? 0;
+
+View::partial('public/_page_hero', [
+    'eyebrow' => 'Session 2026–27 Admissions Open',
+    'title' => $isHi ? 'ऑनलाइन प्रवेश आवेदन' : 'Online Course Admissions',
+    'subtitle' => 'Submit your admission application directly to the YSERF registry for coordinator review.',
+    'sectionLabel' => $isHi ? 'शैक्षणिक' : 'Academics',
+]);
 ?>
-<section class="bg-yserf-navy text-white py-5">
-  <div class="container py-3">
-    <span class="badge bg-warning text-dark fw-bold mb-2">Session 2026–27 Admissions Open</span>
-    <h1 class="fw-extrabold mb-2"><?= $isHi ? 'ऑनलाइन प्रवेश आवेदन' : 'Online Course Admissions' ?></h1>
-    <p class="text-light opacity-75 mb-0">Submit your admission application directly to the YSERF ERP registry for coordinator review.</p>
-  </div>
-</section>
 
 <section class="py-5">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7">
-        <div class="yserf-card p-4 p-md-5">
-          <h3 class="fw-bold text-yserf-navy mb-1"><?= $isHi ? 'प्रवेश आवेदन पत्र' : 'Admission Application Form' ?></h3>
+        <div class="pub-card p-4 p-md-5">
+          <h3 class="fw-bold mb-1" style="color:var(--pub-navy);"><?= $isHi ? 'प्रवेश आवेदन पत्र' : 'Admission Application Form' ?></h3>
           <p class="small text-muted mb-4">Fields marked with * are required. Your application receives an official YSERF reference number.</p>
 
           <form id="publicAdmissionForm" class="row g-3">
@@ -73,8 +73,8 @@ $preselectedCourseId = $preselectedCourseId ?? 0;
             </div>
             <div class="col-12">
               <div id="adm-feedback" class="alert d-none" role="alert"></div>
-              <button type="submit" class="btn btn-yserf-primary px-4 py-2.5">
-                <i class="bi bi-send-check me-1"></i>Submit Admission Application
+              <button type="submit" class="btn-pub-navy">
+                <i class="bi bi-send-check"></i><span>Submit Admission Application</span>
               </button>
             </div>
           </form>
@@ -82,8 +82,8 @@ $preselectedCourseId = $preselectedCourseId ?? 0;
       </div>
 
       <div class="col-lg-5">
-        <div class="yserf-card p-4 mb-4">
-          <h5 class="fw-bold text-yserf-navy mb-3"><i class="bi bi-list-check text-yserf-gold me-2"></i>7-Step Academic &amp; Credential Lifecycle</h5>
+        <div class="pub-card p-4 mb-4">
+          <h5 class="fw-bold mb-3" style="color:var(--pub-navy);"><i class="bi bi-list-check text-warning me-2"></i>7-Step Academic &amp; Credential Lifecycle</h5>
           <ol class="small text-muted d-grid gap-2 ps-3 mb-0">
             <li><strong>Online Application:</strong> Submit form and receive an admission reference ID.</li>
             <li><strong>Coordinator Verification:</strong> Admission Coordinator verifies eligibility and records.</li>
@@ -95,10 +95,10 @@ $preselectedCourseId = $preselectedCourseId ?? 0;
           </ol>
         </div>
 
-        <div class="yserf-card p-4 bg-yserf-navy text-white">
-          <h6 class="fw-bold text-yserf-gold mb-2">Already Enrolled?</h6>
+        <div class="pub-card p-4 text-white" style="background:var(--pub-navy);">
+          <h6 class="fw-bold text-warning mb-2">Already Enrolled?</h6>
           <p class="small text-light opacity-75 mb-3">Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.</p>
-          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn btn-yserf-gold btn-sm">Open Student Portal Login</a>
+          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-gold btn-sm">Open Student Portal Login</a>
         </div>
       </div>
     </div>

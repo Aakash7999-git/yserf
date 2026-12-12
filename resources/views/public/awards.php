@@ -6,23 +6,23 @@ use Yserf\Core\View;
 
 $app = App::get();
 $isHi = Translator::isHindi();
+
+View::partial('public/_page_hero', [
+    'eyebrow' => count($awardCategories) . ' Authorised Categories',
+    'title' => $isHi ? 'पुरस्कार, फ़ेलोशिप एवं सम्मान' : 'Awards, Fellowships & Recognitions',
+    'subtitle' => 'Honouring excellence in education, research, innovation, youth leadership, and social service.',
+    'sectionLabel' => $isHi ? 'अनुसंधान' : 'Research',
+]);
 ?>
-<section class="bg-yserf-navy text-white py-5">
-  <div class="container py-3">
-    <span class="badge bg-warning text-dark fw-bold mb-2">17 Authorised Categories</span>
-    <h1 class="fw-extrabold mb-2"><?= $isHi ? 'पुरस्कार, फ़ेलोशिप एवं सम्मान' : 'Awards, Fellowships & Recognitions' ?></h1>
-    <p class="text-light opacity-75 mb-0">Honouring excellence in education, research, innovation, youth leadership, and social service.</p>
-  </div>
-</section>
 
 <section class="py-5">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-5">
-        <div class="yserf-card p-4">
-          <img src="<?= View::e($app->asset('images/awards/awards-ceremony.webp')) ?>" alt="YSERF Awards Ceremony" class="img-fluid rounded-3 mb-3">
-          <h4 class="fw-bold text-yserf-navy mb-1">Submit Award / Fellowship Nomination</h4>
-          <p class="small text-muted mb-3">Nominations are evaluated by the Jury Committee and recorded in the central ERP.</p>
+        <div class="pub-card p-4">
+          <img src="<?= View::e($app->asset('images/awards/awards-ceremony.webp')) ?>" alt="YSERF Awards Ceremony" class="img-fluid rounded mb-3" loading="lazy">
+          <h4 class="fw-bold mb-1" style="color:var(--pub-navy);">Submit Award / Fellowship Nomination</h4>
+          <p class="small text-muted mb-3">Nominations are evaluated by the Jury Committee and recorded in the central registry.</p>
           <form id="publicAwardForm" class="d-grid gap-3">
             <div>
               <label for="awd-nominee" class="form-label small fw-bold">Nominee Name *</label>
@@ -33,7 +33,7 @@ $isHi = Translator::isHindi();
               <input type="email" id="awd-email" class="form-control" required placeholder="nominee@example.org">
             </div>
             <div>
-              <label for="awd-cat" class="form-label small fw-bold">Award Category (17) *</label>
+              <label for="awd-cat" class="form-label small fw-bold">Award Category (<?= count($awardCategories) ?>) *</label>
               <select id="awd-cat" class="form-select" required>
                 <?php foreach ($awardCategories as $cat): ?>
                   <option value="<?= (int) $cat['id'] ?>"><?= View::e($cat['group_name'] . ' — ' . Translator::bi($cat['title_en'], $cat['title_hi'])) ?></option>
@@ -45,17 +45,17 @@ $isHi = Translator::isHindi();
               <textarea id="awd-citation" rows="3" class="form-control" required placeholder="Key contributions in education, research, or social welfare..."></textarea>
             </div>
             <div id="awd-feedback" class="alert d-none mb-0" role="alert"></div>
-            <button type="submit" class="btn btn-yserf-gold py-2.5">Submit Nomination</button>
+            <button type="submit" class="btn-pub-gold">Submit Nomination</button>
           </form>
         </div>
       </div>
 
       <div class="col-lg-7 d-grid gap-4 align-content-start">
-        <div class="yserf-card p-4">
-          <h4 class="fw-bold text-yserf-navy mb-3">Recent Awardees &amp; Verified Honours</h4>
+        <div class="pub-card p-4">
+          <h4 class="fw-bold mb-3" style="color:var(--pub-navy);">Recent Awardees &amp; Verified Honours</h4>
           <div class="d-grid gap-3">
             <?php foreach ($awardees as $awd): ?>
-              <div class="p-3 rounded-3 border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="p-3 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
                   <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-1"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
                   <div class="fw-bold text-dark"><?= View::e($awd['nominee_name']) ?></div>
@@ -71,13 +71,13 @@ $isHi = Translator::isHindi();
           </div>
         </div>
 
-        <div class="yserf-card p-4">
-          <h5 class="fw-bold text-yserf-navy mb-3">All 17 Authorised Trust Deed Award &amp; Honour Categories</h5>
+        <div class="pub-card p-4">
+          <h5 class="fw-bold mb-3" style="color:var(--pub-navy);">All <?= count($awardCategories) ?> Authorised Trust Deed Award &amp; Honour Categories</h5>
           <div class="row g-2">
             <?php foreach ($awardCategories as $cat): ?>
               <div class="col-sm-6">
-                <div class="p-2.5 rounded-3 bg-light border small fw-semibold">
-                  <i class="bi bi-award text-yserf-gold me-1"></i><?= View::e(Translator::bi($cat['title_en'], $cat['title_hi'])) ?>
+                <div class="p-2 rounded bg-light border small fw-semibold">
+                  <i class="bi bi-award text-warning me-1"></i><?= View::e(Translator::bi($cat['title_en'], $cat['title_hi'])) ?>
                 </div>
               </div>
             <?php endforeach; ?>

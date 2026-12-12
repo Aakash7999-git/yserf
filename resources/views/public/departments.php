@@ -6,20 +6,21 @@ use Yserf\Core\View;
 
 $app = App::get();
 $isHi = Translator::isHindi();
+
+View::partial('public/_page_hero', [
+    'eyebrow' => $isHi ? 'शैक्षणिक विभाग' : 'Academic & Operational Divisions',
+    'title' => $isHi ? 'YSERF के 13 विभाग एवं वेबसाइट अनुभाग' : '13 Departments & Website Sections',
+    'subtitle' => $isHi ? 'शिक्षा, अनुसंधान, कौशल विकास, स्वास्थ्य, पर्यावरण और समाज कल्याण के 13 प्रमुख प्रभाग।' : 'Complete directory mapping YSERF departments to institutional programmes and welfare action.',
+    'sectionLabel' => $isHi ? 'शैक्षणिक' : 'Academics',
+]);
 ?>
-<section class="bg-yserf-navy text-white py-5">
-  <div class="container py-3">
-    <h1 class="fw-extrabold mb-2"><?= $isHi ? 'YSERF के 13 विभाग एवं वेबसाइट अनुभाग' : '13 Departments & Website Sections' ?></h1>
-    <p class="text-light opacity-75 mb-0"><?= $isHi ? 'शिक्षा, अनुसंधान, कौशल विकास, स्वास्थ्य, पर्यावरण और समाज कल्याण के 13 प्रमुख प्रभाग।' : 'Complete directory mapping YSERF departments to institutional programmes and welfare action.' ?></p>
-  </div>
-</section>
 
 <section class="py-5">
   <div class="container">
     <div class="row g-3 align-items-center mb-4">
       <div class="col-md-7">
         <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter Departments">
-          <button type="button" class="btn btn-sm btn-yserf-primary dept-cluster-btn" data-cluster="ALL">All (13)</button>
+          <button type="button" class="btn-pub-navy btn-sm dept-cluster-btn" data-cluster="ALL">All (<?= count($departments) ?>)</button>
           <button type="button" class="btn btn-sm btn-outline-secondary dept-cluster-btn" data-cluster="Education & Tech">Education &amp; Tech</button>
           <button type="button" class="btn btn-sm btn-outline-secondary dept-cluster-btn" data-cluster="Social & Health">Social &amp; Health</button>
           <button type="button" class="btn btn-sm btn-outline-secondary dept-cluster-btn" data-cluster="Rural & Green">Rural &amp; Green</button>
@@ -37,8 +38,8 @@ $isHi = Translator::isHindi();
              id="dept-<?= View::e($dept['code']) ?>"
              data-cluster="<?= View::e($dept['cluster_group']) ?>"
              data-search="<?= View::e(strtolower($dept['name_en'] . ' ' . $dept['name_hi'] . ' ' . $dept['website_section_en'] . ' ' . $dept['summary_en'])) ?>">
-          <div class="yserf-card h-100 d-flex flex-column">
-            <div class="yserf-card-img-wrap">
+          <div class="pub-card h-100 d-flex flex-column">
+            <div class="pub-card-media">
               <img src="<?= View::e($app->url($dept['image_path'] ?: 'assets/images/departments/education.webp')) ?>" alt="<?= View::e($dept['name_en']) ?>" loading="lazy">
             </div>
             <div class="p-4 flex-grow-1 d-flex flex-column">
@@ -46,8 +47,8 @@ $isHi = Translator::isHindi();
                 <span class="badge bg-primary-subtle text-primary"><?= View::e($dept['cluster_group']) ?></span>
                 <span class="small text-muted font-monospace"><?= View::e($dept['code']) ?></span>
               </div>
-              <h5 class="fw-bold text-yserf-navy mb-1"><?= View::e(Translator::bi($dept['name_en'], $dept['name_hi'])) ?></h5>
-              <div class="small fw-semibold text-yserf-saffron mb-2"><?= View::e(Translator::bi($dept['website_section_en'], $dept['website_section_hi'])) ?></div>
+              <h5 class="fw-bold mb-1" style="color:var(--pub-navy);"><?= View::e(Translator::bi($dept['name_en'], $dept['name_hi'])) ?></h5>
+              <div class="small fw-semibold mb-2" style="color:var(--pub-gold-hover);"><?= View::e(Translator::bi($dept['website_section_en'], $dept['website_section_hi'])) ?></div>
               <p class="small text-muted mb-0 flex-grow-1"><?= View::e($dept['summary_en']) ?></p>
             </div>
           </div>
@@ -55,8 +56,8 @@ $isHi = Translator::isHindi();
       <?php endforeach; ?>
     </div>
 
-    <div class="bg-white rounded-4 border shadow-sm overflow-hidden">
-      <div class="p-3 bg-light border-bottom fw-bold text-yserf-navy">विभाग एवं वेबसाइट सेक्शन तालिका (Department–Section Mapping Table)</div>
+    <div class="pub-card overflow-hidden">
+      <div class="p-3 bg-light border-bottom fw-bold" style="color:var(--pub-navy);">विभाग एवं वेबसाइट सेक्शन तालिका (Department–Section Mapping Table)</div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0 small">
           <thead class="table-dark">
@@ -99,7 +100,7 @@ $isHi = Translator::isHindi();
       btn.addEventListener('click', () => {
         activeCluster = btn.dataset.cluster;
         btns.forEach((b) => {
-          b.className = b === btn ? 'btn btn-sm btn-yserf-primary dept-cluster-btn' : 'btn btn-sm btn-outline-secondary dept-cluster-btn';
+          b.className = b === btn ? 'btn-pub-navy btn-sm dept-cluster-btn' : 'btn btn-sm btn-outline-secondary dept-cluster-btn';
         });
         applyFilter();
       });
