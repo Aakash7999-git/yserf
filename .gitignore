@@ -11,3 +11,7 @@
 !/database/backups/.gitkeep
 *.log
 .DS_Store
+/docs/security/
+.vscode/
+.idea/
+Thumbs.db

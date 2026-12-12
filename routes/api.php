@@ -173,11 +173,16 @@ if ($action === 'login') {
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
+        $redirectTarget = !empty($user['must_change_password'])
+            ? $app->url('change-password.php')
+            : (!empty($user['needs_role_selection']) ? $app->url('workspace.php') : $app->url('portal.php'));
+
         Response::json(200, [
             'success' => true,
             'message' => 'Login successful.',
+            'mustChangePassword' => !empty($user['must_change_password']),
             'needsRoleSelection' => !empty($user['needs_role_selection']),
-            'redirectTo' => !empty($user['needs_role_selection']) ? $app->url('workspace.php') : $app->url('portal.php'),
+            'redirectTo' => $redirectTarget,
             'user' => $user,
         ]);
     } catch (AuthStatusException $exception) {
@@ -494,6 +499,50 @@ if ($action === 'award_nominate') {
         Security::cleanMultiline((string) $input['citation'], 2000),
     ]);
     Response::json(201, ['success' => true, 'message' => 'Award nomination submitted for Jury evaluation.']);
+}
+
+if ($action === 'change_password') {
+    $authUser = AuthMiddleware::requireUser($request, true);
+    $currentPw = (string) ($input['currentPassword'] ?? '');
+    $newPw = (string) ($input['newPassword'] ?? '');
+    $confirmPw = (string) ($input['confirmPassword'] ?? '');
+
+    if ($currentPw === '' || mb_strlen($newPw) < 8 || !preg_match('/[A-Za-z]/', $newPw) || !preg_match('/\d/', $newPw)) {
+        Response::json(422, ['success' => false, 'message' => 'New password must be at least 8 characters and include at least one letter and one number.']);
+    }
+    if ($newPw !== $confirmPw) {
+        Response::json(422, ['success' => false, 'message' => 'New password and confirmation password do not match.']);
+    }
+    if ($newPw === $currentPw) {
+        Response::json(422, ['success' => false, 'message' => 'New password must be different from your current temporary password.']);
+    }
+
+    $uid = (int) $authUser['id'];
+    $pwStmt = $pdo->prepare('SELECT password_hash, email FROM users WHERE id = ? LIMIT 1');
+    $pwStmt->execute([$uid]);
+    $uRow = $pwStmt->fetch();
+    if (!$uRow || !password_verify($currentPw, (string) $uRow['password_hash'])) {
+        Response::json(401, ['success' => false, 'message' => 'Current password is incorrect.']);
+    }
+
+    $pdo->prepare('UPDATE users SET password_hash = ?, must_change_password = 0, password_changed_at = NOW(), failed_login_attempts = 0, locked_until = NULL WHERE id = ?')
+        ->execute([password_hash($newPw, PASSWORD_DEFAULT), $uid]);
+
+    session_regenerate_id(true);
+    $_SESSION['user']['must_change_password'] = false;
+
+    AuditService::security($pdo, $uid, 'password_changed', 'change-password', (string) $uRow['email'], 'success', 'Mandatory password change completed');
+    AuditService::log($pdo, $uid, 'user.password_change', 'user', $uid, null, null, 'User updated password');
+
+    $nextUrl = !empty($authUser['needs_role_selection'])
+        ? $app->url('workspace.php')
+        : (($authUser['role_slug'] ?? '') === 'public_user' ? $app->url('index.php') : $app->url('portal.php'));
+
+    Response::json(200, [
+        'success' => true,
+        'message' => 'Password updated successfully.',
+        'redirectTo' => $nextUrl,
+    ]);
 }
 
 // --- Authenticated ERP API Endpoints ---

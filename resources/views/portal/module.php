@@ -892,106 +892,265 @@ $d = $moduleData;
       <?php endif;
     endif; ?>
 
-    <div class="row g-4">
+    <?php
+      $totalUsersCnt = count($d['users']);
+      $activeUsersCnt = 0;
+      $inactiveUsersCnt = 0;
+      $pendingUsersCnt = 0;
+      foreach ($d['users'] as $uStatRow) {
+          $st = strtolower((string) ($uStatRow['status'] ?? ''));
+          if ($st === 'active') {
+              $activeUsersCnt++;
+          } elseif (in_array($st, ['pending_approval', 'pending_verification'], true)) {
+              $pendingUsersCnt++;
+          } else {
+              $inactiveUsersCnt++;
+          }
+      }
+    ?>
+
+    <div class="erp-page-header">
+      <div>
+        <h2>Users &amp; Roles</h2>
+        <p>Manage individual institutional accounts, role assignments, and department/institution scopes.</p>
+      </div>
       <?php if (Permissions::can($pdo, $roleId, 'admin.users')): ?>
-        <div class="col-lg-4">
-          <div class="yserf-card p-4">
-            <h6 class="fw-bold text-yserf-navy mb-3">Create Individual User Account</h6>
-            <form method="post" class="d-grid gap-2.5">
-              <input type="hidden" name="csrfToken" value="<?= View::e($csrfToken) ?>">
-              <input type="hidden" name="op" value="create_user">
-              <div><label class="form-label small fw-bold">Full Name *</label><input type="text" name="name" class="form-control" required></div>
-              <div><label class="form-label small fw-bold">Email *</label><input type="email" name="email" class="form-control" required></div>
-              <div><label class="form-label small fw-bold">Username</label><input type="text" name="username" class="form-control"></div>
-              <div>
-                <label class="form-label small fw-bold">Primary Role *</label>
-                <select name="role_id" class="form-select" required>
-                  <?php foreach ($d['roles'] as $r): ?>
-                    <option value="<?= (int) $r['id'] ?>"><?= View::e($r['display_name_en']) ?></option>
-                  <?php endforeach; ?>
-                </select>
-              </div>
-              <div>
-                <label class="form-label small fw-bold">Department Scope (Optional)</label>
-                <select name="department_id" class="form-select form-select-sm">
-                  <option value="">-- Institutional / Global --</option>
-                  <?php foreach ($d['departments'] ?? [] as $dep): ?>
-                    <option value="<?= (int) $dep['id'] ?>"><?= View::e($dep['name_en']) ?></option>
-                  <?php endforeach; ?>
-                </select>
-              </div>
-              <div><label class="form-label small fw-bold">Initial Password (min 8 chars) *</label><input type="password" name="password" minlength="8" class="form-control" required></div>
-              <button type="submit" class="btn btn-yserf-primary btn-sm">Create Account</button>
-            </form>
-          </div>
-        </div>
+        <button type="button" class="btn btn-erp-primary" data-bs-toggle="modal" data-bs-target="#createUserModal">
+          <i class="bi bi-plus-lg me-1"></i>Create User
+        </button>
       <?php endif; ?>
-      <div class="<?= Permissions::can($pdo, $roleId, 'admin.users') ? 'col-lg-8' : 'col-12' ?>">
-        <div class="yserf-card p-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h5 class="fw-bold text-yserf-navy mb-0">Individual User Accounts (<?= count($d['users']) ?>)</h5>
-            <form method="get" class="d-flex flex-wrap gap-2">
-              <input type="hidden" name="module" value="admin">
-              <input type="hidden" name="section" value="users">
-              <input type="text" name="uq" class="form-control form-control-sm" style="width:160px;" value="<?= View::e($d['searchUser'] ?? '') ?>" placeholder="Search name/email">
-              <select name="ustatus" class="form-select form-select-sm" style="width:140px;">
-                <option value="ALL">All Statuses</option>
-                <?php foreach (['active', 'pending_approval', 'pending_verification', 'suspended', 'locked', 'rejected'] as $stOpt): ?>
-                  <option value="<?= $stOpt ?>" <?= ($d['filterUserStatus'] ?? '') === $stOpt ? 'selected' : '' ?>><?= ucwords(str_replace('_', ' ', $stOpt)) ?></option>
-                <?php endforeach; ?>
-              </select>
-              <select name="urole" class="form-select form-select-sm" style="width:150px;">
-                <option value="ALL">All Roles</option>
-                <?php foreach ($d['roles'] as $rOpt): ?>
-                  <option value="<?= (int) $rOpt['id'] ?>" <?= (string) ($d['filterUserRole'] ?? '') === (string) $rOpt['id'] ? 'selected' : '' ?>><?= View::e($rOpt['display_name_en']) ?></option>
-                <?php endforeach; ?>
-              </select>
-              <button type="submit" class="btn btn-sm btn-outline-primary">Filter</button>
-            </form>
-          </div>
-          <div class="table-responsive">
-            <table class="table table-hover align-middle small yserf-datatable">
-              <thead class="table-light"><tr><th>Name</th><th>Email / Username</th><th>Assigned Roles &amp; Scope</th><th>Status</th><th class="text-end">Control</th></tr></thead>
-              <tbody>
-                <?php foreach ($d['users'] as $uRow): ?>
-                  <tr>
-                    <td class="fw-bold"><?= View::e($uRow['name']) ?></td>
-                    <td><div><?= View::e($uRow['email']) ?></div><small class="text-muted"><?= View::e($uRow['username']) ?></small></td>
-                    <td>
-                      <div class="fw-semibold text-yserf-navy"><?= View::e($uRow['assigned_role_names'] ?: $uRow['role_name']) ?></div>
-                      <?php if (!empty($uRow['dept_name']) || !empty($uRow['inst_name'])): ?>
-                        <small class="text-muted"><?= View::e(trim(($uRow['dept_name'] ?? '') . ' ' . ($uRow['inst_name'] ?? ''))) ?></small>
-                      <?php endif; ?>
-                    </td>
-                    <td><?php View::partial('components/status-badge', ['status' => $uRow['status']]); ?></td>
-                    <td class="text-end text-nowrap">
-                      <?php if (Permissions::can($pdo, $roleId, 'admin.roles')): ?>
-                        <button type="button"
-                                class="btn btn-sm btn-outline-primary py-0 me-1"
-                                onclick='openRoleScopeModal(<?= (int) $uRow["id"] ?>, <?= json_encode((string) $uRow["name"]) ?>, <?= (int) $uRow["role_id"] ?>, <?= json_encode((string) ($uRow["assigned_role_ids"] ?? (string) $uRow["role_id"])) ?>, <?= json_encode($uRow["department_id"] ? (int) $uRow["department_id"] : "") ?>, <?= json_encode($uRow["institution_id"] ? (int) $uRow["institution_id"] : "") ?>)'>
-                          Roles
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="erp-kpi-card">
+          <div class="erp-kpi-label">Total Users</div>
+          <div class="erp-kpi-value"><?= $totalUsersCnt ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="erp-kpi-card">
+          <div class="erp-kpi-label">Active Users</div>
+          <div class="erp-kpi-value" style="color:var(--erp-success);"><?= $activeUsersCnt ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="erp-kpi-card">
+          <div class="erp-kpi-label">Inactive / Suspended</div>
+          <div class="erp-kpi-value" style="color:var(--erp-danger);"><?= $inactiveUsersCnt ?></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="erp-kpi-card">
+          <div class="erp-kpi-label">Pending Approval</div>
+          <div class="erp-kpi-value" style="color:var(--erp-warning);"><?= $pendingUsersCnt ?></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="erp-panel">
+      <div class="erp-toolbar">
+        <div class="fw-semibold" style="color:var(--erp-primary);">Individual User Accounts (<?= $totalUsersCnt ?>)</div>
+        <form method="get" class="d-flex flex-wrap align-items-center gap-2">
+          <input type="hidden" name="module" value="admin">
+          <input type="hidden" name="section" value="users">
+          <input type="search" name="uq" class="form-control form-control-sm" style="width:200px;" value="<?= View::e($d['searchUser'] ?? '') ?>" placeholder="Search name, email, username">
+          <select name="urole" class="form-select form-select-sm" style="width:170px;">
+            <option value="ALL">All Roles</option>
+            <?php foreach ($d['roles'] as $rOpt): ?>
+              <option value="<?= (int) $rOpt['id'] ?>" <?= (string) ($d['filterUserRole'] ?? '') === (string) $rOpt['id'] ? 'selected' : '' ?>><?= View::e($rOpt['display_name_en']) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <select name="ustatus" class="form-select form-select-sm" style="width:155px;">
+            <option value="ALL">All Statuses</option>
+            <?php foreach (['active', 'pending_approval', 'pending_verification', 'suspended', 'locked', 'rejected'] as $stOpt): ?>
+              <option value="<?= $stOpt ?>" <?= ($d['filterUserStatus'] ?? '') === $stOpt ? 'selected' : '' ?>><?= ucwords(str_replace('_', ' ', $stOpt)) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <button type="submit" class="btn btn-sm btn-erp-primary">Filter</button>
+          <?php if (($d['searchUser'] ?? '') !== '' || ($d['filterUserStatus'] ?? 'ALL') !== 'ALL' || ($d['filterUserRole'] ?? 'ALL') !== 'ALL'): ?>
+            <a href="<?= View::e($app->url('portal.php?module=admin&section=users')) ?>" class="btn btn-sm btn-light border">Reset</a>
+          <?php endif; ?>
+        </form>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle yserf-datatable" data-dt-no-search="1">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email / Username</th>
+              <th>Assigned Role</th>
+              <th>Department / Scope</th>
+              <th>Account Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php foreach ($d['users'] as $uRow):
+              $scopeText = trim(($uRow['dept_name'] ?? '') . (!empty($uRow['dept_name']) && !empty($uRow['inst_name']) ? ' / ' : '') . ($uRow['inst_name'] ?? ''));
+              $rolesLabel = $uRow['assigned_role_names'] ?: $uRow['role_name'];
+            ?>
+              <tr>
+                <td class="fw-semibold text-nowrap" style="color:var(--erp-primary);"><?= View::e($uRow['name']) ?></td>
+                <td>
+                  <div><?= View::e($uRow['email']) ?></div>
+                  <div class="small" style="color:var(--erp-muted);"><?= View::e($uRow['username'] ?: '—') ?></div>
+                </td>
+                <td><?= View::e($rolesLabel) ?></td>
+                <td style="color:var(--erp-muted);"><?= View::e($scopeText !== '' ? $scopeText : 'Institutional / Global') ?></td>
+                <td><?php View::partial('components/status-badge', ['status' => $uRow['status']]); ?></td>
+                <td class="text-end">
+                  <div class="dropdown">
+                    <button class="btn btn-sm btn-light border dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Actions
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="font-size:13px;">
+                      <li>
+                        <button type="button" class="dropdown-item"
+                                onclick='openViewUserModal(<?= json_encode([
+                                    'name' => (string) $uRow['name'],
+                                    'email' => (string) $uRow['email'],
+                                    'username' => (string) ($uRow['username'] ?: '—'),
+                                    'roles' => (string) $rolesLabel,
+                                    'scope' => $scopeText !== '' ? $scopeText : 'Institutional / Global',
+                                    'status' => (string) $uRow['status'],
+                                    'lastLogin' => (string) ($uRow['last_login_at'] ?: 'Never'),
+                                ]) ?>)'>
+                          <i class="bi bi-eye me-2"></i>View User
                         </button>
+                      </li>
+                      <?php if (Permissions::can($pdo, $roleId, 'admin.roles')): ?>
+                        <li>
+                          <button type="button" class="dropdown-item"
+                                  onclick='openRoleScopeModal(<?= (int) $uRow["id"] ?>, <?= json_encode((string) $uRow["name"]) ?>, <?= (int) $uRow["role_id"] ?>, <?= json_encode((string) ($uRow["assigned_role_ids"] ?? (string) $uRow["role_id"])) ?>, <?= json_encode($uRow["department_id"] ? (int) $uRow["department_id"] : "") ?>, <?= json_encode($uRow["institution_id"] ? (int) $uRow["institution_id"] : "") ?>)'>
+                            <i class="bi bi-shield-check me-2"></i>Manage Roles &amp; Scope
+                          </button>
+                        </li>
                       <?php endif; ?>
                       <?php if ((int) $uRow['id'] !== (int) $user['id'] && Permissions::can($pdo, $roleId, 'admin.users')): ?>
-                        <form method="post" class="d-inline">
-                          <input type="hidden" name="csrfToken" value="<?= View::e($csrfToken) ?>">
-                          <input type="hidden" name="op" value="update_user_status">
-                          <input type="hidden" name="target_user_id" value="<?= (int) $uRow['id'] ?>">
-                          <input type="hidden" name="new_status" value="<?= $uRow['status'] === 'active' ? 'suspended' : 'active' ?>">
-                          <button type="submit" class="btn btn-sm <?= $uRow['status'] === 'active' ? 'btn-outline-danger' : 'btn-outline-success' ?> py-0">
-                            <?= $uRow['status'] === 'active' ? 'Suspend' : 'Activate' ?>
-                          </button>
-                        </form>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                          <form method="post" onsubmit="return confirm(<?= json_encode($uRow['status'] === 'active' ? 'Suspend this user account? They will be blocked from signing in.' : 'Activate this user account?') ?>);">
+                            <input type="hidden" name="csrfToken" value="<?= View::e($csrfToken) ?>">
+                            <input type="hidden" name="op" value="update_user_status">
+                            <input type="hidden" name="target_user_id" value="<?= (int) $uRow['id'] ?>">
+                            <input type="hidden" name="new_status" value="<?= $uRow['status'] === 'active' ? 'suspended' : 'active' ?>">
+                            <button type="submit" class="dropdown-item <?= $uRow['status'] === 'active' ? 'text-danger' : 'text-success' ?>">
+                              <i class="bi <?= $uRow['status'] === 'active' ? 'bi-slash-circle' : 'bi-check-circle' ?> me-2"></i>
+                              <?= $uRow['status'] === 'active' ? 'Suspend User' : 'Activate User' ?>
+                            </button>
+                          </form>
+                        </li>
                       <?php endif; ?>
-                    </td>
-                  </tr>
-                <?php endforeach; ?>
-              </tbody>
-            </table>
+                    </ul>
+                  </div>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <?php if (Permissions::can($pdo, $roleId, 'admin.users')): ?>
+      <!-- Create User Modal -->
+      <div class="modal fade" id="createUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <form method="post" class="modal-content" id="createUserForm">
+            <input type="hidden" name="csrfToken" value="<?= View::e($csrfToken) ?>">
+            <input type="hidden" name="op" value="create_user">
+            <div class="modal-header">
+              <h5 class="modal-title fw-semibold" style="color:var(--erp-primary);">Create Individual User Account</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                  <input type="text" name="name" class="form-control" required placeholder="e.g. Dr. Arvind Sharma">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Institutional Email <span class="text-danger">*</span></label>
+                  <input type="email" name="email" class="form-control" required placeholder="name@yserf.org">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Username (Optional)</label>
+                  <input type="text" name="username" class="form-control" placeholder="e.g. arvind.sharma">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Primary Role <span class="text-danger">*</span></label>
+                  <select name="role_id" class="form-select" required>
+                    <?php foreach ($d['roles'] as $r): ?>
+                      <option value="<?= (int) $r['id'] ?>"><?= View::e($r['display_name_en']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Department Scope (Optional)</label>
+                  <select name="department_id" class="form-select">
+                    <option value="">-- Institutional / Global --</option>
+                    <?php foreach ($d['departments'] ?? [] as $dep): ?>
+                      <option value="<?= (int) $dep['id'] ?>"><?= View::e($dep['name_en']) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Initial Password <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <input type="password" name="password" id="cuPassword" minlength="8" class="form-control" required placeholder="Minimum 8 characters">
+                    <button type="button" class="btn btn-outline-secondary" onclick="const i=document.getElementById('cuPassword');i.type=i.type==='password'?'text':'password';" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+                  </div>
+                  <div class="form-text" style="font-size:12px;">Minimum 8 characters, including at least one letter and one number.</div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-erp-primary">Create User Account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    <?php endif; ?>
+
+    <!-- View User Modal -->
+    <div class="modal fade" id="viewUserModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-semibold" style="color:var(--erp-primary);">User Account Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <dl class="row small mb-0">
+              <dt class="col-sm-4 text-muted">Full Name</dt><dd class="col-sm-8 fw-semibold" id="vuName"></dd>
+              <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8" id="vuEmail"></dd>
+              <dt class="col-sm-4 text-muted">Username</dt><dd class="col-sm-8" id="vuUsername"></dd>
+              <dt class="col-sm-4 text-muted">Assigned Roles</dt><dd class="col-sm-8" id="vuRoles"></dd>
+              <dt class="col-sm-4 text-muted">Scope</dt><dd class="col-sm-8" id="vuScope"></dd>
+              <dt class="col-sm-4 text-muted">Status</dt><dd class="col-sm-8 text-capitalize" id="vuStatus"></dd>
+              <dt class="col-sm-4 text-muted">Last Login</dt><dd class="col-sm-8" id="vuLastLogin"></dd>
+            </dl>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button>
           </div>
         </div>
       </div>
     </div>
+    <script>
+      function openViewUserModal(u) {
+        document.getElementById('vuName').textContent = u.name || '';
+        document.getElementById('vuEmail').textContent = u.email || '';
+        document.getElementById('vuUsername').textContent = u.username || '—';
+        document.getElementById('vuRoles').textContent = u.roles || '';
+        document.getElementById('vuScope').textContent = u.scope || '';
+        document.getElementById('vuStatus').textContent = (u.status || '').replace(/_/g, ' ');
+        document.getElementById('vuLastLogin').textContent = u.lastLogin || 'Never';
+        new bootstrap.Modal(document.getElementById('viewUserModal')).show();
+      }
+    </script>
 
     <?php if (Permissions::can($pdo, $roleId, 'admin.roles')): ?>
       <!-- Role & Department/Institution Scope Assignment Modal -->

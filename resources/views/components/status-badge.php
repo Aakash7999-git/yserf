@@ -4,23 +4,26 @@ use Yserf\Core\View;
 
 $status = strtolower(trim((string) ($status ?? 'pending')));
 $map = [
-    'active' => 'bg-success-subtle text-success border-success-subtle',
-    'published' => 'bg-success-subtle text-success border-success-subtle',
-    'approved' => 'bg-success-subtle text-success border-success-subtle',
-    'issued' => 'bg-success-subtle text-success border-success-subtle',
-    'paid' => 'bg-success-subtle text-success border-success-subtle',
-    'completed' => 'bg-success-subtle text-success border-success-subtle',
-    'awarded' => 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
-    'open' => 'bg-primary-subtle text-primary border-primary-subtle',
-    'submitted' => 'bg-info-subtle text-info-emphasis border-info-subtle',
-    'pending' => 'bg-warning-subtle text-warning-emphasis border-warning-subtle',
-    'under_review' => 'bg-info-subtle text-info-emphasis border-info-subtle',
-    'revoked' => 'bg-danger-subtle text-danger border-danger-subtle',
-    'rejected' => 'bg-danger-subtle text-danger border-danger-subtle',
-    'suspended' => 'bg-danger-subtle text-danger border-danger-subtle',
+    'active' => 'erp-badge-success',
+    'published' => 'erp-badge-success',
+    'approved' => 'erp-badge-success',
+    'issued' => 'erp-badge-success',
+    'paid' => 'erp-badge-success',
+    'completed' => 'erp-badge-success',
+    'awarded' => 'erp-badge-warning',
+    'open' => 'erp-badge-info',
+    'submitted' => 'erp-badge-info',
+    'under_review' => 'erp-badge-info',
+    'pending' => 'erp-badge-warning',
+    'pending_approval' => 'erp-badge-warning',
+    'pending_verification' => 'erp-badge-warning',
+    'revoked' => 'erp-badge-danger',
+    'rejected' => 'erp-badge-danger',
+    'suspended' => 'erp-badge-danger',
+    'locked' => 'erp-badge-danger',
 ];
-$cls = $map[$status] ?? 'bg-secondary-subtle text-secondary border-secondary-subtle';
+$cls = $map[$status] ?? 'erp-badge-neutral';
 ?>
-<span class="badge rounded-pill border px-2.5 py-1 text-capitalize <?= View::e($cls) ?>">
+<span class="erp-badge text-capitalize <?= View::e($cls) ?>">
   <?= View::e(str_replace('_', ' ', $status)) ?>
 </span>

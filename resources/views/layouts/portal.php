@@ -72,9 +72,7 @@ $langToggleUrl = '?' . http_build_query($queryParams);
                   data-target="<?= View::e($submenuId) ?>"
                   aria-expanded="<?= $expanded ? 'true' : 'false' ?>"
                   title="<?= View::e($isHi ? $group['label_hi'] : $group['label_en']) ?>">
-            <span class="d-flex align-items-center gap-2">
-              <span class="sidebar-group-label"><?= View::e($isHi ? $group['label_hi'] : $group['label_en']) ?></span>
-            </span>
+            <span class="sidebar-group-label"><?= View::e($isHi ? $group['label_hi'] : $group['label_en']) ?></span>
             <i class="bi bi-chevron-right sidebar-group-chevron"></i>
           </button>
 
@@ -87,6 +85,8 @@ $langToggleUrl = '?' . http_build_query($queryParams);
             ?>
               <a href="<?= View::e($href) ?>"
                  class="sidebar-link <?= $isCurrent ? 'active' : '' ?>"
+                 data-bs-toggle="tooltip"
+                 data-bs-placement="right"
                  title="<?= View::e($itemLabel) ?>">
                 <i class="bi <?= View::e($item['icon']) ?>"></i>
                 <span class="sidebar-link-label"><?= View::e($itemLabel) ?></span>
@@ -103,9 +103,6 @@ $langToggleUrl = '?' . http_build_query($queryParams);
         <div class="text-white fw-semibold small text-truncate"><?= View::e($user['name']) ?></div>
         <div class="text-secondary text-truncate" style="font-size:0.72rem;"><?= View::e($user['email']) ?></div>
       </div>
-      <button type="button" id="portal-logout-btn" class="btn btn-sm btn-outline-light border-0" title="<?= View::e(Translator::get('logout')) ?>" aria-label="Sign out">
-        <i class="bi bi-box-arrow-right"></i>
-      </button>
     </div>
   </aside>
 
@@ -131,23 +128,33 @@ $langToggleUrl = '?' . http_build_query($queryParams);
       </div>
 
       <div class="d-flex align-items-center gap-2 flex-shrink-0">
-        <?php if (count($availableRoles) > 1): ?>
-          <a href="<?= View::e($app->url('workspace.php')) ?>" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="border-radius:4px;" title="<?= View::e(Translator::get('switch_workspace')) ?>">
-            <i class="bi bi-arrow-left-right"></i><span class="d-none d-md-inline"><?= View::e(Translator::get('switch_workspace')) ?></span>
-          </a>
-        <?php endif; ?>
-
-        <a href="<?= View::e($app->url('index.php')) ?>" class="btn btn-sm btn-light border d-none d-sm-inline-flex align-items-center gap-1" style="border-radius:4px;" title="Public Website">
+        <a href="<?= View::e($app->url('index.php')) ?>" class="btn btn-sm btn-light border d-none d-sm-inline-flex align-items-center gap-1" title="Public Website">
           <i class="bi bi-globe"></i><span class="d-none d-xl-inline"><?= $isHi ? 'वेबसाइट' : 'Public Site' ?></span>
         </a>
 
-        <a href="<?= View::e($langToggleUrl) ?>" class="btn btn-sm btn-light border" style="border-radius:4px;">
+        <a href="<?= View::e($langToggleUrl) ?>" class="btn btn-sm btn-light border">
           <span><?= $isHi ? 'EN' : 'हिन्दी' ?></span>
         </a>
 
-        <span class="erp-badge erp-badge-neutral d-none d-md-inline-flex">
-          <?= View::e($isHi ? ($user['role_name_hi'] ?? $user['role_name']) : $user['role_name']) ?>
-        </span>
+        <div class="dropdown">
+          <button class="btn btn-sm btn-light border dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="d-none d-md-inline fw-semibold"><?= View::e($user['name']) ?></span>
+            <span class="erp-badge erp-badge-info d-none d-lg-inline"><?= View::e($isHi ? ($user['role_name_hi'] ?? $user['role_name']) : $user['role_name']) ?></span>
+            <i class="bi bi-person-circle d-md-none"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:220px;font-size:13.5px;">
+            <li class="px-3 py-2 border-bottom">
+              <div class="fw-semibold text-dark"><?= View::e($user['name']) ?></div>
+              <div class="small text-muted"><?= View::e($user['email']) ?></div>
+            </li>
+            <?php if (count($availableRoles) > 1): ?>
+              <li><a class="dropdown-item py-2" href="<?= View::e($app->url('workspace.php')) ?>"><i class="bi bi-arrow-left-right me-2"></i><?= View::e(Translator::get('switch_workspace')) ?></a></li>
+            <?php endif; ?>
+            <li><a class="dropdown-item py-2" href="<?= View::e($app->url('change-password.php')) ?>"><i class="bi bi-key me-2"></i>Change Password</a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><button type="button" id="portal-logout-btn" class="dropdown-item py-2 text-danger"><i class="bi bi-box-arrow-right me-2"></i><?= View::e(Translator::get('logout')) ?></button></li>
+          </ul>
+        </div>
       </div>
     </header>
 
@@ -177,7 +184,14 @@ $langToggleUrl = '?' . http_build_query($queryParams);
     });
     if (typeof jQuery !== 'undefined' && jQuery.fn.DataTable) {
       jQuery('.yserf-datatable').each(function () {
-        jQuery(this).DataTable({ pageLength: 15, ordering: true, autoWidth: false });
+        const $el = jQuery(this);
+        const noSearch = $el.attr('data-dt-no-search') === '1';
+        $el.DataTable({
+          pageLength: 15,
+          ordering: true,
+          searching: !noSearch,
+          autoWidth: false
+        });
       });
     }
   </script>

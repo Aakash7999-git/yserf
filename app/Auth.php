@@ -20,7 +20,7 @@ final class Auth
         $stmt = $pdo->prepare(
             'SELECT u.id, u.role_id, u.name, u.username, u.email, u.password_hash, u.active,
                     u.status, u.department_id, u.institution_id, u.preferred_lang,
-                    u.failed_login_attempts, u.locked_until
+                    u.failed_login_attempts, u.locked_until, u.must_change_password
              FROM users u
              WHERE (LOWER(u.email) = ? OR LOWER(u.username) = ?)
              LIMIT 1'
@@ -102,6 +102,7 @@ final class Auth
             'username' => (string) ($user['username'] ?? ''),
             'email' => (string) $user['email'],
             'needs_role_selection' => count($roles) > 1,
+            'must_change_password' => !empty($user['must_change_password']),
             'last_activity' => time(),
         ];
         $_SESSION['user_roles'] = $roles;
