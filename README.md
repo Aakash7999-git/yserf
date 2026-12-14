@@ -9,7 +9,7 @@ Bilingual (English / Hindi) institutional public website integrated with a 14-ro
 
 - **Public Institutional Website (`public/index.php`):** Editorial layout (`Lora` + `Inter`), 17 bilingual pages (`home`, `about`, `vision`, `leadership`, `departments`, `institutions`, `courses`, `admissions`, `research`, `events`, `awards`, `ngo`, `donate`, `gallery`, `verify`, `contact`, `policies`), horizontal navigation, and QR document verification.
 - **Enterprise ERP (`public/portal.php`, `public/login.php`):** Unified single-entry authentication (`Inter`, `#172A45` / `#F5F7FA`), server-side RBAC (`AccessPolicy`, `Permissions`), mandatory first-login password change (`public/change-password.php`), 13 authenticated role workspaces, PDF + QR generation (`Dompdf` + `QRCode` stored in `storage/documents/`), and Razorpay server-side order/signature/webhook integration.
-- **Database (`database/migrations/`):** 70 InnoDB tables (`001` through `014`) with `utf8mb4_unicode_ci`.
+- **Database (`database/yserf.sql`):** One standalone installer for the 70-table InnoDB database, including the initial application records.
 
 ---
 
@@ -29,12 +29,8 @@ Bilingual (English / Hindi) institutional public website integrated with a 14-ro
    ```
 2. **Configure environment:**
    Copy `.env.example` to `.env` and set your database credentials and `APP_BASE_URL=http://127.0.0.1:8000`.
-3. **Create & migrate database:**
-   Create database `yserf` (`utf8mb4_unicode_ci`), run `database/migrations/001_*.sql` through `014_*.sql` in order, then run:
-   ```bash
-   php database/seeds/seed_core.php
-   php database/seeds/seed_cms.php
-   ```
+3. **Install the database:**
+   For a fresh installation, import `database/yserf.sql` through phpMyAdmin. It creates and selects the `yserf` database and includes the schema and initial application data. The installer does not drop or overwrite existing tables; use an empty database.
 4. **Run locally:**
    ```bash
    php -S 127.0.0.1:8000 -t public
