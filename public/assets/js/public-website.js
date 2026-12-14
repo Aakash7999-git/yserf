@@ -39,8 +39,81 @@
     }
   });
 
-  // 2. Gentle scroll-reveal observer
-  const reveals = document.querySelectorAll('.reveal');
+  // 1b. Hero Background Slideshow (3.6s seamless layered crossfade, preloaded)
+  const heroContainer = document.querySelector('[data-hero-slideshow]');
+  if (heroContainer) {
+    const slides = Array.from(heroContainer.querySelectorAll('.pub-hero-slide'));
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (slides.length > 1 && !prefersReduced) {
+      let current = 0;
+
+      const ensureLoaded = (img) => {
+        if (!img) return Promise.resolve(false);
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve(true);
+        return new Promise((resolve) => {
+          const pre = new Image();
+          pre.onload = () => {
+            if (typeof pre.decode === 'function') {
+              pre.decode().then(() => resolve(true)).catch(() => resolve(true));
+            } else {
+              resolve(true);
+            }
+          };
+          pre.onerror = () => resolve(false);
+          pre.src = img.currentSrc || img.getAttribute('src') || '';
+        });
+      };
+
+      const preloadAll = () => {
+        slides.slice(1).forEach((img) => {
+          ensureLoaded(img);
+        });
+      };
+      if (document.readyState === 'complete') {
+        preloadAll();
+      } else {
+        window.addEventListener('load', preloadAll, { once: true });
+      }
+
+      const advanceSlide = async () => {
+        const next = (current + 1) % slides.length;
+        const ok = await ensureLoaded(slides[next]);
+        if (ok && next !== current) {
+          slides.forEach((s) => s.classList.remove('is-prev'));
+          slides[current].classList.add('is-prev');
+          slides[current].classList.remove('is-active');
+          slides[next].classList.add('is-active');
+          current = next;
+        }
+        window.setTimeout(advanceSlide, 3600);
+      };
+      window.setTimeout(advanceSlide, 3600);
+    }
+  }
+
+  // 1c. Sticky navbar scroll elevation + hide floating Donate when mobile menu opens
+  const navbarWrap = document.querySelector('.pub-navbar-wrap');
+  if (navbarWrap) {
+    const syncNavScroll = () => {
+      navbarWrap.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    syncNavScroll();
+    window.addEventListener('scroll', syncNavScroll, { passive: true });
+  }
+
+  const donateButton = document.querySelector('.pub-floating-donate');
+  const mobileDrawer = document.getElementById('pubMobileMenu');
+  if (donateButton && mobileDrawer) {
+    mobileDrawer.addEventListener('show.bs.offcanvas', () => {
+      donateButton.classList.add('is-drawer-hidden');
+    });
+    mobileDrawer.addEventListener('hidden.bs.offcanvas', () => {
+      donateButton.classList.remove('is-drawer-hidden');
+    });
+  }
+
+  // 2. Gentle scroll-reveal observer with immediate visible-area fallback
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && reveals.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -51,11 +124,43 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
-    reveals.forEach((el) => observer.observe(el));
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('is-visible');
+      } else {
+        observer.observe(el);
+      }
+    });
+    // Guarantee no section ever stays hidden if scrolled quickly or in automation
+    setTimeout(() => reveals.forEach((el) => el.classList.add('is-visible')), 1400);
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 2b. Subtle verified statistics counter
+  const statNums = document.querySelectorAll('[data-countup]');
+  if (statNums.length > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-countup') || '0', 10);
+        if (target > 0) {
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 22));
+          const timer = setInterval(() => {
+            cur = Math.min(target, cur + step);
+            el.textContent = String(cur);
+            if (cur >= target) clearInterval(timer);
+          }, 28);
+        }
+        countObserver.unobserve(el);
+      });
+    }, { threshold: 0.15 });
+    statNums.forEach((el) => countObserver.observe(el));
   }
 
   // 3. Gallery Lightbox
@@ -92,4 +197,109 @@
       if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
     });
   }
+
+  // 4. Custom YSERF Foundation Anthem Audio Player (no autoplay, mutual pause with video)
+  const audioBoxes = document.querySelectorAll('[data-audio-player]');
+  const pageVideos = Array.from(document.querySelectorAll('.pub-video-frame video'));
+
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  };
+
+  audioBoxes.forEach((box) => {
+    const audio = box.querySelector('audio');
+    const playBtn = box.querySelector('[data-audio-toggle]');
+    const playIcon = box.querySelector('[data-audio-toggle] i');
+    const seek = box.querySelector('[data-audio-seek]');
+    const curEl = box.querySelector('[data-audio-current]');
+    const durEl = box.querySelector('[data-audio-duration]');
+    const muteBtn = box.querySelector('[data-audio-mute]');
+    const muteIcon = box.querySelector('[data-audio-mute] i');
+    const volRange = box.querySelector('[data-audio-volume]');
+    if (!audio || !playBtn) return;
+
+    const syncPlayIcon = () => {
+      const playing = !audio.paused && !audio.ended;
+      if (playIcon) {
+        playIcon.className = playing ? 'bi bi-pause-fill' : 'bi bi-play-fill';
+      }
+      playBtn.setAttribute('aria-label', playing ? 'Pause anthem' : 'Play anthem');
+    };
+
+    const syncMuteIcon = () => {
+      const muted = audio.muted || audio.volume === 0;
+      if (muteIcon) {
+        muteIcon.className = muted ? 'bi bi-volume-mute-fill' : 'bi bi-volume-up-fill';
+      }
+      if (muteBtn) muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
+    };
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (durEl) durEl.textContent = fmtTime(audio.duration);
+      if (seek && Number.isFinite(audio.duration)) seek.max = String(Math.floor(audio.duration));
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (curEl) curEl.textContent = fmtTime(audio.currentTime);
+      if (seek && Number.isFinite(audio.duration) && audio.duration > 0) {
+        seek.value = String(Math.floor(audio.currentTime));
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      pageVideos.forEach((v) => {
+        if (!v.paused) v.pause();
+      });
+      syncPlayIcon();
+    });
+    audio.addEventListener('pause', syncPlayIcon);
+    audio.addEventListener('ended', () => {
+      audio.currentTime = 0;
+      syncPlayIcon();
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    if (seek) {
+      seek.addEventListener('input', () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = Number(seek.value);
+        }
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+        syncMuteIcon();
+      });
+    }
+
+    if (volRange) {
+      volRange.addEventListener('input', () => {
+        const val = Math.min(1, Math.max(0, Number(volRange.value)));
+        audio.volume = val;
+        audio.muted = val === 0;
+        syncMuteIcon();
+      });
+    }
+
+    pageVideos.forEach((v) => {
+      v.addEventListener('play', () => {
+        if (!audio.paused) audio.pause();
+      });
+    });
+
+    syncPlayIcon();
+    syncMuteIcon();
+  });
 }());

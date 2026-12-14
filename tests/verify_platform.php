@@ -68,19 +68,27 @@ $headerEnd = $headerPos !== false ? strpos($enHome, '</header>', $headerPos) : f
 $headerHtml = ($headerPos !== false && $headerEnd !== false) ? substr($enHome, $headerPos, $headerEnd - $headerPos) : '';
 
 check('Public layout uses horizontal institutional navigation without ERP sidebar', !str_contains($enHome, 'portal-sidebar') && str_contains($enHome, 'pub-nav-list'));
-check('Donate Now & Portal Login buttons stay in public header', str_contains($headerHtml, 'Donate Now') && str_contains($headerHtml, 'Portal Login'));
-check('Landing page includes editorial institutional sections', str_contains($enHome, 'id="sec-hero"') && str_contains($enHome, 'id="sec-intro"') && str_contains($enHome, 'id="sec-focus"') && str_contains($enHome, 'id="sec-academics"') && str_contains($enHome, 'id="sec-social-impact"') && str_contains($enHome, 'id="sec-campaigns"') && str_contains($enHome, 'id="sec-leadership"') && str_contains($enHome, 'id="sec-cta"'));
+check('Portal Login stays in public header & Donate moves to floating bottom-right button', !str_contains($headerHtml, 'Donate Now') && str_contains($headerHtml, 'Portal Login') && str_contains($enHome, 'pub-floating-donate'));
+check('Hero displays multi-slide India/UP photo slideshow', substr_count($enHome, 'pub-hero-slide') >= 8);
+check('Landing page excludes duplicate Founder/Trustee profile gallery and showcases editorial sections', !str_contains($enHome, 'id="sec-leadership"') && !str_contains($enHome, 'pub-leader-card') && str_contains($enHome, 'id="sec-hero"') && str_contains($enHome, 'id="sec-intro"') && str_contains($enHome, 'id="sec-focus"') && str_contains($enHome, 'id="sec-academics"') && str_contains($enHome, 'id="sec-social-impact"') && str_contains($enHome, 'id="sec-campaigns"') && str_contains($enHome, 'id="sec-cta"'));
+$enAbout = httpRequest($baseUrl . 'index.php?page=about&lang=en')['body'];
+check('About page hosts Founder showcase, Our Trustees grid, +91 93699 10755, Anthem & Video', str_contains($enAbout, 'id="sec-founder"') && str_contains($enAbout, 'id="sec-trustees"') && str_contains($enAbout, 'id="sec-about-media"') && str_contains($enAbout, '+91 93699 10755') && str_contains($enAbout, 'anthemsong.mpeg') && str_contains($enAbout, 'WhatsApp%20Video%202026-12-10%20at%208.27.14%20PM.mp4'));
 
 $hiHome = httpRequest($baseUrl . 'index.php?page=home&lang=hi');
 check('Hindi homepage renders Devanagari motto', $hiHome['status'] === 200 && str_contains($hiHome['body'], 'युवा शक्ति'), "HTTP {$hiHome['status']}");
 
 // 2. Verify all image files referenced in home + DB exist on disk
 $publicDir = dirname(__DIR__) . '/public/';
-$imgPaths = $pdo->query('SELECT image_path FROM departments UNION SELECT image_path FROM courses UNION SELECT image_path FROM institutions UNION SELECT image_path FROM ngo_projects UNION SELECT image_path FROM cms_posts WHERE image_path IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN);
+$imgPaths = $pdo->query('SELECT image_path FROM departments UNION SELECT image_path FROM courses UNION SELECT image_path FROM institutions UNION SELECT image_path FROM ngo_projects UNION SELECT image_path FROM cms_posts WHERE image_path IS NOT NULL UNION SELECT photo_path FROM trustees WHERE photo_path IS NOT NULL')->fetchAll(PDO::FETCH_COLUMN);
 $imgPaths[] = 'assets/images/logo/yserf-crest.webp';
 $imgPaths[] = 'assets/images/hero/education-banner.webp';
+for ($s = 2; $s <= 8; $s++) {
+    $imgPaths[] = "assets/images/hero/slide-{$s}-" . [2=>'classroom',3=>'technology',4=>'research',5=>'welfare',6=>'healthcare',7=>'vocational',8=>'environment'][$s] . '.webp';
+}
 $imgPaths[] = 'assets/images/about/foundation-library.webp';
 $imgPaths[] = 'assets/images/volunteers/volunteer-hub.webp';
+$imgPaths[] = 'assets/audio/anthemsong.mpeg';
+$imgPaths[] = 'assets/video/WhatsApp Video 2026-12-10 at 8.27.14 PM.mp4';
 $missingImgs = [];
 foreach (array_unique($imgPaths) as $rel) {
     if ($rel && !is_file($publicDir . ltrim($rel, '/'))) {

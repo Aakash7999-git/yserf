@@ -194,9 +194,6 @@ $governancePages = ['verify', 'policies'];
 
       <!-- Header Primary Actions + Mobile Trigger -->
       <div class="pub-header-actions">
-        <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn-pub-gold pub-header-cta">
-          <span><?= $isHi ? 'दान करें' : 'Donate Now' ?></span>
-        </a>
         <?php if ($currentUser): ?>
           <a href="<?= View::e($app->url('portal.php')) ?>" class="btn-pub-navy pub-header-cta">
             <i class="bi bi-speedometer2"></i><span class="d-none d-sm-inline"><?= $isHi ? 'ईआरपी पोर्टल' : 'ERP Portal' ?></span><span class="d-sm-none">Portal</span>
@@ -206,7 +203,7 @@ $governancePages = ['verify', 'policies'];
             <i class="bi bi-box-arrow-in-right"></i><span class="d-none d-sm-inline"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></span><span class="d-sm-none">Login</span>
           </a>
         <?php endif; ?>
-        <button class="btn btn-light border d-xl-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#pubMobileMenu" aria-controls="pubMobileMenu" aria-label="Open navigation menu">
+        <button class="btn pub-mobile-toggle d-xl-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#pubMobileMenu" aria-controls="pubMobileMenu" aria-label="Open navigation menu">
           <i class="bi bi-list fs-4"></i>
         </button>
       </div>
@@ -261,7 +258,6 @@ $governancePages = ['verify', 'policies'];
       <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'contact' ? 'active' : '' ?>"><?= $isHi ? 'संपर्क करें' : 'Contact Us' ?></a>
 
       <div class="mt-3 pt-3 border-top d-grid gap-2">
-        <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="btn-pub-gold"><?= $isHi ? 'दान करें' : 'Donate Now' ?></a>
         <a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>" class="btn-pub-navy"><i class="bi bi-box-arrow-in-right"></i><span><?= $currentUser ? ($isHi ? 'ईआरपी पोर्टल' : 'ERP Portal') : ($isHi ? 'पोर्टल लॉगिन' : 'Portal Login') ?></span></a>
       </div>
     </div>
@@ -339,7 +335,7 @@ $governancePages = ['verify', 'policies'];
             <li><a href="mailto:<?= View::e($contactEmail) ?>"><?= View::e($contactEmail) ?></a></li>
             <li><a href="tel:<?= View::e(preg_replace('/\s+/', '', $contactPhone)) ?>"><?= View::e($contactPhone) ?></a></li>
             <li class="text-light opacity-75"><?= View::e($regOffice) ?></li>
-            <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="text-warning fw-semibold"><?= $isHi ? 'दान करें' : 'Donate Now' ?></a></li>
+            <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="text-light fw-semibold"><?= $isHi ? 'दान करें' : 'Donate Now' ?></a></li>
             <li><a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></a></li>
           </ul>
         </div>
@@ -357,6 +353,14 @@ $governancePages = ['verify', 'policies'];
       </div>
     </div>
   </footer>
+
+  <!-- Floating Donate Button (Bottom-Right Corner) -->
+  <?php if ($currentPage !== 'donate'): ?>
+    <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="pub-floating-donate no-print" aria-label="<?= $isHi ? 'वाईएसईआरएफ को दान करें' : 'Donate to YSERF' ?>">
+      <i class="bi bi-heart-fill" aria-hidden="true"></i>
+      <span><?= $isHi ? 'दान करें' : 'Donate' ?></span>
+    </a>
+  <?php endif; ?>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="<?= View::e($app->asset('js/public-website.js')) ?>"></script>
