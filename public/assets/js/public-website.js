@@ -215,11 +215,29 @@
     const playOverlay = wrap.querySelector('[data-video-overlay-play]');
     if (!video || !playOverlay) return;
 
-    playOverlay.addEventListener('click', () => {
-      video.play().catch(() => {});
+    playOverlay.addEventListener('click', (e) => {
+      e.preventDefault();
+      const attempt = video.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => {
+          wrap.classList.add('has-started');
+        }).catch(() => {
+          video.muted = true;
+          video.play().then(() => {
+            wrap.classList.add('has-started');
+          }).catch(() => {
+            wrap.classList.add('has-started');
+          });
+        });
+      } else {
+        wrap.classList.add('has-started');
+      }
     });
     video.addEventListener('play', () => {
       wrap.classList.add('has-started');
+    });
+    video.addEventListener('ended', () => {
+      wrap.classList.remove('has-started');
     });
   });
 

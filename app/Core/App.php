@@ -78,6 +78,14 @@ final class App
 
     public function asset(string $path): string
     {
-        return $this->url('assets/' . ltrim($path, '/'));
+        $rel = 'assets/' . ltrim($path, '/');
+        $url = $this->url($rel);
+        if (str_ends_with($rel, '.css') || str_ends_with($rel, '.js')) {
+            $fsPath = $this->baseDir . '/public/' . $rel;
+            if (is_file($fsPath)) {
+                $url .= '?v=' . filemtime($fsPath);
+            }
+        }
+        return $url;
     }
 }
