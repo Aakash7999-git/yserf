@@ -14,22 +14,12 @@ $sectionUrl = $sectionUrl ?? '';
 ?>
 <section class="pub-page-hero">
   <div class="container">
-    <nav class="pub-breadcrumb" aria-label="Breadcrumb">
-      <a href="<?= View::e($app->url('index.php')) ?>"><?= $isHi ? 'मुख्य पृष्ठ' : 'Home' ?></a>
-      <?php if ($sectionLabel !== ''): ?>
-        <span aria-hidden="true">/</span>
-        <?php if ($sectionUrl !== ''): ?>
-          <a href="<?= View::e($app->url($sectionUrl)) ?>"><?= View::e($sectionLabel) ?></a>
-        <?php else: ?>
-          <span><?= View::e($sectionLabel) ?></span>
-        <?php endif; ?>
-      <?php endif; ?>
-      <span aria-hidden="true">/</span>
-      <span class="text-white" aria-current="page"><?= View::e($title) ?></span>
-    </nav>
-    <h1 class="pub-h2 text-white mb-2" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);"><?= View::e($title) ?></h1>
+    <?php if ($sectionLabel !== ''): ?>
+      <div class="pub-kicker-light mb-1"><?= View::e($sectionLabel) ?></div>
+    <?php endif; ?>
+    <h1 class="pub-h2 text-white mb-1" style="font-size: clamp(1.7rem, 2.7vw, 2.35rem);"><?= View::e($title) ?></h1>
     <?php if ($subtitle !== ''): ?>
-      <p class="text-light opacity-75 mb-0" style="max-width: 720px; font-size: 1.02rem; line-height: 1.65;"><?= View::e($subtitle) ?></p>
+      <p class="text-light opacity-75 mb-0" style="max-width: 720px; font-size: 0.96rem; line-height: 1.55;"><?= View::e($subtitle) ?></p>
     <?php endif; ?>
   </div>
 </section>

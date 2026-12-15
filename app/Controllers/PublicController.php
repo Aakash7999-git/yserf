@@ -22,10 +22,21 @@ final class PublicController
         $app = App::get();
         $pdo = $app->pdo();
         $page = strtolower(trim((string) $request->query('page', 'home')));
+        $legacyAboutRedirects = [
+            'vision' => '#sec-vision-mission',
+            'leadership' => '#sec-trustees',
+            'policies' => '#sec-policies',
+        ];
+        if (isset($legacyAboutRedirects[$page])) {
+            $reqLang = strtolower(trim((string) $request->query('lang', '')));
+            $langPart = ($reqLang === 'hi' || $reqLang === 'en') ? ('&lang=' . $reqLang) : '';
+            Response::redirect($app->url('index.php?page=about' . $langPart . $legacyAboutRedirects[$page]), 301);
+        }
+
         $allowedPages = [
-            'home', 'about', 'vision', 'leadership', 'departments', 'institutions',
+            'home', 'about', 'departments', 'institutions',
             'courses', 'admissions', 'research', 'events', 'awards', 'ngo',
-            'donate', 'gallery', 'verify', 'contact', 'policies',
+            'donate', 'gallery', 'verify', 'contact',
         ];
         if (!in_array($page, $allowedPages, true)) {
             $page = 'home';
@@ -57,8 +68,8 @@ final class PublicController
             'courses' => (int) $pdo->query('SELECT COUNT(*) FROM courses WHERE status="published"')->fetchColumn(),
             'departments' => (int) $pdo->query('SELECT COUNT(*) FROM departments WHERE status="published"')->fetchColumn(),
             'documents' => (int) $pdo->query('SELECT COUNT(*) FROM documents WHERE status="issued"')->fetchColumn(),
-            'research' => (int) $pdo->query('SELECT COUNT(*) FROM research_submissions')->fetchColumn(),
-            'projects' => (int) $pdo->query('SELECT COUNT(*) FROM ngo_projects')->fetchColumn(),
+            'research' => (int) $pdo->query('SELECT COUNT(*) FROM research_submissions WHERE status="published"')->fetchColumn(),
+            'projects' => (int) $pdo->query('SELECT COUNT(*) FROM ngo_projects WHERE status="active"')->fetchColumn(),
             'donations' => (float) $pdo->query('SELECT COALESCE(SUM(amount),0) FROM donations WHERE status="completed"')->fetchColumn(),
         ];
 
@@ -66,8 +77,31 @@ final class PublicController
         $institutions = $pdo->query('SELECT * FROM institutions WHERE status="active" ORDER BY id ASC')->fetchAll();
         $courses = $pdo->query('SELECT c.*, d.name_en AS dept_name_en, d.name_hi AS dept_name_hi FROM courses c LEFT JOIN departments d ON d.id = c.department_id WHERE c.status="published" ORDER BY c.code ASC')->fetchAll();
         $ngoProjects = $pdo->query('SELECT * FROM ngo_projects ORDER BY id ASC')->fetchAll();
-        $research = $pdo->query('SELECT * FROM research_submissions ORDER BY id DESC')->fetchAll();
+        $research = $pdo->query(
+            'SELECT submission_ref, title, authors, category, abstract, publication_serial
+             FROM research_submissions
+             WHERE status = "published"
+             ORDER BY COALESCE(published_at, submitted_at) DESC, id DESC'
+        )->fetchAll();
         $events = $pdo->query('SELECT * FROM events ORDER BY event_date ASC')->fetchAll();
+        $homepageProjects = [];
+        $upcomingEvents = [];
+        if ($page === 'home') {
+            $homepageProjects = $pdo->query(
+                'SELECT id, title_en, title_hi, location, description_en, description_hi, image_path, status, start_date
+                 FROM ngo_projects
+                 WHERE status = "active"
+                 ORDER BY start_date DESC, id DESC
+                 LIMIT 3'
+            )->fetchAll();
+            $upcomingEvents = $pdo->query(
+                'SELECT id, event_type, title_en, title_hi, schedule_text, event_date, venue, image_path
+                 FROM events
+                 WHERE status = "open" AND event_date >= CURDATE()
+                 ORDER BY event_date ASC, id ASC
+                 LIMIT 3'
+            )->fetchAll();
+        }
         $trustees = $pdo->query('SELECT * FROM trustees WHERE active=1 ORDER BY sort_order ASC')->fetchAll();
         $awardCategories = $pdo->query('SELECT * FROM award_categories WHERE active=1 ORDER BY id ASC')->fetchAll();
         $awardees = $pdo->query('SELECT an.*, ac.title_en AS category_en, ac.title_hi AS category_hi FROM award_nominations an INNER JOIN award_categories ac ON ac.id = an.category_id ORDER BY an.id DESC')->fetchAll();
@@ -90,8 +124,8 @@ final class PublicController
         $recentDocs = $pdo->query('SELECT document_type, serial_number, holder_name, status, issued_at FROM documents ORDER BY issued_at DESC LIMIT 6')->fetchAll();
 
         $defaultTitles = [
-            'home' => 'YSERF — Yuva Shakti Education, Research & Social Welfare Foundation',
-            'about' => 'About YSERF — Institutional Profile',
+            'home' => 'Yuva Shakti — Education, Research & Social Welfare Foundation',
+            'about' => 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
             'vision' => 'Vision, Mission & Objectives — YSERF',
             'leadership' => 'Trustees & Leadership — YSERF',
             'departments' => '13 Departments — YSERF',
@@ -130,8 +164,10 @@ final class PublicController
             'institutionItems' => $institutionItems,
             'courses' => $courses,
             'ngoProjects' => $ngoProjects,
+            'homepageProjects' => $homepageProjects,
             'research' => $research,
             'events' => $events,
+            'upcomingEvents' => $upcomingEvents,
             'trustees' => $trustees,
             'awardCategories' => $awardCategories,
             'awardees' => $awardees,

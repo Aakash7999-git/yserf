@@ -14,11 +14,11 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7">
-        <div class="pub-card p-4 p-md-5">
+        <div class="pub-card p-4">
           <h4 class="fw-bold mb-3" style="color:var(--pub-navy);">Send an Enquiry</h4>
           <form id="publicContactForm" class="d-grid gap-3">
             <div class="row g-3">

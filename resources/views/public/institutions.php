@@ -15,12 +15,12 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
-  <div class="container d-grid gap-5">
+<section class="pub-section">
+  <div class="container d-grid gap-4">
     <?php foreach ($institutions as $inst):
       $items = $institutionItems[$inst['pillar']] ?? [];
     ?>
-      <div id="<?= View::e($inst['pillar']) ?>" class="pub-card p-4 p-md-5">
+      <div id="<?= View::e($inst['pillar']) ?>" class="pub-card p-4">
         <div class="row g-4 align-items-center mb-4">
           <div class="col-md-4">
             <img src="<?= View::e($app->url($inst['image_path'] ?: 'assets/images/institutions/chapter54-labs.webp')) ?>" alt="<?= View::e($inst['name_en']) ?>" class="img-fluid rounded shadow-sm" loading="lazy">

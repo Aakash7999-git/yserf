@@ -112,13 +112,14 @@
     });
   }
 
-  // 2. Gentle scroll-reveal observer with immediate visible-area fallback
+  // 2. Gentle scroll-reveal observer (never hides initially visible content)
   const reveals = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && reveals.length > 0) {
+  if ('IntersectionObserver' in window && reveals.length > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            entry.target.classList.remove('is-reveal-pending');
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
@@ -128,14 +129,17 @@
     );
     reveals.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
+      if (rect.top < window.innerHeight * 0.96) {
         el.classList.add('is-visible');
       } else {
+        el.classList.add('is-reveal-pending');
         observer.observe(el);
       }
     });
-    // Guarantee no section ever stays hidden if scrolled quickly or in automation
-    setTimeout(() => reveals.forEach((el) => el.classList.add('is-visible')), 1400);
+    setTimeout(() => reveals.forEach((el) => {
+      el.classList.remove('is-reveal-pending');
+      el.classList.add('is-visible');
+    }), 1200);
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
@@ -176,16 +180,23 @@
       lightbox.setAttribute('aria-hidden', 'true');
     };
 
+    const openLightbox = (tile) => {
+      if (lbImg) {
+        lbImg.src = tile.getAttribute('data-gallery-src') || '';
+        lbImg.alt = tile.getAttribute('data-gallery-title') || 'YSERF Gallery';
+      }
+      if (lbTitle) lbTitle.textContent = tile.getAttribute('data-gallery-title') || '';
+      if (lbCaption) lbCaption.textContent = tile.getAttribute('data-gallery-caption') || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    };
     document.querySelectorAll('[data-gallery-src]').forEach((tile) => {
-      tile.addEventListener('click', () => {
-        if (lbImg) {
-          lbImg.src = tile.getAttribute('data-gallery-src') || '';
-          lbImg.alt = tile.getAttribute('data-gallery-title') || 'YSERF Gallery';
+      tile.addEventListener('click', () => openLightbox(tile));
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(tile);
         }
-        if (lbTitle) lbTitle.textContent = tile.getAttribute('data-gallery-title') || '';
-        if (lbCaption) lbCaption.textContent = tile.getAttribute('data-gallery-caption') || '';
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
       });
     });
 
@@ -198,7 +209,20 @@
     });
   }
 
-  // 4. Custom YSERF Foundation Anthem Audio Player (no autoplay, mutual pause with video)
+  // 4. Custom Video Overlay Play Button & Foundation Anthem Audio Player (no autoplay, mutual pause)
+  document.querySelectorAll('[data-video-showcase]').forEach((wrap) => {
+    const video = wrap.querySelector('video');
+    const playOverlay = wrap.querySelector('[data-video-overlay-play]');
+    if (!video || !playOverlay) return;
+
+    playOverlay.addEventListener('click', () => {
+      video.play().catch(() => {});
+    });
+    video.addEventListener('play', () => {
+      wrap.classList.add('has-started');
+    });
+  });
+
   const audioBoxes = document.querySelectorAll('[data-audio-player]');
   const pageVideos = Array.from(document.querySelectorAll('.pub-video-frame video'));
 

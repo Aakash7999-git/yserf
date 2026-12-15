@@ -15,9 +15,9 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-4">
       <?php foreach ($ngoProjects as $proj):
         $pct = $proj['beneficiaries_target'] > 0 ? min(100, round(($proj['beneficiaries_reached'] / $proj['beneficiaries_target']) * 100)) : 0;
       ?>
@@ -45,7 +45,7 @@ View::partial('public/_page_hero', [
 
     <div class="row g-4 align-items-center">
       <div class="col-lg-6">
-        <div class="pub-card p-4 p-md-5">
+        <div class="pub-card p-4">
           <h3 class="fw-bold mb-1" style="color:var(--pub-navy);">Volunteer Application</h3>
           <p class="small text-muted mb-4">Apply to join YSERF's field, mentoring, health, or rural literacy volunteer wings.</p>
           <form id="publicVolunteerForm" class="d-grid gap-3">

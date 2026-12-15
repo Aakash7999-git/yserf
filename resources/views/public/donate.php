@@ -21,12 +21,12 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div id="donation-thanks-live" class="alert alert-success border-0 shadow-sm p-4 rounded mb-4 d-none" role="status"></div>
 
     <!-- Fundraising Introduction & Featured Campaigns -->
-    <div class="mb-5">
+    <div class="mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
           <div class="pub-kicker"><?= $isHi ? 'सक्रिय अभियान' : 'Featured Campaigns' ?></div>
@@ -69,9 +69,9 @@ View::partial('public/_page_hero', [
     </div>
 
     <!-- Donation Form + Transparency & Tax Info -->
-    <div class="row g-4 mb-5" id="donation-form-card">
+    <div class="row g-4 mb-4" id="donation-form-card">
       <div class="col-lg-6">
-        <div class="pub-card p-4 p-md-5 h-100">
+        <div class="pub-card p-4 h-100">
           <div class="pub-kicker"><?= $isHi ? 'योगदान करें' : 'Make a Contribution' ?></div>
           <h3 class="fw-bold mb-1" style="color:var(--pub-navy);"><?= $isHi ? 'अभियान में योगदान करें' : 'Contribute to a Campaign' ?></h3>
           <p class="small text-muted mb-4">Records your contribution in the YSERF ledger and issues a verifiable receipt serial.</p>
@@ -123,7 +123,7 @@ View::partial('public/_page_hero', [
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="don-consent" required checked>
               <label class="form-check-label small text-muted" for="don-consent">
-                I confirm this contribution is made voluntarily and agree to YSERF's <a href="<?= View::e($app->url('index.php?page=policies')) ?>" class="text-decoration-underline">donation &amp; privacy policy</a>.
+                I confirm this contribution is made voluntarily and agree to YSERF's <a href="<?= View::e($app->url('index.php?page=about#sec-policies')) ?>" class="text-decoration-underline">donation &amp; privacy policy</a>.
               </label>
             </div>
             <div id="don-feedback" class="alert d-none mb-0" role="alert"></div>
@@ -183,7 +183,7 @@ View::partial('public/_page_hero', [
     </div>
 
     <!-- Frequently Asked Questions -->
-    <div class="pub-card p-4 p-md-5">
+    <div class="pub-card p-4">
       <div class="pub-kicker">Donor FAQs</div>
       <h3 class="pub-h2 mb-4" style="font-size:1.5rem;">Frequently Asked Questions</h3>
       <div class="row g-4 small">

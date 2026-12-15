@@ -19,7 +19,7 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-3 align-items-center mb-4">
       <div class="col-lg-8">

@@ -25,9 +25,10 @@ final class Response
         exit;
     }
 
-    public static function redirect(string $url): never
+    public static function redirect(string $url, int $status = 302): never
     {
         self::sendSecurityHeaders();
+        http_response_code($status);
         header('Location: ' . $url);
         exit;
     }

@@ -15,7 +15,7 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-3 align-items-center mb-4">
       <div class="col-md-7">
@@ -32,7 +32,7 @@ View::partial('public/_page_hero', [
       </div>
     </div>
 
-    <div class="row g-4 mb-5" id="departmentsGrid">
+    <div class="row g-4 mb-4" id="departmentsGrid">
       <?php foreach ($departments as $dept): ?>
         <div class="col-md-6 col-lg-4 dept-item"
              id="dept-<?= View::e($dept['code']) ?>"

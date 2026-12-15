@@ -15,9 +15,9 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
-    <div class="row g-4 mb-5 align-items-center">
+    <div class="row g-4 mb-4 align-items-center">
       <div class="col-md-5">
         <div class="pub-card border-0 shadow-sm">
           <div class="pub-card-media" style="aspect-ratio:4/3;">

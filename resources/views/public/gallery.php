@@ -15,11 +15,11 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="pub-kicker"><?= $isHi ? 'प्रेस एवं घोषणाएँ' : 'Press & Announcements' ?></div>
     <h2 class="pub-h2 mb-4" style="font-size:1.6rem;"><?= $isHi ? 'ताज़ा समाचार' : 'Foundation News & Updates' ?></h2>
-    <div class="row g-4 mb-5">
+    <div class="row g-4 mb-4">
       <?php foreach ($newsPosts as $post): ?>
         <div class="col-md-4">
           <div class="pub-card h-100 d-flex flex-column">

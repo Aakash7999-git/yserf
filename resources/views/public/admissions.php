@@ -16,11 +16,11 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7">
-        <div class="pub-card p-4 p-md-5">
+        <div class="pub-card p-4">
           <h3 class="fw-bold mb-1" style="color:var(--pub-navy);"><?= $isHi ? 'प्रवेश आवेदन पत्र' : 'Admission Application Form' ?></h3>
           <p class="small text-muted mb-4">Fields marked with * are required. Your application receives an official YSERF reference number.</p>
 

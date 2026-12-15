@@ -50,17 +50,26 @@ function httpRequest(string $url, string $method = 'GET', ?array $json = null, ?
     return ['status' => $status, 'body' => $body, 'redirect' => $loc];
 }
 
-// 1. Test all 17 public pages (EN + HI)
+// 1. Test active public pages (EN + HI) & consolidated About Us redirects
 $pages = [
-    'home', 'about', 'vision', 'leadership', 'departments', 'institutions',
+    'home', 'about', 'departments', 'institutions',
     'courses', 'admissions', 'research', 'events', 'awards', 'ngo',
-    'donate', 'gallery', 'verify', 'contact', 'policies',
+    'donate', 'gallery', 'verify', 'contact',
 ];
 
 foreach ($pages as $p) {
     $res = httpRequest($baseUrl . "index.php?page={$p}&lang=en");
     $noPhpErr = !str_contains($res['body'], 'Fatal error') && !str_contains($res['body'], 'Warning:') && !str_contains($res['body'], 'Parse error');
     check("Public page [{$p}] (EN)", $res['status'] === 200 && $noPhpErr, "HTTP {$res['status']}");
+}
+$legacyRedirects = [
+    'vision' => '#sec-vision-mission',
+    'leadership' => '#sec-trustees',
+    'policies' => '#sec-policies',
+];
+foreach ($legacyRedirects as $oldSlug => $anchor) {
+    $res = httpRequest($baseUrl . "index.php?page={$oldSlug}&lang=en");
+    check("Legacy URL [{$oldSlug}] redirects cleanly (301) to consolidated About Us", $res['status'] === 301 && str_contains($res['redirect'], 'page=about') && str_contains($res['redirect'], $anchor), "HTTP {$res['status']} -> {$res['redirect']}");
 }
 $enHome = httpRequest($baseUrl . 'index.php?page=home&lang=en')['body'];
 $headerPos = strpos($enHome, '<header class="pub-navbar-wrap');
@@ -72,7 +81,7 @@ check('Portal Login stays in public header & Donate moves to floating bottom-rig
 check('Hero displays multi-slide India/UP photo slideshow', substr_count($enHome, 'pub-hero-slide') >= 8);
 check('Landing page excludes duplicate Founder/Trustee profile gallery and showcases editorial sections', !str_contains($enHome, 'id="sec-leadership"') && !str_contains($enHome, 'pub-leader-card') && str_contains($enHome, 'id="sec-hero"') && str_contains($enHome, 'id="sec-intro"') && str_contains($enHome, 'id="sec-focus"') && str_contains($enHome, 'id="sec-academics"') && str_contains($enHome, 'id="sec-social-impact"') && str_contains($enHome, 'id="sec-campaigns"') && str_contains($enHome, 'id="sec-cta"'));
 $enAbout = httpRequest($baseUrl . 'index.php?page=about&lang=en')['body'];
-check('About page hosts Founder showcase, Our Trustees grid, +91 93699 10755, Anthem & Video', str_contains($enAbout, 'id="sec-founder"') && str_contains($enAbout, 'id="sec-trustees"') && str_contains($enAbout, 'id="sec-about-media"') && str_contains($enAbout, '+91 93699 10755') && str_contains($enAbout, 'anthemsong.mpeg') && str_contains($enAbout, 'WhatsApp%20Video%202026-12-10%20at%208.27.14%20PM.mp4'));
+check('Consolidated About Us hosts all merged sections, Founder, 7 Trustees, Media Head, Anthem, Video & Policies', str_contains($enAbout, 'id="sec-about-hero"') && str_contains($enAbout, 'id="sec-about-foundation"') && str_contains($enAbout, 'id="sec-vision-mission"') && str_contains($enAbout, 'id="sec-objectives"') && str_contains($enAbout, 'id="sec-founder"') && str_contains($enAbout, 'id="sec-trustees"') && str_contains($enAbout, 'id="sec-media-head"') && str_contains($enAbout, 'id="sec-org-structure"') && str_contains($enAbout, 'id="sec-about-media"') && str_contains($enAbout, 'id="sec-policies"') && str_contains($enAbout, 'id="sec-commitment"') && str_contains($enAbout, 'id="sec-about-cta"') && str_contains($enAbout, '+91 93699 10755') && str_contains($enAbout, 'Aakash Pandey') && str_contains($enAbout, 'anthemsong.mpeg') && str_contains($enAbout, 'WhatsApp%20Video%202026-12-10%20at%208.27.14%20PM.mp4'));
 
 $hiHome = httpRequest($baseUrl . 'index.php?page=home&lang=hi');
 check('Hindi homepage renders Devanagari motto', $hiHome['status'] === 200 && str_contains($hiHome['body'], 'युवा शक्ति'), "HTTP {$hiHome['status']}");

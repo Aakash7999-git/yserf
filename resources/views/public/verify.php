@@ -15,11 +15,11 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7">
-        <div class="pub-card p-4 p-md-5">
+        <div class="pub-card p-4">
           <form method="get" action="<?= View::e($app->url('index.php')) ?>" class="row g-2 mb-4">
             <input type="hidden" name="page" value="verify">
             <div class="col-sm-8">

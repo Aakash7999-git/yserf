@@ -15,7 +15,7 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="py-5">
+<section class="pub-section">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7 d-grid gap-4 align-content-start">
