@@ -33,9 +33,20 @@ final class PublicController
             Response::redirect($app->url('index.php?page=about' . $langPart . $legacyAboutRedirects[$page]), 301);
         }
 
+        $legacyWorksRedirects = [
+            'departments' => '#sec-departments',
+            'institutions' => '#sec-institutions',
+            'research' => '#sec-research',
+        ];
+        if (isset($legacyWorksRedirects[$page])) {
+            $reqLang = strtolower(trim((string) $request->query('lang', '')));
+            $langPart = ($reqLang === 'hi' || $reqLang === 'en') ? ('&lang=' . $reqLang) : '';
+            Response::redirect($app->url('index.php?page=works' . $langPart . $legacyWorksRedirects[$page]), 301);
+        }
+
         $allowedPages = [
-            'home', 'about', 'departments', 'institutions',
-            'courses', 'admissions', 'research', 'events', 'awards', 'ngo',
+            'home', 'about', 'works',
+            'courses', 'admissions', 'events', 'awards', 'ngo',
             'donate', 'gallery', 'verify', 'contact',
         ];
         if (!in_array($page, $allowedPages, true)) {
@@ -126,13 +137,8 @@ final class PublicController
         $defaultTitles = [
             'home' => 'Yuva Shakti — Education, Research & Social Welfare Foundation',
             'about' => 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
-            'vision' => 'Vision, Mission & Objectives — YSERF',
-            'leadership' => 'Trustees & Leadership — YSERF',
-            'departments' => '13 Departments — YSERF',
-            'institutions' => 'Institutions, Media, Chapter 54 & Heritage — YSERF',
+            'works' => 'Our Works — 13 Departments, 5 Institutions & Open Research | Yuva Shakti',
             'courses' => '73 Courses & Certificate Programs — YSERF',
-            'admissions' => 'Online Admissions — YSERF',
-            'research' => 'Research & Publications — YSERF',
             'events' => 'FDPs, Workshops & Conferences — YSERF',
             'awards' => 'Awards & Fellowships — YSERF',
             'ngo' => 'NGO, Social Welfare & Volunteers — YSERF',

@@ -120,7 +120,7 @@ $programCards = [
             ? 'सहकर्मी-समीक्षित शोध प्रकाशन, नीतिगत अध्ययन और संकाय विकास कार्यशालाएँ।'
             : 'Advancing peer-reviewed publications, applied policy research, and rural innovation centres.',
         'img' => 'assets/images/institutions/chapter54-labs.webp',
-        'url' => 'index.php?page=research' . $langSuffix,
+        'url' => 'index.php?page=works' . $langSuffix . '#sec-research',
     ],
     [
         'title' => $isHi ? 'कौशल भारत एवं आजीविका प्रशिक्षण' : 'Vocational & Livelihood Training',
@@ -128,7 +128,7 @@ $programCards = [
             ? 'महिलाओं और ग्रामीण युवाओं के लिए सिलाई, हस्तशिल्प एवं स्वरोजगार प्रशिक्षण।'
             : 'Practical vocational workshops empowering women and youth toward self-reliant livelihoods.',
         'img' => 'assets/images/departments/skill.webp',
-        'url' => 'index.php?page=departments' . $langSuffix,
+        'url' => 'index.php?page=works' . $langSuffix . '#sec-departments',
     ],
     [
         'title' => $isHi ? 'कार्यशालाएँ, संगोष्ठियाँ एवं फेलोशिप' : 'FDPs, Conferences & Recognition',

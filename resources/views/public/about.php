@@ -477,7 +477,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
               <i class="bi bi-broadcast me-1" style="color: var(--pub-saffron-deep);" aria-hidden="true"></i>
               <?= $isHi ? 'आधिकारिक डिजिटल अवसंरचना एवं मीडिया प्रभाग समन्वय' : 'Digital Infrastructure, Institutional ERP Governance & Official Media Wing' ?>
             </span>
-            <a href="<?= View::e($app->url('index.php?page=institutions#media' . $langSuffix)) ?>" class="pub-link-arrow ms-md-auto">
+            <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#media')) ?>" class="pub-link-arrow ms-md-auto">
               <span><?= $isHi ? 'आईटी एवं मीडिया प्रभाग देखें' : 'Explore IT & Media Wing' ?></span>
               <i class="bi bi-arrow-right"></i>
             </a>
@@ -768,7 +768,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
         </p>
       </div>
       <div class="col-lg-auto d-flex flex-wrap gap-3">
-        <a href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>" class="btn-pub-teal">
+        <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="btn-pub-teal">
           <span><?= $isHi ? 'हमारा कार्य देखें' : 'Explore Our Work' ?></span>
           <i class="bi bi-arrow-right"></i>
         </a>

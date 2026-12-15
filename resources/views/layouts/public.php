@@ -39,7 +39,7 @@ $langSuffix = $isHi ? '&lang=hi' : '';
 $langHomeSuffix = $isHi ? '?lang=hi' : '';
 
 $aboutPages = ['about'];
-$workPages = ['departments', 'institutions', 'research'];
+$workPages = ['works'];
 $programPages = ['courses', 'admissions', 'events', 'awards'];
 $impactPages = ['ngo', 'donate', 'verify'];
 ?>
@@ -120,15 +120,10 @@ $impactPages = ['ngo', 'donate', 'verify'];
             </a>
           </li>
 
-          <li class="pub-nav-item" data-has-dropdown>
-            <button type="button" class="pub-nav-link <?= in_array($currentPage, $workPages, true) ? 'active' : '' ?>" aria-expanded="false">
-              <span><?= $isHi ? 'हमारा कार्य' : 'Our Work' ?></span><i class="bi bi-chevron-down" style="font-size:0.68rem;"></i>
-            </button>
-            <ul class="pub-dropdown-menu">
-              <li><a class="pub-dropdown-item <?= $currentPage === 'departments' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>"><?= $isHi ? 'विभाग' : '13 Departments' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'institutions' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=institutions' . $langSuffix)) ?>"><?= $isHi ? 'संस्थान एवं प्रभाग' : 'Institutions & Wings' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'research' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Publications' ?></a></li>
-            </ul>
+          <li class="pub-nav-item">
+            <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="pub-nav-link <?= in_array($currentPage, $workPages, true) ? 'active' : '' ?>">
+              <?= $isHi ? 'हमारे कार्य' : 'Our Works' ?>
+            </a>
           </li>
 
           <li class="pub-nav-item" data-has-dropdown>
@@ -206,12 +201,7 @@ $impactPages = ['ngo', 'donate', 'verify'];
 
       <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'about' ? 'active' : '' ?>"><?= $isHi ? 'हमारे बारे में' : 'About Us' ?></a>
 
-      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'हमारा कार्य' : 'Our Work' ?></div>
-      <div class="pub-mobile-sub">
-        <a href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>" class="<?= $currentPage === 'departments' ? 'active' : '' ?>"><?= $isHi ? 'विभाग' : 'Departments' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=institutions' . $langSuffix)) ?>" class="<?= $currentPage === 'institutions' ? 'active' : '' ?>"><?= $isHi ? 'संस्थान एवं प्रभाग' : 'Institutions & Wings' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>" class="<?= $currentPage === 'research' ? 'active' : '' ?>"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Publications' ?></a>
-      </div>
+      <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'works' ? 'active' : '' ?>"><?= $isHi ? 'हमारे कार्य' : 'Our Works' ?></a>
 
       <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'कार्यक्रम' : 'Programs' ?></div>
       <div class="pub-mobile-sub">
@@ -272,7 +262,7 @@ $impactPages = ['ngo', 'donate', 'verify'];
             <?= View::e($footerAbout) ?>
           </p>
           <div class="d-flex gap-2">
-            <a href="<?= View::e($app->url('index.php?page=institutions#media' . $langSuffix)) ?>" class="pub-social-btn" aria-label="Yuva Shakti Media"><i class="bi bi-globe2"></i></a>
+            <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#media')) ?>" class="pub-social-btn" aria-label="Yuva Shakti Media"><i class="bi bi-globe2"></i></a>
             <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="pub-social-btn" aria-label="Media Gallery"><i class="bi bi-images"></i></a>
             <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="pub-social-btn" aria-label="Contact Yuva Shakti"><i class="bi bi-envelope"></i></a>
           </div>
@@ -292,9 +282,9 @@ $impactPages = ['ngo', 'donate', 'verify'];
         <div class="col-6 col-lg-3">
           <h6><?= $isHi ? 'हमारा कार्य' : 'Programs & Impact' ?></h6>
           <ul class="list-unstyled small d-grid gap-2">
-            <li><a href="<?= View::e($app->url('index.php?page=departments' . $langSuffix)) ?>"><?= $isHi ? 'विभाग' : 'Departments' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>"><?= $isHi ? 'हमारे कार्य एवं विभाग' : 'Our Works & Departments' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>"><?= $isHi ? 'पाठ्यक्रम' : 'Courses & Programs' ?></a></li>
-            <li><a href="<?= View::e($app->url('index.php?page=research' . $langSuffix)) ?>"><?= $isHi ? 'अनुसंधान' : 'Research & FDPs' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-research')) ?>"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Publications' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'समाज कल्याण' : 'NGO & Volunteers' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a></li>
           </ul>
