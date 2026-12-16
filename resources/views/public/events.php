@@ -12,6 +12,8 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'एफडीपी, कार्यशालाएँ, संगोष्ठी एवं सम्मेलन' : 'FDPs, Workshops, Seminars & Conferences',
     'subtitle' => 'Register online for upcoming faculty development programs, symposia, and skill workshops.',
     'sectionLabel' => $isHi ? 'अनुसंधान' : 'Research',
+    'bgImage' => 'assets/images/banners/events-banner.webp',
+    'bgPos' => 'center 52%',
 ]);
 ?>
 
@@ -27,7 +29,7 @@ View::partial('public/_page_hero', [
               </div>
               <div class="col-md-7 p-4">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle text-uppercase"><?= View::e($evt['event_type']) ?></span>
+                  <span class="badge text-uppercase" style="background: var(--pub-sky); color: var(--pub-navy); border: 1px solid #C5DCF5;"><?= View::e($evt['event_type']) ?></span>
                   <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> seats left</span>
                 </div>
                 <h5 class="fw-bold mb-2" style="color:var(--pub-navy);"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h5>

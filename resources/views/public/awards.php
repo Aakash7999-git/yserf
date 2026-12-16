@@ -12,6 +12,8 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'पुरस्कार, फ़ेलोशिप एवं सम्मान' : 'Awards, Fellowships & Recognitions',
     'subtitle' => 'Honouring excellence in education, research, innovation, youth leadership, and social service.',
     'sectionLabel' => $isHi ? 'अनुसंधान' : 'Research',
+    'bgImage' => 'assets/images/banners/awards-banner.webp',
+    'bgPos' => 'center 42%',
 ]);
 ?>
 
@@ -45,7 +47,7 @@ View::partial('public/_page_hero', [
               <textarea id="awd-citation" rows="3" class="form-control" required placeholder="Key contributions in education, research, or social welfare..."></textarea>
             </div>
             <div id="awd-feedback" class="alert d-none mb-0" role="alert"></div>
-            <button type="submit" class="btn-pub-gold">Submit Nomination</button>
+            <button type="submit" class="btn-pub-navy">Submit Nomination</button>
           </form>
         </div>
       </div>
@@ -57,7 +59,7 @@ View::partial('public/_page_hero', [
             <?php foreach ($awardees as $awd): ?>
               <div class="p-3 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
-                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle mb-1"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
+                  <span class="badge mb-1" style="background: var(--pub-sky); color: var(--pub-navy); border: 1px solid #C5DCF5;"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
                   <div class="fw-bold text-dark"><?= View::e($awd['nominee_name']) ?></div>
                   <div class="small text-muted"><?= View::e($awd['citation']) ?></div>
                 </div>
@@ -77,7 +79,7 @@ View::partial('public/_page_hero', [
             <?php foreach ($awardCategories as $cat): ?>
               <div class="col-sm-6">
                 <div class="p-2 rounded bg-light border small fw-semibold">
-                  <i class="bi bi-award text-warning me-1"></i><?= View::e(Translator::bi($cat['title_en'], $cat['title_hi'])) ?>
+                  <i class="bi bi-award me-1" style="color: var(--pub-blue);"></i><?= View::e(Translator::bi($cat['title_en'], $cat['title_hi'])) ?>
                 </div>
               </div>
             <?php endforeach; ?>

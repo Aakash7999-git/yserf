@@ -73,12 +73,12 @@
 }
 
 .yserf-toast {
-  background: #0f1e36;
+  background: #0B1D35;
   color: #fff;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  border-left: 4px solid #c9a227;
-  box-shadow: 0 14px 30px rgba(9, 19, 36, 0.28);
+  border-left: 4px solid #245A91;
+  box-shadow: 0 14px 30px rgba(11, 29, 53, 0.28);
   font-size: 0.86rem;
   animation: heroFadeUp 0.22s ease both;
 }

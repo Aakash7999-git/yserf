@@ -12,6 +12,8 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'एनजीओ, समाज कल्याण एवं स्वयंसेवक नेटवर्क' : 'NGO Initiatives & Volunteer Registration',
     'subtitle' => 'Community development projects, rural literacy hubs, health camps, and volunteer onboarding.',
     'sectionLabel' => $isHi ? 'सामाजिक प्रभाव' : 'Social Impact',
+    'bgImage' => 'assets/images/banners/ngo-banner.webp',
+    'bgPos' => 'center 42%',
 ]);
 ?>
 

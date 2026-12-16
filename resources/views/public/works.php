@@ -15,10 +15,10 @@ $research = $research ?? [];
 
 // Compute exact cluster breakdown from DB departments
 $clusterPalette = [
-    'Education & Tech' => ['color' => '#3B6E9C', 'bg' => '#EBF3FA', 'icon' => 'bi-laptop'],
-    'Social & Health'  => ['color' => '#2E7D5B', 'bg' => '#EAF5EF', 'icon' => 'bi-heart-pulse'],
-    'Rural & Green'    => ['color' => '#C98A2C', 'bg' => '#FCF4DF', 'icon' => 'bi-tree'],
-    'Youth & Awards'   => ['color' => '#8A5319', 'bg' => '#F8EBDD', 'icon' => 'bi-award'],
+    'Education & Tech' => ['color' => '#245A91', 'bg' => '#EAF3FC', 'icon' => 'bi-laptop'],
+    'Social & Health'  => ['color' => '#16794C', 'bg' => '#E9F7F0', 'icon' => 'bi-heart-pulse'],
+    'Rural & Green'    => ['color' => '#0E7490', 'bg' => '#E6F6FA', 'icon' => 'bi-tree'],
+    'Youth & Awards'   => ['color' => '#5B4B9E', 'bg' => '#F0EEFA', 'icon' => 'bi-award'],
 ];
 $clusterCounts = [];
 foreach ($departments as $d) {
@@ -28,11 +28,11 @@ foreach ($departments as $d) {
 $totalDepts = max(1, count($departments));
 
 $pillarColors = [
-    'media'       => '#3B6E9C',
-    'chapter54'   => '#8A5319',
-    'agriculture' => '#2E7D5B',
-    'honours'     => '#C98A2C',
-    'culture'     => '#6B4C7A',
+    'media'       => '#245A91',
+    'chapter54'   => '#5B4B9E',
+    'agriculture' => '#16794C',
+    'honours'     => '#C5832B',
+    'culture'     => '#0E7490',
 ];
 $totalWings = 0;
 foreach ($institutions as $inst) {
@@ -46,6 +46,8 @@ View::partial('public/_page_hero', [
         ? 'शिक्षा, अनुसंधान, कौशल विकास, मीडिया, ग्रामीण केंद्र, स्वास्थ्य, पर्यावरण और जनकल्याण की एकीकृत संस्थागत संरचना।'
         : 'Unified overview of our ' . count($departments) . ' operational departments, ' . count($institutions) . ' institutional pillars (' . $totalWings . ' Trust Deed initiatives), and open research publications.',
     'sectionLabel' => $isHi ? 'हमारा कार्य' : 'Our Works',
+    'bgImage' => 'assets/images/banners/works-banner.webp',
+    'bgPos' => 'center 45%',
 ]);
 ?>
 
@@ -74,22 +76,45 @@ View::partial('public/_page_hero', [
       </div>
     </div>
 
-    <!-- Compact Multi-Colour Cluster Distribution Bar Diagram -->
-    <div class="row g-2 align-items-center pt-1">
-      <div class="col-lg-5">
-        <div class="pub-stacked-bar" role="img" aria-label="Department Focus Cluster Distribution">
+    <!-- Compact Multi-Colour Cluster SVG Donut & Stacked Bar Visualization -->
+    <div class="row g-3 align-items-center pt-1">
+      <div class="col-lg-5 d-flex align-items-center gap-3">
+        <?php
+        $circumference = 2 * pi() * 40;
+        $dashOffset = 0.0;
+        ?>
+        <svg width="72" height="72" viewBox="0 0 100 100" class="flex-shrink-0" role="img" aria-label="Department Distribution Donut Chart">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#DCE8F6" stroke-width="14"/>
           <?php foreach ($clusterCounts as $cg => $cnt):
-            $meta = $clusterPalette[$cg] ?? ['color' => '#686868', 'bg' => '#FAF8F5', 'icon' => 'bi-grid'];
-            $pct = round(($cnt / $totalDepts) * 100, 1);
+            $meta = $clusterPalette[$cg] ?? ['color' => '#245A91'];
+            $segLen = ($cnt / $totalDepts) * $circumference;
           ?>
-            <span class="pub-stacked-seg" style="width: <?= $pct ?>%; background: <?= View::e($meta['color']) ?>;" title="<?= View::e($cg) ?>: <?= $cnt ?>"></span>
+            <circle cx="50" cy="50" r="40" fill="none"
+                    stroke="<?= View::e($meta['color']) ?>"
+                    stroke-width="14"
+                    stroke-dasharray="<?= round($segLen, 2) ?> <?= round($circumference, 2) ?>"
+                    stroke-dashoffset="-<?= round($dashOffset, 2) ?>"
+                    transform="rotate(-90 50 50)"/>
+            <?php $dashOffset += $segLen; ?>
           <?php endforeach; ?>
+          <text x="50" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#142B4F"><?= count($departments) ?></text>
+        </svg>
+        <div class="flex-grow-1 min-w-0">
+          <div class="small fw-semibold mb-1" style="color: var(--pub-navy);"><?= $isHi ? 'विभागीय क्लस्टर वितरण' : 'Department Cluster Breakdown' ?></div>
+          <div class="pub-stacked-bar" role="img" aria-label="Department Focus Cluster Distribution">
+            <?php foreach ($clusterCounts as $cg => $cnt):
+              $meta = $clusterPalette[$cg] ?? ['color' => '#245A91', 'bg' => '#EAF3FC', 'icon' => 'bi-grid'];
+              $pct = round(($cnt / $totalDepts) * 100, 1);
+            ?>
+              <span class="pub-stacked-seg" style="width: <?= $pct ?>%; background: <?= View::e($meta['color']) ?>;" title="<?= View::e($cg) ?>: <?= $cnt ?>"></span>
+            <?php endforeach; ?>
+          </div>
         </div>
       </div>
       <div class="col-lg-7">
         <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
           <?php foreach ($clusterCounts as $cg => $cnt):
-            $meta = $clusterPalette[$cg] ?? ['color' => '#686868', 'bg' => '#FAF8F5', 'icon' => 'bi-grid'];
+            $meta = $clusterPalette[$cg] ?? ['color' => '#245A91', 'bg' => '#EAF3FC', 'icon' => 'bi-grid'];
           ?>
             <a href="#sec-departments"
                class="pub-cluster-chip"
@@ -134,7 +159,7 @@ View::partial('public/_page_hero', [
     <div class="row g-4 mb-4" id="departmentsGrid">
       <?php foreach ($departments as $dept):
         $cl = (string) ($dept['cluster_group'] ?? '');
-        $clMeta = $clusterPalette[$cl] ?? ['color' => '#8A5319', 'bg' => '#F8EBDD'];
+        $clMeta = $clusterPalette[$cl] ?? ['color' => '#245A91', 'bg' => '#EAF3FC'];
       ?>
         <div class="col-md-6 col-lg-4 dept-item"
              id="dept-<?= View::e($dept['code']) ?>"
@@ -214,7 +239,7 @@ View::partial('public/_page_hero', [
       <?php foreach ($institutions as $inst):
         $pk = (string) ($inst['pillar'] ?? '');
         $items = $institutionItems[$pk] ?? [];
-        $pCol = $pillarColors[$pk] ?? '#8A5319';
+        $pCol = $pillarColors[$pk] ?? '#245A91';
       ?>
         <div id="<?= View::e($pk) ?>" class="pub-card p-4 inst-pillar-card" data-pillar="<?= View::e($pk) ?>">
           <div class="row g-4 align-items-center mb-3">

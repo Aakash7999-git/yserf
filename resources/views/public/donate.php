@@ -18,6 +18,8 @@ View::partial('public/_page_hero', [
         ? 'सत्यापित संस्थागत अभियानों का समर्थन करें और तुरंत रसीद क्रमांक प्राप्त करें।'
         : 'Support verified education, research, and social welfare campaigns with server-issued receipt serials.',
     'sectionLabel' => $isHi ? 'सहयोग' : 'Support YSERF',
+    'bgImage' => 'assets/images/banners/donate-banner.webp',
+    'bgPos' => 'center 45%',
 ]);
 ?>
 
@@ -32,7 +34,7 @@ View::partial('public/_page_hero', [
           <div class="pub-kicker"><?= $isHi ? 'सक्रिय अभियान' : 'Featured Campaigns' ?></div>
           <h2 class="pub-h2 mb-0"><?= $isHi ? 'जहाँ आपका योगदान परिवर्तन लाता है' : 'Where Your Contribution Makes an Impact' ?></h2>
         </div>
-        <a href="#donation-form-card" class="btn-pub-gold btn-sm">
+        <a href="#donation-form-card" class="btn-pub-navy btn-sm">
           <i class="bi bi-heart-fill"></i><span><?= $isHi ? 'योगदान फॉर्म पर जाएं' : 'Go to Donation Form' ?></span>
         </a>
       </div>
@@ -56,7 +58,7 @@ View::partial('public/_page_hero', [
                     <span style="color:var(--pub-green);">₹<?= number_format($raised) ?></span>
                     <span class="text-muted">Target: ₹<?= number_format($goal) ?></span>
                   </div>
-                  <div class="progress" style="height:7px;"><div class="progress-bar bg-warning" style="width:<?= $pct ?>%"></div></div>
+                  <div class="progress" style="height:7px;"><div class="progress-bar pub-progress-fill" style="width:<?= $pct ?>%"></div></div>
                 </div>
                 <button type="button" class="btn-pub-outline btn-sm w-100 select-campaign-btn" data-campaign-id="<?= (int) $cmp['id'] ?>">
                   <?= $isHi ? 'इस अभियान को चुनें' : 'Select This Campaign' ?>

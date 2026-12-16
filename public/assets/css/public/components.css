@@ -1,18 +1,18 @@
 /* ==========================================================================
-   Yuva Shakti Reusable Public UI Components
+   Yuva Shakti Reusable Public UI Components (White + Navy Blue Identity)
    ========================================================================== */
 
 /* Buttons & Links */
 .btn-pub-teal {
-  background-color: var(--pub-saffron-mid);
-  border: 1.5px solid var(--pub-saffron);
-  color: var(--pub-text);
+  background: linear-gradient(135deg, var(--pub-blue) 0%, var(--pub-navy) 100%);
+  border: 1.5px solid var(--pub-blue);
+  color: #FFFFFF;
   font-family: var(--pub-font-sans);
   font-weight: 600;
   font-size: 0.875rem;
-  border-radius: 7px;
-  padding: 0.58rem 1.28rem;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  border-radius: 8px;
+  padding: 0.58rem 1.32rem;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,11 +23,11 @@
 
 .btn-pub-teal:hover,
 .btn-pub-teal:focus-visible {
-  background-color: var(--pub-saffron);
-  border-color: var(--pub-gold-hover);
-  color: var(--pub-text);
+  background: linear-gradient(135deg, var(--pub-navy) 0%, var(--pub-navy-dark) 100%);
+  border-color: var(--pub-teal-light);
+  color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(217, 154, 82, 0.24);
+  box-shadow: 0 10px 24px rgba(20, 43, 79, 0.25);
 }
 
 .btn-pub-gold {
@@ -83,14 +83,14 @@
 
 .btn-pub-outline {
   background-color: var(--pub-white);
-  border: 1.5px solid var(--pub-saffron);
-  color: var(--pub-text);
+  border: 1.5px solid var(--pub-blue);
+  color: var(--pub-navy);
   font-family: var(--pub-font-sans);
   font-weight: 600;
   font-size: 0.85rem;
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 0.52rem 1.18rem;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.16s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,9 +100,9 @@
 
 .btn-pub-outline:hover,
 .btn-pub-outline:focus-visible {
-  background-color: var(--pub-saffron-soft);
-  border-color: var(--pub-saffron);
-  color: var(--pub-text);
+  background-color: var(--pub-sky);
+  border-color: var(--pub-navy);
+  color: var(--pub-navy-dark);
 }
 
 .btn-pub-ghost {
@@ -155,18 +155,18 @@
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--pub-saffron-soft);
-  box-shadow: 0 2px 12px rgba(41, 41, 41, 0.04);
+  border-bottom: 1px solid var(--pub-border);
+  box-shadow: 0 2px 12px rgba(20, 43, 79, 0.04);
   transition: background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pub-navbar-wrap.is-scrolled {
   background: rgba(255, 255, 255, 0.99);
-  border-bottom-color: rgba(233, 184, 120, 0.5);
-  box-shadow: 0 8px 24px rgba(41, 41, 41, 0.08);
+  border-bottom-color: #B9CFE8;
+  box-shadow: 0 8px 24px rgba(20, 43, 79, 0.08);
 }
 
 .pub-brand {
@@ -185,17 +185,17 @@
   object-fit: contain;
   padding: 2px;
   background: #FFFFFF;
-  border: 1.5px solid var(--pub-saffron-soft);
-  box-shadow: 0 2px 8px rgba(41, 41, 41, 0.07);
+  border: 1.5px solid var(--pub-border);
+  box-shadow: 0 2px 8px rgba(20, 43, 79, 0.08);
   flex-shrink: 0;
 }
 
 .pub-brand-title {
   font-family: var(--pub-font-heading);
   font-weight: 800;
-  font-size: 1.07rem;
+  font-size: 1.08rem;
   line-height: 1.12;
-  color: var(--pub-text);
+  color: var(--pub-navy);
   letter-spacing: -0.02em;
 }
 
@@ -311,6 +311,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 36px;
   padding: 0.36rem 0.62rem;
   border-radius: 6px;
   border: 1px solid var(--pub-border);
@@ -319,6 +320,7 @@
   font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -329,12 +331,18 @@
 }
 
 .pub-header-cta {
+  min-height: 38px;
   padding: 0.42rem 0.9rem;
   font-size: 0.82rem;
   white-space: nowrap;
 }
 
 .pub-mobile-toggle {
+  min-height: 38px;
+  min-width: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #F8FAFC;
   border: 1px solid #CBD5E1;
   color: var(--pub-navy);
@@ -384,67 +392,201 @@
   background-color: var(--pub-bg);
 }
 
-/* Inner Subpage Compact Hero */
+/* Inner Subpage Architectural Header with Soft 33% Left White-Blue Fade */
 .pub-page-hero {
-  background: linear-gradient(135deg, var(--pub-navy-dark) 0%, var(--pub-navy) 100%);
-  color: var(--pub-white);
-  padding: 1.75rem 0 1.65rem;
-  border-bottom: 3px solid var(--pub-saffron);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--pub-white);
+  color: var(--pub-navy-dark);
+  padding: clamp(2.15rem, 3.3vw, 2.75rem) 0;
+  border-bottom: 2px solid var(--pub-border);
+}
+
+.pub-page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  z-index: 0;
+  filter: contrast(1.03) brightness(1);
+}
+
+.pub-page-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(250, 252, 255, 0.94) 17%,
+    rgba(243, 247, 252, 0.76) 28%,
+    rgba(234, 243, 252, 0.30) 39%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 60%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pub-page-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.pub-page-hero-inner {
+  max-width: 580px;
+}
+
+.pub-page-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.82rem;
+  border-radius: 999px;
+  font-family: var(--pub-font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #102744;
+  background: #EAF3FC;
+  border: 1px solid #9EC2E8;
 }
 
 .pub-page-hero h1 {
-  color: var(--pub-white);
+  color: #102744;
   font-family: var(--pub-font-heading);
+  font-weight: 800;
+}
+
+.pub-page-hero-sub {
+  color: #252D38;
+  font-size: clamp(0.94rem, 1.06vw, 1.01rem);
+  line-height: 1.64;
+  font-weight: 500;
+}
+
+@media (max-width: 991.98px) {
+  .pub-page-hero-scrim {
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(248, 250, 253, 0.88) 38%,
+      rgba(234, 243, 252, 0.48) 65%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pub-page-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(248, 250, 253, 0.86) 58%,
+      rgba(234, 243, 252, 0.62) 100%
+    );
+  }
 }
 
 /* Cards, Icon Badges & Editorial Photo Frames */
 .pub-focus-card {
   background: var(--pub-white);
   border: 1px solid var(--pub-border);
-  border-radius: 11px;
-  box-shadow: 0 5px 18px rgba(41, 41, 41, 0.035);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(20, 43, 79, 0.04);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pub-focus-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--pub-saffron);
-  box-shadow: 0 12px 28px rgba(233, 184, 120, 0.16);
+  transform: translateY(-4px);
+  border-color: #9DC3EC;
+  box-shadow: 0 14px 30px rgba(20, 43, 79, 0.1);
 }
 
 .pub-icon-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--pub-saffron-soft);
-  border: 1px solid rgba(233, 184, 120, 0.55);
-  color: var(--pub-saffron-deep);
-  font-size: 1.2rem;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: var(--pub-sky);
+  border: 1px solid #C5DCF5;
+  color: var(--pub-navy);
+  font-size: 1.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pub-svg-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(20, 43, 79, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pub-focus-card:hover .pub-svg-badge,
+.pub-value-tile:hover .pub-svg-badge {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 18px rgba(20, 43, 79, 0.12);
 }
 
 .pub-focus-card:hover .pub-icon-badge,
 .pub-value-tile:hover .pub-icon-badge,
 .pub-vision-card:hover .pub-icon-badge {
-  background: var(--pub-saffron);
-  border-color: var(--pub-saffron);
-  color: var(--pub-text);
+  background: var(--pub-blue);
+  border-color: var(--pub-blue);
+  color: #FFFFFF;
 }
 
 .pub-value-tile {
   background: var(--pub-white);
   border: 1px solid var(--pub-border);
-  border-radius: 11px;
+  border-radius: 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .pub-value-tile:hover {
+  transform: translateY(-3px);
+  border-color: #9DC3EC;
+  box-shadow: 0 12px 24px rgba(20, 43, 79, 0.09);
+}
+
+/* Reusable Process Steps & Diagram Containers */
+.pub-process-card {
+  background: var(--pub-white);
+  border: 1px solid var(--pub-border);
+  border-top: 3px solid var(--pub-blue);
+  border-radius: 12px;
+  padding: 1.15rem;
+  box-shadow: 0 6px 18px rgba(20, 43, 79, 0.04);
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pub-process-card:hover {
   transform: translateY(-2px);
-  border-color: var(--pub-saffron);
-  box-shadow: 0 10px 22px rgba(233, 184, 120, 0.14);
+  box-shadow: 0 12px 26px rgba(20, 43, 79, 0.09);
+}
+
+.pub-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-family: var(--pub-font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--pub-navy);
+  color: #FFFFFF;
+  flex-shrink: 0;
 }
 
 .pub-role-badge {
@@ -488,8 +630,8 @@
 
 .pub-card:hover {
   transform: translateY(-3px);
-  border-color: #CBD5E1;
-  box-shadow: 0 12px 28px rgba(15, 35, 66, 0.08);
+  border-color: #9DC3EC;
+  box-shadow: 0 14px 30px rgba(20, 43, 79, 0.09);
 }
 
 .pub-card-media {
@@ -604,12 +746,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.48rem;
-  padding: 0.66rem 1.18rem;
+  padding: 0.66rem 1.22rem;
   border-radius: 999px;
   background: var(--pub-navy);
   color: #FFFFFF;
-  border: 1.5px solid var(--pub-saffron);
-  box-shadow: 0 10px 24px rgba(41, 41, 41, 0.22);
+  border: 1.5px solid var(--pub-teal-light);
+  box-shadow: 0 10px 26px rgba(11, 29, 53, 0.26);
   font-family: var(--pub-font-sans);
   font-size: 0.85rem;
   font-weight: 600;
@@ -618,7 +760,7 @@
 }
 
 .pub-floating-donate i {
-  color: var(--pub-saffron);
+  color: var(--pub-teal-light);
   font-size: 0.92rem;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -626,14 +768,14 @@
 .pub-floating-donate:hover,
 .pub-floating-donate:focus-visible {
   transform: translateY(-3px);
-  background: var(--pub-saffron-soft);
-  color: var(--pub-text);
-  box-shadow: 0 14px 30px rgba(41, 41, 41, 0.24);
+  background: var(--pub-blue);
+  color: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(20, 43, 79, 0.32);
 }
 
 .pub-floating-donate:hover i,
 .pub-floating-donate:focus-visible i {
-  color: var(--pub-saffron-deep);
+  color: #FFFFFF;
   transform: scale(1.12);
 }
 
@@ -682,9 +824,9 @@
 
 /* 4-Column Dark Foundation Footer */
 .pub-footer {
-  background-color: #141C2B;
+  background-color: var(--pub-navy-dark);
   color: #CBD5E1;
-  border-top: 3px solid var(--pub-saffron);
+  border-top: 3px solid var(--pub-blue);
 }
 
 .pub-footer h6 {
@@ -699,7 +841,12 @@
 .pub-footer a {
   color: #CBD5E1;
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: color 0.15s ease;
+}
+
+.pub-footer li {
+  overflow-wrap: anywhere;
 }
 
 .pub-footer a:hover,

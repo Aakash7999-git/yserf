@@ -12,11 +12,34 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'प्रमाणपत्र एवं रसीद क्यूआर सत्यापन' : 'Official Certificate & Receipt Verification',
     'subtitle' => 'Verify any YSERF Student ID, Certificate, Marksheet, FDP/Seminar/Publication Certificate, or 80G Donation Receipt directly against MySQL records.',
     'sectionLabel' => $isHi ? 'शासन' : 'Governance',
+    'bgImage' => 'assets/images/banners/verify-banner.webp',
+    'bgPos' => 'center 42%',
 ]);
 ?>
 
 <section class="pub-section">
   <div class="container">
+    <!-- 3-Step Verification Process Guide -->
+    <div class="row g-3 mb-4">
+      <?php
+      $verifySteps = [
+          ['num' => '1', 'color' => '#245A91', 'title' => 'Enter or Scan Serial', 'desc' => 'Type the printed YSERF ID/Certificate/Receipt code or scan its QR link.'],
+          ['num' => '2', 'color' => '#0E7490', 'title' => 'Live Registry Lookup', 'desc' => 'Query matches directly against official issued records in MySQL.'],
+          ['num' => '3', 'color' => '#16794C', 'title' => 'Instant Authenticity Proof', 'desc' => 'Displays holder name, document type, issue timestamp, and active status.'],
+      ];
+      foreach ($verifySteps as $vs): ?>
+        <div class="col-md-4">
+          <div class="pub-process-card d-flex align-items-start gap-3" style="border-top-color: <?= $vs['color'] ?>;">
+            <span class="pub-step-pill" style="background: <?= $vs['color'] ?>;"><?= $vs['num'] ?></span>
+            <div>
+              <h2 class="h6 fw-bold mb-1" style="color: var(--pub-navy);"><?= View::e($vs['title']) ?></h2>
+              <p class="small text-muted mb-0"><?= View::e($vs['desc']) ?></p>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+
     <div class="row g-4">
       <div class="col-lg-7">
         <div class="pub-card p-4">

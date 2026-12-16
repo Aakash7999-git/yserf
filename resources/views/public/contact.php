@@ -11,6 +11,8 @@ View::partial('public/_page_hero', [
     'eyebrow' => $isHi ? 'संपर्क एवं सहयोग' : 'Connect With Us',
     'title' => $isHi ? 'संपर्क करें' : 'Contact & Institutional Enquiries',
     'subtitle' => 'Reach YSERF Academic, Research, NGO, CSR, or Administration offices.',
+    'bgImage' => 'assets/images/banners/contact-banner.webp',
+    'bgPos' => 'center 45%',
 ]);
 ?>
 
@@ -54,8 +56,8 @@ View::partial('public/_page_hero', [
       <div class="col-lg-5 d-grid gap-3 align-content-start">
         <div class="pub-card p-4">
           <h5 class="fw-bold mb-3" style="color:var(--pub-navy);"><?= $isHi ? 'पंजीकृत कार्यालय' : 'Registered Office' ?></h5>
-          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i><?= View::e($orgSettings['reg_office'] ?? 'Village Bawan, Post Koriyan, Tehsil Ghatampur, Kanpur Nagar, Uttar Pradesh') ?></p>
-          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i><?= View::e($orgSettings['contact_email'] ?? 'info@yserf.org') ?></p>
+          <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill me-2" style="color:var(--pub-blue);"></i><?= View::e($orgSettings['reg_office'] ?? 'Village Bawan, Post Koriyan, Tehsil Ghatampur, Kanpur Nagar, Uttar Pradesh') ?></p>
+          <p class="small text-muted mb-2"><i class="bi bi-envelope-fill me-2" style="color:var(--pub-navy);"></i><?= View::e($orgSettings['contact_email'] ?? 'info@yserf.org') ?></p>
           <p class="small text-muted mb-0"><i class="bi bi-telephone-fill text-success me-2"></i><?= View::e($orgSettings['contact_phone'] ?? '+91 98390 00001') ?></p>
         </div>
         <div class="pub-card p-4">

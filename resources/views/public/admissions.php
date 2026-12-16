@@ -13,6 +13,8 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'ऑनलाइन प्रवेश आवेदन' : 'Online Course Admissions',
     'subtitle' => 'Submit your admission application directly to the YSERF registry for coordinator review.',
     'sectionLabel' => $isHi ? 'शैक्षणिक' : 'Academics',
+    'bgImage' => 'assets/images/banners/admissions-banner.webp',
+    'bgPos' => 'center 32%',
 ]);
 ?>
 
@@ -83,7 +85,7 @@ View::partial('public/_page_hero', [
 
       <div class="col-lg-5">
         <div class="pub-card p-4 mb-4">
-          <h5 class="fw-bold mb-3" style="color:var(--pub-navy);"><i class="bi bi-list-check text-warning me-2"></i>7-Step Academic &amp; Credential Lifecycle</h5>
+          <h5 class="fw-bold mb-3" style="color:var(--pub-navy);"><i class="bi bi-list-check me-2" style="color:var(--pub-blue);"></i>7-Step Academic &amp; Credential Lifecycle</h5>
           <ol class="small text-muted d-grid gap-2 ps-3 mb-0">
             <li><strong>Online Application:</strong> Submit form and receive an admission reference ID.</li>
             <li><strong>Coordinator Verification:</strong> Admission Coordinator verifies eligibility and records.</li>
@@ -95,8 +97,8 @@ View::partial('public/_page_hero', [
           </ol>
         </div>
 
-        <div class="pub-card p-4 text-white" style="background:var(--pub-navy);">
-          <h6 class="fw-bold text-warning mb-2">Already Enrolled?</h6>
+        <div class="pub-card p-4 text-white" style="background:linear-gradient(135deg, var(--pub-navy-dark) 0%, var(--pub-navy) 100%); border-top: 3px solid var(--pub-teal-light);">
+          <h6 class="fw-bold mb-2" style="color:var(--pub-teal-light);">Already Enrolled?</h6>
           <p class="small text-light opacity-75 mb-3">Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.</p>
           <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-gold btn-sm">Open Student Portal Login</a>
         </div>

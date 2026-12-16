@@ -12,6 +12,8 @@ View::partial('public/_page_hero', [
     'title' => $isHi ? 'समाचार, घोषणाएँ एवं कार्यक्रम गैलरी' : 'News, Announcements & Photo Gallery',
     'subtitle' => 'Official foundation updates, press highlights, and lightbox campus gallery.',
     'sectionLabel' => $isHi ? 'सामाजिक प्रभाव' : 'Social Impact',
+    'bgImage' => 'assets/images/banners/gallery-banner.webp',
+    'bgPos' => 'center 40%',
 ]);
 ?>
 

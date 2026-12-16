@@ -48,9 +48,17 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
     <div class="row g-4 align-items-center">
       <div class="col-lg-6">
         <span class="pub-role-badge mb-2">
+          <i class="bi bi-award-fill me-1" style="color: var(--pub-blue);" aria-hidden="true"></i>
           <?= $isHi ? 'स्थापना 2026 • उत्तर प्रदेश एवं भारत' : 'ESTD. 2026 • UTTAR PRADESH & INDIA' ?>
         </span>
-        <h1 class="pub-h1 mb-2" style="color: var(--pub-text);"><?= $isHi ? 'युवा शक्ति के बारे में' : 'About Yuva Shakti' ?></h1>
+        <div class="pub-accent-bar mb-2" aria-hidden="true"></div>
+        <h1 class="pub-h1 mb-2" style="color: var(--pub-navy-dark);">
+          <?php if ($isHi): ?>
+            <span class="pub-highlight-blue">युवा शक्ति</span> के बारे में
+          <?php else: ?>
+            About <span class="pub-highlight-blue">Yuva Shakti</span>
+          <?php endif; ?>
+        </h1>
         <p class="pub-about-hero-sub mb-2">
           <?= $isHi ? 'शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन' : 'Education, Research & Social Welfare Foundation' ?>
         </p>
@@ -80,7 +88,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       <div class="col-lg-6">
         <div class="pub-about-hero-frame">
           <img src="<?= View::e($app->asset('images/about/about-landing-community.webp')) ?>"
-               alt="Indian students and local community gathered outdoors at an educational and social awareness session"
+               alt="Indian educators, youth leaders, and rural citizens seated together in an Uttar Pradesh community courtyard dialogue"
                loading="eager">
         </div>
       </div>
@@ -173,7 +181,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       <div class="col-lg-6">
         <article class="pub-vision-card h-100 p-4 d-flex flex-column justify-content-between">
           <div>
-            <div class="pub-icon-badge mb-3"><i class="bi bi-compass" aria-hidden="true"></i></div>
+            <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'compass', 'tone' => 'blue']); ?></div>
             <span class="pub-kicker d-block mb-1"><?= $isHi ? 'हमारी दृष्टि' : 'Our Vision' ?></span>
             <h3 class="pub-h3 mb-2">
               <?= $isHi ? 'एक शिक्षित, नवोन्मेषी, आत्मनिर्भर एवं समावेशी समाज।' : 'An Educated, Innovative, Self-Reliant and Inclusive Society.' ?>
@@ -194,7 +202,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       <div class="col-lg-6">
         <article class="pub-vision-card h-100 p-4 d-flex flex-column justify-content-between">
           <div>
-            <div class="pub-icon-badge mb-3"><i class="bi bi-bullseye" aria-hidden="true"></i></div>
+            <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'target', 'tone' => 'indigo']); ?></div>
             <span class="pub-kicker d-block mb-1"><?= $isHi ? 'हमारा मिशन' : 'Our Mission' ?></span>
             <h3 class="pub-h3 mb-3"><?= $isHi ? 'छह रणनीतिक कार्य स्तंभ' : 'Six Strategic Pillars of Action' ?></h3>
             <div class="row g-2 small text-muted">
@@ -252,7 +260,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
     <div class="row g-3 g-lg-4 mb-4">
       <div class="col-md-6 col-lg-3">
         <div class="pub-value-tile p-4 h-100">
-          <div class="pub-icon-badge mb-3"><i class="bi bi-book" aria-hidden="true"></i></div>
+          <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'education', 'tone' => 'blue']); ?></div>
           <h3 class="pub-h3 mb-2" style="font-size: 1.12rem;"><?= $isHi ? 'ज्ञान (Knowledge)' : 'Knowledge' ?></h3>
           <p class="small text-muted mb-0">
             <?= $isHi ? (int) ($stats['departments'] ?? 13) . ' शैक्षणिक एवं कल्याणकारी विभागों के माध्यम से सुलभ शिक्षा एवं प्रशिक्षण।' : 'Accessible skill certification and literacy programmes across ' . (int) ($stats['departments'] ?? 13) . ' dedicated departments.' ?>
@@ -261,7 +269,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       </div>
       <div class="col-md-6 col-lg-3">
         <div class="pub-value-tile p-4 h-100">
-          <div class="pub-icon-badge mb-3"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+          <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'research', 'tone' => 'cyan']); ?></div>
           <h3 class="pub-h3 mb-2" style="font-size: 1.12rem;"><?= $isHi ? 'नवाचार (Innovation)' : 'Innovation' ?></h3>
           <p class="small text-muted mb-0">
             <?= $isHi ? 'अध्याय 54 अनुसंधान प्रभाग, डिजिटल कौशल एवं खुली शैक्षणिक पहल।' : 'Applied rural labs, Chapter 54 research units, and modern IT skills for Indian youth.' ?>
@@ -270,7 +278,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       </div>
       <div class="col-md-6 col-lg-3">
         <div class="pub-value-tile p-4 h-100">
-          <div class="pub-icon-badge mb-3"><i class="bi bi-heart" aria-hidden="true"></i></div>
+          <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'welfare', 'tone' => 'green']); ?></div>
           <h3 class="pub-h3 mb-2" style="font-size: 1.12rem;"><?= $isHi ? 'करुणा (Compassion)' : 'Compassion' ?></h3>
           <p class="small text-muted mb-0">
             <?= $isHi ? 'स्वास्थ्य शिविर, ग्रामीण साक्षरता, महिला सशक्तिकरण एवं पर्यावरण संरक्षण।' : 'Direct rural health camps, women welfare drives, literacy hubs, and environmental action.' ?>
@@ -279,7 +287,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       </div>
       <div class="col-md-6 col-lg-3">
         <div class="pub-value-tile p-4 h-100">
-          <div class="pub-icon-badge mb-3"><i class="bi bi-qr-code" aria-hidden="true"></i></div>
+          <div class="mb-3"><?php View::partial('public/_svg_icon', ['name' => 'shield', 'tone' => 'navy']); ?></div>
           <h3 class="pub-h3 mb-2" style="font-size: 1.12rem;"><?= $isHi ? 'सत्यनिष्ठा (Integrity)' : 'Integrity' ?></h3>
           <p class="small text-muted mb-0">
             <?= $isHi ? 'क्यूआर-सत्यापित प्रमाणपत्र, रसीद क्रमांक एवं न्यासी मंडल द्वारा पारदर्शी निरीक्षण।' : 'Server-verified QR documents, serialized receipts, and accountable Board oversight.' ?>
@@ -502,36 +510,62 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
       </p>
     </div>
 
+    <!-- Visual Organizational Governance Hierarchy Diagram -->
+    <div class="p-3 p-md-4 rounded border bg-white shadow-sm mb-3 d-none d-md-block">
+      <svg viewBox="0 0 920 110" width="100%" height="auto" role="img" aria-label="Yuva Shakti Organizational Flow Diagram">
+        <defs>
+          <marker id="orgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#245A91"/>
+          </marker>
+        </defs>
+        <line x1="215" y1="55" x2="258" y2="55" stroke="#245A91" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="445" y1="55" x2="488" y2="55" stroke="#0E7490" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="675" y1="55" x2="718" y2="55" stroke="#16794C" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <rect x="12" y="18" width="200" height="74" rx="10" fill="#EAF3FC" stroke="#245A91" stroke-width="1.5"/>
+        <text x="112" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">01. Founder Stewardship</text>
+        <text x="112" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Mission &amp; Charter</text>
+        <rect x="262" y="18" width="180" height="74" rx="10" fill="#E6F6FA" stroke="#0E7490" stroke-width="1.5"/>
+        <text x="352" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">02. Board of Trustees</text>
+        <text x="352" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Policy &amp; Oversight</text>
+        <rect x="492" y="18" width="180" height="74" rx="10" fill="#E9F7F0" stroke="#16794C" stroke-width="1.5"/>
+        <text x="582" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">03. IT &amp; Media Wing</text>
+        <text x="582" y="68" text-anchor="middle" font-size="11" fill="#333D4B">ERP &amp; Digital Systems</text>
+        <rect x="722" y="18" width="186" height="74" rx="10" fill="#F0EEFA" stroke="#5B4B9E" stroke-width="1.5"/>
+        <text x="815" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">04. Departments &amp; Wings</text>
+        <text x="815" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Field Execution</text>
+      </svg>
+    </div>
+
     <div class="row g-3 mb-4">
       <div class="col-md-6 col-lg-3">
-        <div class="pub-org-tier p-3 p-lg-4 h-100">
-          <div class="pub-org-step">01</div>
+        <div class="pub-org-tier p-3 p-lg-4 h-100" style="border-top: 3px solid #245A91;">
+          <div class="pub-org-step" style="color: #245A91;">01</div>
           <h3 class="pub-h3 mb-1" style="font-size: 1.02rem;"><?= $isHi ? 'संस्थापक नेतृत्व' : 'Founder Stewardship' ?></h3>
-          <div class="small fw-semibold mb-2" style="color: var(--pub-saffron-deep);"><?= View::e($founderRow ? Translator::bi($founderRow['name_en'], $founderRow['name_hi']) : 'Mr. Shubham Sachan') ?></div>
+          <div class="small fw-semibold mb-2" style="color: var(--pub-blue);"><?= View::e($founderRow ? Translator::bi($founderRow['name_en'], $founderRow['name_hi']) : 'Mr. Shubham Sachan') ?></div>
           <p class="small text-muted mb-0"><?= $isHi ? 'संस्थागत मिशन, प्रशासनिक सत्यनिष्ठा एवं सामाजिक प्रभाव का मार्गदर्शन।' : 'Guides institutional mission, charter compliance, and strategic social direction.' ?></p>
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div class="pub-org-tier p-3 p-lg-4 h-100">
-          <div class="pub-org-step">02</div>
+        <div class="pub-org-tier p-3 p-lg-4 h-100" style="border-top: 3px solid #0E7490;">
+          <div class="pub-org-step" style="color: #0E7490;">02</div>
           <h3 class="pub-h3 mb-1" style="font-size: 1.02rem;"><?= $isHi ? 'न्यासी मंडल' : 'Board of Trustees' ?></h3>
-          <div class="small fw-semibold mb-2" style="color: var(--pub-saffron-deep);"><?= count($boardTrustees) ?> <?= $isHi ? 'न्यास सदस्य' : 'Verified Trustees' ?></div>
+          <div class="small fw-semibold mb-2" style="color: #0E7490;"><?= count($boardTrustees) ?> <?= $isHi ? 'न्यास सदस्य' : 'Verified Trustees' ?></div>
           <p class="small text-muted mb-0"><?= $isHi ? 'न्यास निरीक्षण, शैक्षणिक गुणवत्ता, सामुदायिक सेवा और वित्तीय पारदर्शिता।' : 'Exercises fiduciary governance, policy approval, programme integrity, and statutory oversight.' ?></p>
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div class="pub-org-tier p-3 p-lg-4 h-100">
-          <div class="pub-org-step">03</div>
+        <div class="pub-org-tier p-3 p-lg-4 h-100" style="border-top: 3px solid #16794C;">
+          <div class="pub-org-step" style="color: #16794C;">03</div>
           <h3 class="pub-h3 mb-1" style="font-size: 1.02rem;"><?= $isHi ? 'आईटी एवं मीडिया नेतृत्व' : 'IT & Media Wing' ?></h3>
-          <div class="small fw-semibold mb-2" style="color: var(--pub-saffron-deep);"><?= View::e($itMediaLead ? Translator::bi($itMediaLead['name_en'], $itMediaLead['name_hi']) : 'Aakash Pandey') ?></div>
+          <div class="small fw-semibold mb-2" style="color: #16794C;"><?= View::e($itMediaLead ? Translator::bi($itMediaLead['name_en'], $itMediaLead['name_hi']) : 'Aakash Pandey') ?></div>
           <p class="small text-muted mb-0"><?= $isHi ? 'डिजिटल मंच, ईआरपी प्रणाली एवं आधिकारिक मीडिया संचार का संचालन।' : 'Manages institutional web infrastructure, ERP systems, and official public media communications.' ?></p>
         </div>
       </div>
       <div class="col-md-6 col-lg-3">
-        <div class="pub-org-tier p-3 p-lg-4 h-100">
-          <div class="pub-org-step">04</div>
+        <div class="pub-org-tier p-3 p-lg-4 h-100" style="border-top: 3px solid #5B4B9E;">
+          <div class="pub-org-step" style="color: #5B4B9E;">04</div>
           <h3 class="pub-h3 mb-1" style="font-size: 1.02rem;"><?= $isHi ? 'विभाग एवं जमीनी प्रभाग' : 'Academic & Welfare Wings' ?></h3>
-          <div class="small fw-semibold mb-2" style="color: var(--pub-saffron-deep);"><?= (int) ($stats['departments'] ?? 13) ?> <?= $isHi ? 'विभाग' : 'Departments' ?> &bull; <?= count($institutions ?? []) ?> <?= $isHi ? 'प्रभाग' : 'Institutions' ?></div>
+          <div class="small fw-semibold mb-2" style="color: #5B4B9E;"><?= (int) ($stats['departments'] ?? 13) ?> <?= $isHi ? 'विभाग' : 'Departments' ?> &bull; <?= count($institutions ?? []) ?> <?= $isHi ? 'प्रभाग' : 'Institutions' ?></div>
           <p class="small text-muted mb-0"><?= $isHi ? 'शैक्षणिक पाठ्यक्रम, अध्याय 54 अनुसंधान और ग्रामीण समाज कल्याण परियोजनाएँ।' : 'Delivers skill courses, Chapter 54 research, workshops, and community welfare drives.' ?></p>
         </div>
       </div>
