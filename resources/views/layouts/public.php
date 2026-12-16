@@ -66,7 +66,9 @@ $impactPages = ['ngo', 'donate', 'verify'];
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="<?= View::e($app->asset('css/public-website.css')) ?>" rel="stylesheet">
+  <link href="<?= View::e($app->asset('css/public/tokens-base.css')) ?>" rel="stylesheet">
+  <link href="<?= View::e($app->asset('css/public/components.css')) ?>" rel="stylesheet">
+  <link href="<?= View::e($app->asset('css/public/pages.css')) ?>" rel="stylesheet">
   <link href="<?= View::e($app->asset('css/animations.css')) ?>" rel="stylesheet">
   <script type="application/ld+json">
   <?= json_encode([
@@ -315,7 +317,11 @@ $impactPages = ['ngo', 'donate', 'verify'];
     </div>
   </footer>
 
-  <!-- Floating Support / Donate CTA (Bottom-Right Corner) -->
+  <!-- Back to Top & Floating Support / Donate CTA -->
+  <button type="button" id="pubBackToTop" class="pub-back-to-top no-print" aria-label="<?= $isHi ? 'ऊपर जाएँ' : 'Back to top' ?>">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
   <?php if ($currentPage !== 'donate'): ?>
     <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="pub-floating-donate no-print" aria-label="<?= $isHi ? 'युवा शक्ति को सहयोग करें' : 'Support Yuva Shakti' ?>">
       <i class="bi bi-heart-fill" aria-hidden="true"></i>

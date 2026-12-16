@@ -69,31 +69,20 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  document.getElementById('publicContactForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('con-feedback');
-    box.className = 'alert d-none';
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=enquiry')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          name: document.getElementById('con-name').value,
-          email: document.getElementById('con-email').value,
-          phone: document.getElementById('con-phone').value,
-          subject: document.getElementById('con-subject').value,
-          message: document.getElementById('con-message').value
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Unable to send enquiry.');
-      box.className = 'alert alert-success';
-      box.textContent = data.message;
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger';
-      box.textContent = err.message;
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindJsonForm(
+      'publicContactForm',
+      'con-feedback',
+      <?= json_encode($app->url('api.php?action=enquiry')) ?>,
+      () => ({
+        csrfToken: <?= json_encode($csrfToken) ?>,
+        name: document.getElementById('con-name').value,
+        email: document.getElementById('con-email').value,
+        phone: document.getElementById('con-phone').value,
+        subject: document.getElementById('con-subject').value,
+        message: document.getElementById('con-message').value
+      }),
+      { errorMessage: 'Unable to send enquiry.' }
+    );
   });
 </script>

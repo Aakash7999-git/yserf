@@ -106,40 +106,34 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  document.getElementById('publicAdmissionForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('adm-feedback');
-    const btn = this.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    box.className = 'alert d-none';
-
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=admission')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          courseId: document.getElementById('adm-course').value,
-          applicantName: document.getElementById('adm-name').value,
-          dateOfBirth: document.getElementById('adm-dob').value,
-          guardianName: document.getElementById('adm-guardian').value,
-          motherName: document.getElementById('adm-mother').value,
-          email: document.getElementById('adm-email').value,
-          phone: document.getElementById('adm-phone').value,
-          address: document.getElementById('adm-address').value,
-          consentVerified: document.getElementById('adm-consent').checked
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Submission failed.');
-      box.className = 'alert alert-success';
-      box.innerHTML = '<strong>Application Submitted!</strong> Reference: <code>' + data.reference + '</code>. Our Admission Coordinator will review your application.';
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger';
-      box.textContent = err.message || 'Unable to submit application.';
-    } finally {
-      btn.disabled = false;
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindJsonForm(
+      'publicAdmissionForm',
+      'adm-feedback',
+      <?= json_encode($app->url('api.php?action=admission')) ?>,
+      () => ({
+        csrfToken: <?= json_encode($csrfToken) ?>,
+        courseId: document.getElementById('adm-course').value,
+        applicantName: document.getElementById('adm-name').value,
+        dateOfBirth: document.getElementById('adm-dob').value,
+        guardianName: document.getElementById('adm-guardian').value,
+        motherName: document.getElementById('adm-mother').value,
+        email: document.getElementById('adm-email').value,
+        phone: document.getElementById('adm-phone').value,
+        address: document.getElementById('adm-address').value,
+        consentVerified: document.getElementById('adm-consent').checked
+      }),
+      {
+        errorMessage: 'Unable to submit application.',
+        onSuccess(box, data) {
+          box.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Application Submitted! ';
+          const code = document.createElement('code');
+          code.textContent = data.reference || '';
+          box.append(strong, document.createTextNode('Reference: '), code, document.createTextNode('. Our Admission Coordinator will review your application.'));
+        }
+      }
+    );
   });
 </script>

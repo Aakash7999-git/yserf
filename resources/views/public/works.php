@@ -297,54 +297,26 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  (function () {
-    let activeCluster = 'ALL';
-    const searchInput = document.getElementById('deptSearchInput');
-    const items = document.querySelectorAll('.dept-item');
-    const btns = document.querySelectorAll('.dept-cluster-btn');
-
-    function applyDeptFilter(targetCluster) {
-      if (targetCluster !== undefined) {
-        activeCluster = targetCluster;
-        btns.forEach((b) => {
-          b.className = b.dataset.cluster === activeCluster
-            ? 'btn-pub-navy btn-sm dept-cluster-btn'
-            : 'btn btn-sm btn-outline-secondary dept-cluster-btn';
-        });
-      }
-      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-      items.forEach((el) => {
-        const matchCluster = activeCluster === 'ALL' || el.dataset.cluster === activeCluster;
-        const matchSearch = !q || (el.dataset.search || '').includes(q);
-        el.classList.toggle('d-none', !(matchCluster && matchSearch));
-      });
-    }
-
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => applyDeptFilter(btn.dataset.cluster));
+  document.addEventListener('DOMContentLoaded', () => {
+    const applyDeptFilter = window.YserfPublic?.bindFilterGroup({
+      btnSelector: '.dept-cluster-btn',
+      btnClassSuffix: 'dept-cluster-btn',
+      dataKey: 'cluster',
+      itemSelector: '.dept-item',
+      searchSelector: '#deptSearchInput',
     });
-    if (searchInput) searchInput.addEventListener('input', () => applyDeptFilter());
 
     document.querySelectorAll('[data-jump-cluster]').forEach((link) => {
       link.addEventListener('click', () => {
-        applyDeptFilter(link.getAttribute('data-jump-cluster') || 'ALL');
+        applyDeptFilter?.(link.getAttribute('data-jump-cluster') || 'ALL');
       });
     });
 
-    const pillarBtns = document.querySelectorAll('.inst-tab-btn');
-    const pillarCards = document.querySelectorAll('.inst-pillar-card');
-    pillarBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const pk = b.dataset.pillar;
-        pillarBtns.forEach((btn) => {
-          btn.className = btn.dataset.pillar === pk
-            ? 'btn-pub-navy btn-sm inst-tab-btn'
-            : 'btn btn-sm btn-outline-secondary inst-tab-btn';
-        });
-        pillarCards.forEach((c) => {
-          c.classList.toggle('d-none', pk !== 'ALL' && c.dataset.pillar !== pk);
-        });
-      });
+    window.YserfPublic?.bindFilterGroup({
+      btnSelector: '.inst-tab-btn',
+      btnClassSuffix: 'inst-tab-btn',
+      dataKey: 'pillar',
+      itemSelector: '.inst-pillar-card',
     });
-  }());
+  });
 </script>

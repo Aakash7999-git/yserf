@@ -74,30 +74,13 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  (function () {
-    let activeCat = 'ALL';
-    const search = document.getElementById('courseSearchInput');
-    const items = document.querySelectorAll('.course-item');
-    const btns = document.querySelectorAll('.course-cat-btn');
-
-    function filter() {
-      const q = (search.value || '').trim().toLowerCase();
-      items.forEach((el) => {
-        const okCat = activeCat === 'ALL' || el.dataset.cat === activeCat;
-        const okQ = !q || (el.dataset.search || '').includes(q);
-        el.classList.toggle('d-none', !(okCat && okQ));
-      });
-    }
-
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.dataset.cat;
-        btns.forEach((b) => {
-          b.className = b === btn ? 'btn-pub-navy btn-sm course-cat-btn' : 'btn btn-sm btn-outline-secondary course-cat-btn';
-        });
-        filter();
-      });
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindFilterGroup({
+      btnSelector: '.course-cat-btn',
+      btnClassSuffix: 'course-cat-btn',
+      dataKey: 'cat',
+      itemSelector: '.course-item',
+      searchSelector: '#courseSearchInput',
     });
-    search?.addEventListener('input', filter);
-  }());
+  });
 </script>

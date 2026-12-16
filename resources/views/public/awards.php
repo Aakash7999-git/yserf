@@ -89,30 +89,19 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  document.getElementById('publicAwardForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('awd-feedback');
-    box.className = 'alert d-none';
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=award_nominate')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          categoryId: document.getElementById('awd-cat').value,
-          nomineeName: document.getElementById('awd-nominee').value,
-          email: document.getElementById('awd-email').value,
-          citation: document.getElementById('awd-citation').value
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Nomination failed.');
-      box.className = 'alert alert-success';
-      box.textContent = data.message;
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger';
-      box.textContent = err.message;
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindJsonForm(
+      'publicAwardForm',
+      'awd-feedback',
+      <?= json_encode($app->url('api.php?action=award_nominate')) ?>,
+      () => ({
+        csrfToken: <?= json_encode($csrfToken) ?>,
+        categoryId: document.getElementById('awd-cat').value,
+        nomineeName: document.getElementById('awd-nominee').value,
+        email: document.getElementById('awd-email').value,
+        citation: document.getElementById('awd-citation').value
+      }),
+      { errorMessage: 'Nomination failed.' }
+    );
   });
 </script>

@@ -634,7 +634,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
                     <i class="bi bi-play-fill" aria-hidden="true"></i>
                   </button>
                   <div class="pub-audio-timeline">
-                    <input type="range" class="pub-audio-range pub-audio-range-light" data-audio-seek min="0" max="100" value="0" aria-label="Seek anthem timeline">
+                    <input type="range" class="pub-audio-range" data-audio-seek min="0" max="100" value="0" aria-label="Seek anthem timeline">
                     <div class="d-flex justify-content-between small" style="color: var(--pub-muted); font-variant-numeric: tabular-nums;">
                       <span data-audio-current>00:00</span>
                       <span data-audio-duration>00:00</span>
@@ -644,7 +644,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
                     <button type="button" class="pub-audio-mute-btn-light" data-audio-mute aria-label="Mute audio">
                       <i class="bi bi-volume-up-fill" aria-hidden="true"></i>
                     </button>
-                    <input type="range" class="pub-audio-volume-range pub-audio-range-light" data-audio-volume min="0" max="1" step="0.05" value="1" aria-label="Audio volume">
+                    <input type="range" class="pub-audio-volume-range" data-audio-volume min="0" max="1" step="0.05" value="1" aria-label="Audio volume">
                   </div>
                 </div>
               </div>

@@ -85,31 +85,20 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  document.getElementById('publicEventRegForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('evt-feedback');
-    box.className = 'alert d-none';
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=event_register')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          eventId: document.getElementById('evt-select').value,
-          participantName: document.getElementById('evt-name').value,
-          email: document.getElementById('evt-email').value,
-          phone: document.getElementById('evt-phone').value,
-          roleType: document.getElementById('evt-role').value
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Registration failed.');
-      box.className = 'alert alert-success';
-      box.textContent = data.message;
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger';
-      box.textContent = err.message;
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindJsonForm(
+      'publicEventRegForm',
+      'evt-feedback',
+      <?= json_encode($app->url('api.php?action=event_register')) ?>,
+      () => ({
+        csrfToken: <?= json_encode($csrfToken) ?>,
+        eventId: document.getElementById('evt-select').value,
+        participantName: document.getElementById('evt-name').value,
+        email: document.getElementById('evt-email').value,
+        phone: document.getElementById('evt-phone').value,
+        roleType: document.getElementById('evt-role').value
+      }),
+      { errorMessage: 'Registration failed.' }
+    );
   });
 </script>

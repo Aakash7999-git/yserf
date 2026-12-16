@@ -344,4 +344,77 @@
     syncPlayIcon();
     syncMuteIcon();
   });
+
+  // 5. Back-to-top button visibility & smooth scroll
+  const backToTop = document.getElementById('pubBackToTop');
+  if (backToTop) {
+    const syncTopBtn = () => backToTop.classList.toggle('is-visible', window.scrollY > 360);
+    syncTopBtn();
+    window.addEventListener('scroll', syncTopBtn, { passive: true });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // 6. Reusable Public Filter & JSON Form Helpers (eliminates inline page script duplication)
+  window.YserfPublic = {
+    bindFilterGroup(cfg) {
+      let activeVal = cfg.initial || 'ALL';
+      const searchEl = cfg.searchSelector ? document.querySelector(cfg.searchSelector) : null;
+      const items = document.querySelectorAll(cfg.itemSelector);
+      const btns = document.querySelectorAll(cfg.btnSelector);
+      const activeCls = cfg.activeClass || 'btn-pub-navy btn-sm';
+      const inactiveCls = cfg.inactiveClass || 'btn btn-sm btn-outline-secondary';
+
+      const apply = (nextVal) => {
+        if (nextVal !== undefined) {
+          activeVal = nextVal;
+          btns.forEach((b) => {
+            b.className = (b.dataset[cfg.dataKey] === activeVal ? activeCls : inactiveCls) + (cfg.btnClassSuffix ? ' ' + cfg.btnClassSuffix : '');
+          });
+        }
+        const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        items.forEach((el) => {
+          const okKey = activeVal === 'ALL' || el.dataset[cfg.dataKey] === activeVal;
+          const okSearch = !q || (el.dataset.search || '').includes(q);
+          el.classList.toggle('d-none', !(okKey && okSearch));
+        });
+      };
+
+      btns.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset[cfg.dataKey])));
+      if (searchEl) searchEl.addEventListener('input', () => apply());
+      return apply;
+    },
+
+    bindJsonForm(formId, feedbackId, endpoint, buildPayload, options = {}) {
+      const form = document.getElementById(formId);
+      const box = document.getElementById(feedbackId);
+      if (!form || !box) return;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (submitBtn) submitBtn.disabled = true;
+        box.className = 'alert d-none';
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(buildPayload(form)),
+          });
+          const data = await resp.json();
+          if (!resp.ok || !data.success) throw new Error(data.message || options.errorMessage || 'Submission failed.');
+          box.className = 'alert alert-success';
+          if (typeof options.onSuccess === 'function') {
+            options.onSuccess(box, data, form);
+          } else {
+            box.textContent = data.message || 'Submitted successfully.';
+          }
+          form.reset();
+        } catch (err) {
+          box.className = 'alert alert-danger';
+          box.textContent = err.message || options.errorMessage || 'Submission failed.';
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    },
+  };
 }());

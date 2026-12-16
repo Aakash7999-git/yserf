@@ -102,32 +102,31 @@ View::partial('public/_page_hero', [
 </section>
 
 <script>
-  document.getElementById('publicVolunteerForm')?.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    const box = document.getElementById('vol-feedback');
-    box.className = 'alert d-none';
-    try {
-      const resp = await fetch(<?= json_encode($app->url('api.php?action=volunteer')) ?>, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          csrfToken: <?= json_encode($csrfToken) ?>,
-          fullName: document.getElementById('vol-name').value,
-          email: document.getElementById('vol-email').value,
-          phone: document.getElementById('vol-phone').value,
-          skills: document.getElementById('vol-skills').value,
-          availability: document.getElementById('vol-avail').value,
-          consentVerified: document.getElementById('vol-consent').checked
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.success) throw new Error(data.message || 'Submission failed.');
-      box.className = 'alert alert-success';
-      box.innerHTML = '<strong>Application Submitted!</strong> Reference: <code>' + data.reference + '</code>';
-      this.reset();
-    } catch (err) {
-      box.className = 'alert alert-danger';
-      box.textContent = err.message;
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    window.YserfPublic?.bindJsonForm(
+      'publicVolunteerForm',
+      'vol-feedback',
+      <?= json_encode($app->url('api.php?action=volunteer')) ?>,
+      () => ({
+        csrfToken: <?= json_encode($csrfToken) ?>,
+        fullName: document.getElementById('vol-name').value,
+        email: document.getElementById('vol-email').value,
+        phone: document.getElementById('vol-phone').value,
+        skills: document.getElementById('vol-skills').value,
+        availability: document.getElementById('vol-avail').value,
+        consentVerified: document.getElementById('vol-consent').checked
+      }),
+      {
+        errorMessage: 'Submission failed.',
+        onSuccess(box, data) {
+          box.textContent = '';
+          const strong = document.createElement('strong');
+          strong.textContent = 'Application Submitted! ';
+          const code = document.createElement('code');
+          code.textContent = data.reference || '';
+          box.append(strong, document.createTextNode('Reference: '), code);
+        }
+      }
+    );
   });
 </script>
