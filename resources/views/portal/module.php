@@ -619,7 +619,7 @@ $d = $moduleData;
               <td><?= View::e($doc['issued_at']) ?></td>
               <td><?php View::partial('components/status-badge', ['status' => $doc['status']]); ?></td>
               <td class="text-end">
-                <a href="<?= View::e($app->url('index.php?page=verify&serial=' . urlencode($doc['serial_number']))) ?>" target="_blank" class="btn btn-sm btn-outline-success py-0">Verify</a>
+                <a href="<?= View::e($app->url('index.php?page=impact&serial=' . urlencode($doc['serial_number']) . '#sec-verify')) ?>" target="_blank" class="btn btn-sm btn-outline-success py-0">Verify</a>
                 <?php if ($doc['status'] === 'issued' && Permissions::can($pdo, $roleId, 'document.issue')): ?>
                   <button type="button" class="btn btn-sm btn-outline-danger py-0" onclick="portalRevokeDoc('<?= View::e($doc['serial_number']) ?>')">Revoke</button>
                 <?php endif; ?>

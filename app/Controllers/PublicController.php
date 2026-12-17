@@ -62,9 +62,25 @@ final class PublicController
             Response::redirect($app->url('index.php?' . http_build_query($forwardParams) . $legacyProgramsRedirects[$page]), 301);
         }
 
+        $legacyImpactRedirects = [
+            'ngo' => '#sec-impact-areas',
+            'donate' => '#sec-donate',
+            'verify' => '#sec-verify',
+        ];
+        if (isset($legacyImpactRedirects[$page])) {
+            $forwardParams = ['page' => 'impact'];
+            foreach (['lang', 'campaign_id', 'serial'] as $k) {
+                $val = trim((string) $request->query($k, ''));
+                if ($val !== '') {
+                    $forwardParams[$k] = $val;
+                }
+            }
+            Response::redirect($app->url('index.php?' . http_build_query($forwardParams) . $legacyImpactRedirects[$page]), 301);
+        }
+
         $allowedPages = [
-            'home', 'about', 'works', 'programs',
-            'ngo', 'donate', 'gallery', 'verify', 'contact',
+            'home', 'about', 'works', 'programs', 'impact',
+            'gallery', 'contact',
         ];
         if (!in_array($page, $allowedPages, true)) {
             $page = 'home';
@@ -136,17 +152,17 @@ final class PublicController
         $awardCategories = $pdo->query('SELECT * FROM award_categories WHERE active=1 ORDER BY id ASC')->fetchAll();
         $awardees = $pdo->query('SELECT an.*, ac.title_en AS category_en, ac.title_hi AS category_hi FROM award_nominations an INNER JOIN award_categories ac ON ac.id = an.category_id ORDER BY an.id DESC')->fetchAll();
         $campaigns = $pdo->query('SELECT * FROM donation_campaigns WHERE status="active" ORDER BY id ASC')->fetchAll();
-        $recentDonations = $pdo->query('SELECT d.*, c.title_en AS campaign_title FROM donations d LEFT JOIN donation_campaigns c ON c.id = d.campaign_id WHERE d.status="completed" ORDER BY d.id DESC LIMIT 6')->fetchAll();
+        $recentDonations = $pdo->query('SELECT d.*, c.title_en AS campaign_title, c.title_hi AS campaign_title_hi FROM donations d LEFT JOIN donation_campaigns c ON c.id = d.campaign_id WHERE d.status="completed" ORDER BY d.id DESC LIMIT 6')->fetchAll();
 
         $newsPosts = CmsRepository::publicPosts($pdo, 'news', 12);
-        $galleryPosts = CmsRepository::publicPosts($pdo, 'gallery', 18);
+        $galleryPosts = CmsRepository::publicPosts($pdo, 'gallery', 48);
         $announcements = CmsRepository::publicPosts($pdo, 'announcement', 5);
 
         $institutionItems = self::institutionalPillarsData();
 
         $verifyResult = null;
         $verifySerial = strtoupper(Security::cleanText((string) $request->query('serial', ''), 80));
-        if ($page === 'verify' && $verifySerial !== '') {
+        if ($page === 'impact' && $verifySerial !== '') {
             $stmt = $pdo->prepare('SELECT document_type, serial_number, holder_name, status, approved_information, issued_at, revoked_at, revoked_reason FROM documents WHERE serial_number = ? LIMIT 1');
             $stmt->execute([$verifySerial]);
             $verifyResult = $stmt->fetch() ?: false;
@@ -154,20 +170,28 @@ final class PublicController
         $recentDocs = $pdo->query('SELECT document_type, serial_number, holder_name, status, issued_at FROM documents ORDER BY issued_at DESC LIMIT 6')->fetchAll();
 
         $defaultTitles = [
-            'home' => 'Yuva Shakti — Education, Research & Social Welfare Foundation',
+            'home' => Translator::isHindi()
+                ? 'युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन'
+                : 'Yuva Shakti — Education, Research & Social Welfare Foundation',
             'about' => 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
             'works' => 'Our Works — 13 Departments, 5 Institutions & Open Research | Yuva Shakti',
             'programs' => 'Programs, 73 Courses, Admissions, FDPs & Fellowships — Yuva Shakti',
-            'ngo' => 'NGO, Social Welfare & Volunteers — YSERF',
-            'donate' => 'Donations & 80G Fundraising — YSERF',
-            'gallery' => 'News, Announcements & Gallery — YSERF',
-            'verify' => 'Certificate & Receipt QR Verification — YSERF',
+            'impact' => Translator::isHindi()
+                ? 'सामाजिक प्रभाव, सेवा प्रकल्प, दान एवं क्यूआर सत्यापन — युवा शक्ति'
+                : 'Impact, NGO Initiatives, Donations & QR Verification — Yuva Shakti',
+            'gallery' => Translator::isHindi()
+                ? 'समाचार, घोषणाएँ एवं चित्र गैलरी — युवा शक्ति'
+                : 'News, Announcements & Gallery — YSERF',
             'contact' => 'Contact Us — YSERF',
             'policies' => 'Policies, Legal & Statutory Registry — YSERF',
         ];
 
-        $seoTitle = $pageRecord['seo_title'] ?? ($defaultTitles[$page] ?? $defaultTitles['home']);
-        $seoDesc = $pageRecord['seo_description'] ?? 'YSERF: Integrated Institutional Platform for Education, Research, Skill Development & Social Welfare.';
+        $seoTitle = Translator::isHindi() && in_array($page, ['home', 'impact', 'gallery'], true)
+            ? $defaultTitles[$page]
+            : ($pageRecord['seo_title'] ?? ($defaultTitles[$page] ?? $defaultTitles['home']));
+        $seoDesc = Translator::isHindi() && in_array($page, ['home', 'impact', 'gallery'], true)
+            ? 'युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन: गुणवत्तापूर्ण शिक्षा, कौशल विकास, मुक्त शोध एवं पारदर्शी समाज कल्याण मंच।'
+            : ($pageRecord['seo_description'] ?? 'YSERF: Integrated Institutional Platform for Education, Research, Skill Development & Social Welfare.');
 
         return [
             'pageTitle' => $seoTitle,

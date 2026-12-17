@@ -31,7 +31,7 @@ final class DocumentStudioService
 
         $app = App::get();
         $baseUrl = rtrim((string) $app->config('base_url'), '/');
-        $verifyUrl = ($baseUrl !== '' ? $baseUrl : '') . '/index.php?page=verify&serial=' . urlencode((string) $doc['serial_number']);
+        $verifyUrl = ($baseUrl !== '' ? $baseUrl : '') . '/index.php?page=impact&serial=' . urlencode((string) $doc['serial_number']) . '#sec-verify';
 
         $qrSvg = (new QRCode(new QROptions([
             'outputType' => QRMarkupSVG::class,

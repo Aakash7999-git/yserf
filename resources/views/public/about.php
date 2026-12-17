@@ -772,7 +772,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
               ? 'शिक्षा, स्वास्थ्य जागरूकता, पर्यावरण संरक्षण और सामुदायिक विकास पहलों के माध्यम से हम ग्रामीण एवं शहरी समुदायों के साथ निरंतर सहभागिता बनाए रखते हैं।'
               : 'By bridging institutional learning centers, active volunteer networks, and responsible social governance, Yuva Shakti works steadily toward lasting upliftment for underserved students, families, and rural communities.' ?>
         </p>
-        <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="pub-link-arrow">
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix)) ?>" class="pub-link-arrow">
           <span><?= $isHi ? 'सामुदायिक पहल देखें' : 'View Community & NGO Initiatives' ?></span>
           <i class="bi bi-arrow-right"></i>
         </a>

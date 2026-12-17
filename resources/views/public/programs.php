@@ -452,7 +452,7 @@ View::partial('public/_page_hero', [
         </p>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="pub-link-arrow small">
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-impact-areas')) ?>" class="pub-link-arrow small">
           <span><?= $isHi ? 'एनजीओ व स्वास्थ्य पहल' : 'NGO & Health Initiatives' ?></span>
         </a>
         <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-research')) ?>" class="pub-link-arrow small">
@@ -1168,7 +1168,7 @@ View::partial('public/_page_hero', [
                   <div class="small text-muted"><?= View::e($awd['citation']) ?></div>
                 </div>
                 <?php if (!empty($awd['certificate_serial'])): ?>
-                  <a href="<?= View::e($app->url('index.php?page=verify&serial=' . urlencode($awd['certificate_serial']))) ?>" class="btn btn-sm btn-outline-success">
+                  <a href="<?= View::e($app->url('index.php?page=impact&serial=' . urlencode($awd['certificate_serial']) . $langSuffix . '#sec-verify')) ?>" class="btn btn-sm btn-outline-success">
                     <?= View::e($awd['certificate_serial']) ?>
                   </a>
                 <?php endif; ?>
@@ -1212,7 +1212,7 @@ View::partial('public/_page_hero', [
         <a href="#sec-admissions" class="btn-pub-gold">
           <i class="bi bi-pencil-square" aria-hidden="true"></i><span><?= $isHi ? 'कार्यक्रम में नामांकन' : 'Enroll in a Program' ?></span>
         </a>
-        <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="btn-pub-outline">
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix)) ?>" class="btn-pub-outline">
           <i class="bi bi-people" aria-hidden="true"></i><span><?= $isHi ? 'पहल में भाग लें' : 'Participate in Initiatives' ?></span>
         </a>
         <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="btn-pub-outline">

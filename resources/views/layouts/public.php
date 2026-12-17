@@ -24,8 +24,14 @@ $orgFullName = Translator::bi(
     $orgSettings['org_name_hi'] ?? 'युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन'
 );
 $regOffice = $orgSettings['reg_office'] ?? 'Village Bawan, Post Koriyan, Tehsil Ghatampur, Kanpur Nagar, Uttar Pradesh';
+if ($isHi && stripos($regOffice, 'Village Bawan') !== false) {
+    $regOffice = 'ग्राम बावन, पोस्ट कोरियां, तहसील घाटमपुर, कानपुर नगर, उत्तर प्रदेश';
+}
 $contactEmail = $orgSettings['contact_email'] ?? 'info@yserf.org';
 $contactPhone = $orgSettings['contact_phone'] ?? '+91 98390 00001';
+if ($isHi) {
+    $contactPhone = str_ireplace('(Office Desk)', '(कार्यालय डेस्क)', (string) $contactPhone);
+}
 $footerAbout = Translator::bi(
     $orgSettings['footer_about_en'] ?? 'Yuva Shakti is committed to creating meaningful social change through education, research, awareness, and grassroots community development.',
     $orgSettings['footer_about_hi'] ?? null
@@ -41,7 +47,7 @@ $langHomeSuffix = $isHi ? '?lang=hi' : '';
 $aboutPages = ['about'];
 $workPages = ['works'];
 $programPages = ['programs'];
-$impactPages = ['ngo', 'donate', 'verify'];
+$impactPages = ['impact'];
 ?>
 <!doctype html>
 <html lang="<?= View::e($lang) ?>" data-bs-theme="dark">
@@ -134,15 +140,10 @@ $impactPages = ['ngo', 'donate', 'verify'];
             </a>
           </li>
 
-          <li class="pub-nav-item" data-has-dropdown>
-            <button type="button" class="pub-nav-link <?= in_array($currentPage, $impactPages, true) ? 'active' : '' ?>" aria-expanded="false">
-              <span><?= $isHi ? 'सामाजिक प्रभाव' : 'Impact' ?></span><i class="bi bi-chevron-down" style="font-size:0.68rem;"></i>
-            </button>
-            <ul class="pub-dropdown-menu">
-              <li><a class="pub-dropdown-item <?= $currentPage === 'ngo' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'समाज कल्याण एवं स्वयंसेवा' : 'NGO Initiatives & Volunteers' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'donate' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>"><?= $isHi ? 'दान एवं सहयोग अभियान' : 'Support & Campaigns' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'verify' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Certificate Verification' ?></a></li>
-            </ul>
+          <li class="pub-nav-item">
+            <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix)) ?>" class="pub-nav-link <?= in_array($currentPage, $impactPages, true) ? 'active' : '' ?>">
+              <?= $isHi ? 'सामाजिक प्रभाव' : 'Impact' ?>
+            </a>
           </li>
 
           <li class="pub-nav-item">
@@ -166,11 +167,11 @@ $impactPages = ['ngo', 'donate', 'verify'];
         </a>
         <?php if ($currentUser): ?>
           <a href="<?= View::e($app->url('portal.php')) ?>" class="btn-pub-navy pub-header-cta">
-            <i class="bi bi-speedometer2"></i><span class="d-none d-sm-inline"><?= $isHi ? 'ईआरपी पोर्टल' : 'ERP Portal' ?></span><span class="d-sm-none">Portal</span>
+            <i class="bi bi-speedometer2"></i><span class="d-none d-sm-inline"><?= $isHi ? 'ईआरपी पोर्टल' : 'ERP Portal' ?></span><span class="d-sm-none"><?= $isHi ? 'पोर्टल' : 'Portal' ?></span>
           </a>
         <?php else: ?>
           <a href="<?= View::e($app->url('login.php')) ?>" class="btn-pub-navy pub-header-cta">
-            <i class="bi bi-box-arrow-in-right"></i><span class="d-none d-sm-inline"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></span><span class="d-sm-none">Login</span>
+            <i class="bi bi-box-arrow-in-right"></i><span class="d-none d-sm-inline"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></span><span class="d-sm-none"><?= $isHi ? 'लॉगिन' : 'Login' ?></span>
           </a>
         <?php endif; ?>
         <button class="btn pub-mobile-toggle d-xl-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#pubMobileMenu" aria-controls="pubMobileMenu" aria-label="Open navigation menu">
@@ -208,10 +209,12 @@ $impactPages = ['ngo', 'donate', 'verify'];
         <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-awards')) ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a>
       </div>
 
-      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'सामाजिक प्रभाव' : 'Impact' ?></div>
+      <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix)) ?>" class="pub-mobile-nav-link fw-bold <?= $currentPage === 'impact' ? 'active' : '' ?>"><?= $isHi ? 'सामाजिक प्रभाव' : 'Impact' ?></a>
       <div class="pub-mobile-sub">
-        <a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>" class="<?= $currentPage === 'ngo' ? 'active' : '' ?>"><?= $isHi ? 'समाज कल्याण एवं स्वयंसेवा' : 'NGO & Volunteers' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>" class="<?= $currentPage === 'verify' ? 'active' : '' ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-impact-areas')) ?>"><?= $isHi ? 'समाज कल्याण प्रकल्प' : 'NGO & Projects' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-volunteer')) ?>"><?= $isHi ? 'स्वयंसेवा आवेदन' : 'Volunteer Wing' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-donate')) ?>"><?= $isHi ? 'दान एवं अभियान' : 'Campaigns & Donate' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-verify')) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a>
       </div>
 
       <a href="<?= View::e($app->url('index.php?page=gallery' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'gallery' ? 'active' : '' ?>"><?= $isHi ? 'गैलरी एवं समाचार' : 'Gallery' ?></a>
@@ -230,13 +233,25 @@ $impactPages = ['ngo', 'donate', 'verify'];
   </main>
 
   <!-- Gallery Lightbox -->
-  <div id="yserf-lightbox" class="lightbox-backdrop no-print" aria-hidden="true" role="dialog" aria-label="Image Preview">
-    <div class="text-center position-relative">
-      <button type="button" data-lb-close class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow" aria-label="Close Preview">
-        <i class="bi bi-x-lg"></i>
+  <div id="yserf-lightbox" class="lightbox-backdrop no-print" aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?= $isHi ? 'चित्र बड़ा दृश्य' : 'Image Preview' ?>">
+    <div class="pub-lightbox-dialog text-center position-relative">
+      <button type="button" data-lb-close class="pub-lightbox-close" aria-label="<?= $isHi ? 'प्रीव्यू बंद करें' : 'Close Preview' ?>">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
       </button>
-      <img src="" alt="Gallery Preview">
-      <div class="mt-3 text-white">
+      <div class="pub-lightbox-stage">
+        <button type="button" data-lb-prev class="pub-lightbox-nav pub-lightbox-prev d-none" aria-label="<?= $isHi ? 'पिछला चित्र' : 'Previous Image' ?>">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        <img src="" alt="<?= $isHi ? 'गैलरी चित्र' : 'Gallery Preview' ?>" decoding="async">
+        <button type="button" data-lb-next class="pub-lightbox-nav pub-lightbox-next d-none" aria-label="<?= $isHi ? 'अगला चित्र' : 'Next Image' ?>">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="pub-lightbox-meta mt-3 text-white mx-auto">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-1">
+          <span data-lb-category class="badge rounded-pill d-none" style="background: rgba(76,141,255,0.22); border: 1px solid rgba(76,141,255,0.45); color: #BFD8FF;"></span>
+          <span data-lb-counter class="small font-monospace text-light opacity-75 d-none"></span>
+        </div>
         <h5 data-lb-title class="fw-semibold mb-1 text-white"></h5>
         <p data-lb-caption class="small text-light opacity-75 mb-0"></p>
       </div>
@@ -282,8 +297,8 @@ $impactPages = ['ngo', 'donate', 'verify'];
             <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>"><?= $isHi ? 'हमारे कार्य एवं विभाग' : 'Our Works & Departments' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>"><?= $isHi ? 'कार्यक्रम एवं पाठ्यक्रम' : 'Programs & Courses' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-research')) ?>"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Publications' ?></a></li>
-            <li><a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'समाज कल्याण' : 'NGO & Volunteers' ?></a></li>
-            <li><a href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-impact-areas')) ?>"><?= $isHi ? 'सामाजिक प्रभाव एवं स्वयंसेवा' : 'Impact & NGO Projects' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-verify')) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a></li>
           </ul>
         </div>
 
@@ -293,20 +308,26 @@ $impactPages = ['ngo', 'donate', 'verify'];
             <li><a href="mailto:<?= View::e($contactEmail) ?>"><i class="bi bi-envelope me-1"></i><?= View::e($contactEmail) ?></a></li>
             <li><a href="tel:<?= View::e(preg_replace('/\s+/', '', $contactPhone)) ?>"><i class="bi bi-telephone me-1"></i><?= View::e($contactPhone) ?></a></li>
             <li class="text-light opacity-75"><i class="bi bi-geo-alt me-1"></i><?= View::e($regOffice) ?></li>
-            <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="pub-footer-accent fw-semibold"><?= $isHi ? 'सहयोग / दान करें' : 'Support / Donate Now' ?></a></li>
+            <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-donate')) ?>" class="pub-footer-accent fw-semibold"><?= $isHi ? 'सहयोग / दान करें' : 'Support / Donate Now' ?></a></li>
             <li><a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></a></li>
           </ul>
         </div>
       </div>
 
       <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
-        <div>Copyright &copy; <?= date('Y') ?> Yuva Shakti &mdash; Education, Research &amp; Social Welfare Foundation. All rights reserved.</div>
+        <div>
+          <?php if ($isHi): ?>
+            &copy; <?= date('Y') ?> युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन। सर्वाधिकार सुरक्षित।
+          <?php else: ?>
+            Copyright &copy; <?= date('Y') ?> Yuva Shakti &mdash; Education, Research &amp; Social Welfare Foundation. All rights reserved.
+          <?php endif; ?>
+        </div>
         <div class="d-flex flex-wrap gap-3">
-          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#privacy')) ?>">Privacy Policy</a>
+          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#privacy')) ?>"><?= $isHi ? 'गोपनीयता नीति' : 'Privacy Policy' ?></a>
           <span class="opacity-50">|</span>
-          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#terms')) ?>">Terms &amp; Conditions</a>
+          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#terms')) ?>"><?= $isHi ? 'नियम एवं शर्तें' : 'Terms &amp; Conditions' ?></a>
           <span class="opacity-50">|</span>
-          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#disclaimer')) ?>">Disclaimer</a>
+          <a href="<?= View::e($app->url('index.php?page=about' . $langSuffix . '#disclaimer')) ?>"><?= $isHi ? 'अस्वीकरण' : 'Disclaimer' ?></a>
         </div>
       </div>
     </div>
@@ -317,12 +338,10 @@ $impactPages = ['ngo', 'donate', 'verify'];
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <?php if ($currentPage !== 'donate'): ?>
-    <a href="<?= View::e($app->url('index.php?page=donate' . $langSuffix)) ?>" class="pub-floating-donate no-print" aria-label="<?= $isHi ? 'युवा शक्ति को सहयोग करें' : 'Support Yuva Shakti' ?>">
-      <i class="bi bi-heart-fill" aria-hidden="true"></i>
-      <span><?= $isHi ? 'दान करें' : 'Donate Now' ?></span>
-    </a>
-  <?php endif; ?>
+  <a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-donate')) ?>" class="pub-floating-donate no-print" aria-label="<?= $isHi ? 'युवा शक्ति को सहयोग करें' : 'Support Yuva Shakti' ?>">
+    <i class="bi bi-heart-fill" aria-hidden="true"></i>
+    <span><?= $isHi ? 'दान करें' : 'Donate Now' ?></span>
+  </a>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="<?= View::e($app->asset('js/public-website.js')) ?>"></script>

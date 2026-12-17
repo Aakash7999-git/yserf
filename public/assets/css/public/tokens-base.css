@@ -97,6 +97,21 @@ body.public-site {
   -webkit-font-smoothing: antialiased;
 }
 
+html[lang="hi"] body.public-site {
+  font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+  line-height: 1.72;
+}
+
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .pub-h1,
+html[lang="hi"] .pub-h2,
+html[lang="hi"] .pub-hero-title {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
 [id] {
   scroll-margin-top: 84px;
 }
@@ -127,7 +142,13 @@ p,
 }
 
 /* Clear Typography Hierarchy (Strict Readability on Dark Surfaces) */
-h1, h2, h3, h4, .pub-h1, .pub-h2, .pub-h3 {
+h1,
+h2,
+h3,
+h4,
+.pub-h1,
+.pub-h2,
+.pub-h3 {
   font-family: var(--pub-font-heading);
   color: #FFFFFF;
   font-weight: 700;
@@ -218,7 +239,7 @@ h1, h2, h3, h4, .pub-h1, .pub-h2, .pub-h3 {
   animation: liquidChromeWave 14s ease-in-out infinite;
 }
 
-.pub-section-tinted > .container {
+.pub-section-tinted>.container {
   position: relative;
   z-index: 1;
 }

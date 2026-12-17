@@ -167,29 +167,103 @@
     statNums.forEach((el) => countObserver.observe(el));
   }
 
-  // 3. Gallery Lightbox
+  // 3. Gallery Lightbox (supports Prev/Next across visible items, Keyboard & Touch Swipe)
   const lightbox = document.getElementById('yserf-lightbox');
   if (lightbox) {
     const lbImg = lightbox.querySelector('img');
     const lbTitle = lightbox.querySelector('[data-lb-title]');
     const lbCaption = lightbox.querySelector('[data-lb-caption]');
+    const lbCategory = lightbox.querySelector('[data-lb-category]');
+    const lbCounter = lightbox.querySelector('[data-lb-counter]');
     const closeBtn = lightbox.querySelector('[data-lb-close]');
+    const prevBtn = lightbox.querySelector('[data-lb-prev]');
+    const nextBtn = lightbox.querySelector('[data-lb-next]');
+
+    let activeGroup = [];
+    let activeIdx = 0;
+    let lastTriggerEl = null;
+
+    const isTileVisible = (el) => {
+      if (!el || !el.isConnected) return false;
+      const itemWrap = el.closest('.pub-gallery-item');
+      if (itemWrap && (itemWrap.classList.contains('d-none') || getComputedStyle(itemWrap).display === 'none')) {
+        return false;
+      }
+      return getComputedStyle(el).display !== 'none';
+    };
+
+    const renderSlide = (idx) => {
+      const tile = activeGroup[idx];
+      if (!tile) return;
+      activeIdx = idx;
+      if (lbImg) {
+        lbImg.style.opacity = '0.45';
+        const src = tile.getAttribute('data-gallery-src') || '';
+        const title = tile.getAttribute('data-gallery-title') || 'YSERF Gallery';
+        lbImg.onload = () => { lbImg.style.opacity = '1'; };
+        lbImg.src = src;
+        lbImg.alt = title;
+        if (lbImg.complete) lbImg.style.opacity = '1';
+      }
+      if (lbTitle) lbTitle.textContent = tile.getAttribute('data-gallery-title') || '';
+      if (lbCaption) lbCaption.textContent = tile.getAttribute('data-gallery-caption') || '';
+
+      const catLabel = tile.getAttribute('data-gallery-category') || '';
+      if (lbCategory) {
+        if (catLabel) {
+          lbCategory.textContent = catLabel;
+          lbCategory.classList.remove('d-none');
+        } else {
+          lbCategory.classList.add('d-none');
+        }
+      }
+
+      const hasMulti = activeGroup.length > 1;
+      if (lbCounter) {
+        if (hasMulti) {
+          lbCounter.textContent = `${activeIdx + 1} / ${activeGroup.length}`;
+          lbCounter.classList.remove('d-none');
+        } else {
+          lbCounter.classList.add('d-none');
+        }
+      }
+      if (prevBtn) prevBtn.classList.toggle('d-none', !hasMulti);
+      if (nextBtn) nextBtn.classList.toggle('d-none', !hasMulti);
+    };
+
+    const stepSlide = (delta) => {
+      if (activeGroup.length < 2) return;
+      const nextIdx = (activeIdx + delta + activeGroup.length) % activeGroup.length;
+      renderSlide(nextIdx);
+    };
 
     const closeLightbox = () => {
       lightbox.classList.remove('open');
       lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus({ preventScroll: true });
+      }
+      lastTriggerEl = null;
     };
 
     const openLightbox = (tile) => {
-      if (lbImg) {
-        lbImg.src = tile.getAttribute('data-gallery-src') || '';
-        lbImg.alt = tile.getAttribute('data-gallery-title') || 'YSERF Gallery';
-      }
-      if (lbTitle) lbTitle.textContent = tile.getAttribute('data-gallery-title') || '';
-      if (lbCaption) lbCaption.textContent = tile.getAttribute('data-gallery-caption') || '';
+      lastTriggerEl = tile;
+      const groupName = tile.getAttribute('data-gallery-group');
+      const scopeRoot = groupName
+        ? document.querySelectorAll(`[data-gallery-src][data-gallery-group="${groupName}"]`)
+        : (tile.closest('section')?.querySelectorAll('[data-gallery-src]') || [tile]);
+      activeGroup = Array.from(scopeRoot).filter(isTileVisible);
+      if (!activeGroup.includes(tile)) activeGroup = [tile];
+      const idx = Math.max(0, activeGroup.indexOf(tile));
+
+      renderSlide(idx);
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus({ preventScroll: true });
     };
+
     document.querySelectorAll('[data-gallery-src]').forEach((tile) => {
       tile.addEventListener('click', () => openLightbox(tile));
       tile.addEventListener('keydown', (e) => {
@@ -201,12 +275,38 @@
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepSlide(1); });
+
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox || e.target.closest('.pub-lightbox-dialog') === e.target) {
+        closeLightbox();
+      }
     });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepSlide(1); }
     });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (!lightbox.classList.contains('open') || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepSlide(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   }
 
   // 4. Custom Video Overlay Play Button & Foundation Anthem Audio Player (no autoplay, mutual pause)

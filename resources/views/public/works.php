@@ -308,7 +308,7 @@ View::partial('public/_page_hero', [
               <div class="pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small">
                 <span class="fw-semibold text-dark"><?= View::e($paper['authors']) ?></span>
                 <?php if (!empty($paper['publication_serial'])): ?>
-                  <a href="<?= View::e($app->url('index.php?page=verify&serial=' . urlencode($paper['publication_serial']) . $langSuffix)) ?>" class="btn btn-sm btn-outline-success">
+                  <a href="<?= View::e($app->url('index.php?page=impact&serial=' . urlencode($paper['publication_serial']) . $langSuffix . '#sec-verify')) ?>" class="btn btn-sm btn-outline-success">
                     <i class="bi bi-qr-code me-1" aria-hidden="true"></i>Verify Cert
                   </a>
                 <?php endif; ?>
