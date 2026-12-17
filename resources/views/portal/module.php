@@ -99,13 +99,24 @@ $d = $moduleData;
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle small yserf-datatable">
-          <thead class="table-light"><tr><th>Ref</th><th>Applicant</th><th>Course</th><th>Contact</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+          <thead class="table-light"><tr><th>Ref</th><th>Applicant</th><th>Course / Program &amp; Locked Fee</th><th>Contact</th><th>Status</th><th class="text-end">Action</th></tr></thead>
           <tbody>
-            <?php foreach ($d['applications'] as $appRow): ?>
+            <?php foreach ($d['applications'] as $appRow):
+              $lockedAmt = (float) ($appRow['final_payable_snapshot'] ?? 0);
+              $feeBadge = $lockedAmt <= 0.0 && ($appRow['payment_status'] ?? '') === 'free'
+                  ? 'FREE' : ('₹' . number_format($lockedAmt));
+            ?>
               <tr>
                 <td class="font-monospace fw-bold"><?= View::e($appRow['reference']) ?></td>
                 <td><div class="fw-bold"><?= View::e($appRow['applicant_name']) ?></div><div class="text-muted"><?= View::e($appRow['guardian_name']) ?></div></td>
-                <td><?= View::e($appRow['course_title']) ?></td>
+                <td>
+                  <div><?= View::e($appRow['course_title']) ?></div>
+                  <div class="text-muted" style="font-size:0.75rem;">
+                    <?= View::e((string) ($appRow['enrollment_option'] ?? 'course_only')) ?> &bull;
+                    <strong><?= View::e($feeBadge) ?></strong>
+                    (<?= View::e((string) ($appRow['payment_status'] ?? 'unpaid')) ?>)
+                  </div>
+                </td>
                 <td><div><?= View::e($appRow['email']) ?></div><div class="text-muted"><?= View::e($appRow['phone']) ?></div></td>
                 <td><?php View::partial('components/status-badge', ['status' => $appRow['status']]); ?></td>
                 <td class="text-end">
@@ -255,19 +266,26 @@ $d = $moduleData;
 
   <?php if (in_array($s, ['courses', 'categories', 'batches', 'faculty'], true)): ?>
     <div class="yserf-card p-4">
-      <h5 class="fw-bold text-yserf-navy mb-3">Courses Catalogue (<?= count($d['courses']) ?>)</h5>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="fw-bold text-yserf-navy mb-0">Courses Catalogue (<?= count($d['courses']) ?>)</h5>
+        <?php if (Permissions::can($pdo, $roleId, 'fees.manage') || Permissions::can($pdo, $roleId, 'academic.manage')): ?>
+          <a href="<?= View::e($app->url('portal.php?module=pricing&section=courses')) ?>" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-tags me-1"></i>Dynamic Pricing Manager
+          </a>
+        <?php endif; ?>
+      </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle small yserf-datatable">
-          <thead class="table-light"><tr><th>Code</th><th>Course Title</th><th>Category</th><th>Duration</th><th>Faculty</th><th>Fee</th></tr></thead>
+          <thead class="table-light"><tr><th>Code</th><th>Course Title</th><th>Level</th><th>Duration</th><th>Faculty</th><th>Base Fee</th></tr></thead>
           <tbody>
             <?php foreach ($d['courses'] as $c): ?>
               <tr>
                 <td class="font-monospace fw-bold"><?= View::e($c['code']) ?></td>
                 <td class="fw-semibold"><?= View::e($c['title_en']) ?></td>
-                <td><?= View::e($c['category_en']) ?></td>
-                <td><?= View::e($c['duration']) ?></td>
+                <td><?= View::e($c['skill_level'] ?? 'Beginner') ?></td>
+                <td><?= View::e($c['duration']) ?> (<?= (int) ($c['duration_hours'] ?? 120) ?>h)</td>
                 <td><?= View::e($c['faculty_name']) ?></td>
-                <td class="fw-bold">₹<?= number_format((float) $c['fees']) ?></td>
+                <td class="fw-bold"><?= !empty($c['is_free']) ? '<span class="badge bg-success">FREE</span>' : ('₹' . number_format((float) $c['fees'])) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>

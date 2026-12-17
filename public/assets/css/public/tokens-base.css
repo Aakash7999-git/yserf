@@ -1,40 +1,73 @@
 /* ==========================================================================
-   Yuva Shakti Design Tokens & Base Typography (White + Navy Blue Identity)
+   Yuva Shakti Design Tokens & Base Typography (Dark 3D Neon Aurora Theme)
    ========================================================================== */
 
 :root {
-  --pub-navy: #102744;
-  --pub-navy-dark: #102744;
-  --pub-navy-mid: #17365D;
-  --pub-blue: #17365D;
-  --pub-blue-accent: #245A91;
-  --pub-blue-soft: #DCEBFA;
-  --pub-sky: #EAF3FC;
-  --pub-teal: #17365D;
-  --pub-teal-hover: #102744;
-  --pub-teal-light: #5EA2E3;
-  --pub-saffron-soft: #EAF3FC;
-  --pub-saffron-mid: #DCEBFA;
-  --pub-saffron: #17365D;
-  --pub-saffron-deep: #102744;
-  --pub-gold: #D4942A;
-  --pub-gold-hover: #BA7F1E;
-  --pub-green: #16794C;
-  --pub-indigo: #5B4B9E;
-  --pub-cyan: #0E7490;
-  --pub-white: #FFFFFF;
-  --pub-warm-white: #F8FAFD;
-  --pub-offwhite: #F8FAFD;
-  --pub-bg: #F3F7FC;
-  --pub-text: #252D38;
-  --pub-muted: #3E4856;
-  --pub-border: #D8E4F2;
-  --pub-radius: 11px;
-  --pub-max-width: clamp(1140px, 90vw, 1216px);
-  --pub-section-pad: clamp(1.85rem, 3.2vw, 3.15rem);
-  --pub-font-heading: 'Plus Jakarta Sans', 'Manrope', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  /* Core Dark Canvas Hierarchy */
+  --pub-midnight: #080D19;
+  --pub-deep-navy: #101522;
+  --pub-graphite: #1B2435;
+  --pub-secondary-dark: #202B40;
+
+  /* Aurora & Metallic Accents */
+  --pub-electric-blue: #4C8DFF;
+  --pub-electric-violet: #7457E8;
+  --pub-neon-teal: #16C7BD;
+  --pub-warm-amber: #F0AD54;
+  --pub-soft-purple: #A78BFA;
+
+  /* Legacy Alias Tokens Remapped Safely for High-Contrast Dark UI */
+  --pub-navy: #FFFFFF;
+  --pub-navy-dark: #080D19;
+  --pub-navy-mid: #4C8DFF;
+  --pub-blue: #4C8DFF;
+  --pub-blue-accent: #7457E8;
+  --pub-blue-soft: rgba(76, 141, 255, 0.16);
+  --pub-sky: rgba(76, 141, 255, 0.12);
+  --pub-teal: #16C7BD;
+  --pub-teal-hover: #2EE2D7;
+  --pub-teal-light: #16C7BD;
+  --pub-saffron-soft: rgba(240, 173, 84, 0.16);
+  --pub-saffron-mid: rgba(240, 173, 84, 0.25);
+  --pub-saffron: #F0AD54;
+  --pub-saffron-deep: #F0AD54;
+  --pub-gold: #F0AD54;
+  --pub-gold-hover: #F5BE72;
+  --pub-green: #16C7BD;
+  --pub-indigo: #A78BFA;
+  --pub-cyan: #16C7BD;
+
+  /* Surfaces & Text */
+  --pub-white: #101522;
+  --pub-warm-white: #1B2435;
+  --pub-offwhite: #1B2435;
+  --pub-bg: #101522;
+  --pub-text: #D0D7E4;
+  --pub-text-bright: #FFFFFF;
+  --pub-muted: #AAB5C7;
+  --pub-border: rgba(255, 255, 255, 0.16);
+  --pub-glass: rgba(255, 255, 255, 0.07);
+  --pub-glass-strong: rgba(27, 36, 53, 0.88);
+  --pub-highlight: rgba(76, 141, 255, 0.15);
+
+  /* Aurora & Specular Chrome Surfaces */
+  --pub-chrome-white: linear-gradient(155deg, rgba(32, 43, 64, 0.92) 0%, rgba(27, 36, 53, 0.95) 55%, rgba(22, 31, 48, 0.96) 100%);
+  --pub-chrome-pearl: linear-gradient(150deg, rgba(27, 36, 53, 0.95) 0%, rgba(16, 21, 34, 0.98) 100%);
+  --pub-chrome-silver: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(76, 141, 255, 0.20) 50%, rgba(116, 87, 232, 0.18) 100%);
+  --pub-chrome-navy: linear-gradient(135deg, #4C8DFF 0%, #7457E8 55%, #3B73DB 100%);
+  --pub-chrome-border: rgba(255, 255, 255, 0.16);
+  --pub-chrome-shadow: 0 14px 36px -8px rgba(4, 8, 18, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  --pub-chrome-shadow-hover: 0 22px 48px -8px rgba(4, 8, 18, 0.78), 0 0 28px rgba(76, 141, 255, 0.22), inset 0 1.5px 0 rgba(255, 255, 255, 0.34);
+
+  --pub-radius: 12px;
+  --pub-max-width: clamp(1140px, 90vw, 1280px);
+  --pub-section-pad: clamp(2.1rem, 3.6vw, 3.4rem);
+  --pub-font-heading: 'Space Grotesk', 'Manrope', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --pub-font-sans: 'Inter', 'Manrope', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --pub-font-serif: var(--pub-font-heading);
+
+  /* Native Dark Color Scheme for Scrollbars/Inputs */
+  color-scheme: dark;
 }
 
 *,
@@ -46,6 +79,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--pub-midnight);
 }
 
 body.public-site {
@@ -53,14 +87,18 @@ body.public-site {
   font-family: var(--pub-font-sans);
   font-size: 15.5px;
   color: var(--pub-text);
-  background-color: var(--pub-white);
-  line-height: 1.62;
+  background-color: var(--pub-midnight);
+  background-image:
+    radial-gradient(ellipse 65% 42% at 15% 8%, rgba(76, 141, 255, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 40% at 88% 22%, rgba(116, 87, 232, 0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 48% 36% at 50% 90%, rgba(22, 199, 189, 0.09) 0%, transparent 62%);
+  line-height: 1.66;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 [id] {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 84px;
 }
 
 img {
@@ -68,11 +106,19 @@ img {
   height: auto;
 }
 
-.row > * {
+.row>* {
   min-width: 0;
 }
 
-h1, h2, h3, h4, p, .pub-h1, .pub-h2, .pub-h3, .pub-lead {
+h1,
+h2,
+h3,
+h4,
+p,
+.pub-h1,
+.pub-h2,
+.pub-h3,
+.pub-lead {
   overflow-wrap: break-word;
 }
 
@@ -80,76 +126,171 @@ h1, h2, h3, h4, p, .pub-h1, .pub-h2, .pub-h3, .pub-lead {
   max-width: var(--pub-max-width);
 }
 
-/* Heading & Typography Scale */
-h1, h2, h3, .pub-h1, .pub-h2, .pub-h3 {
+/* Clear Typography Hierarchy (Strict Readability on Dark Surfaces) */
+h1, h2, h3, h4, .pub-h1, .pub-h2, .pub-h3 {
   font-family: var(--pub-font-heading);
-  color: var(--pub-navy);
+  color: #FFFFFF;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .pub-h1 {
-  font-size: clamp(1.7rem, 3.45vw, 3.02rem);
-  line-height: 1.15;
+  font-size: clamp(1.8rem, 3.45vw, 3.1rem);
+  line-height: 1.14;
 }
 
 .pub-h2 {
-  font-size: clamp(1.38rem, 2.35vw, 2.14rem);
+  font-size: clamp(1.42rem, 2.4vw, 2.2rem);
   line-height: 1.22;
 }
 
 .pub-h3 {
-  font-size: clamp(1.04rem, 1.38vw, 1.26rem);
+  font-size: clamp(1.06rem, 1.38vw, 1.28rem);
   line-height: 1.3;
 }
 
 .pub-lead {
-  font-size: clamp(0.95rem, 1.12vw, 1.05rem);
-  line-height: 1.66;
-  color: var(--pub-text);
+  font-size: clamp(0.96rem, 1.12vw, 1.07rem);
+  line-height: 1.68;
+  color: #D0D7E4;
 }
 
 .pub-kicker {
   display: inline-block;
   font-family: var(--pub-font-heading);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--pub-navy-mid);
-  margin-bottom: 0.45rem;
+  color: #16C7BD;
+  margin-bottom: 0.48rem;
 }
 
 .pub-kicker-light {
   display: inline-block;
   font-family: var(--pub-font-heading);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--pub-teal-light);
-  margin-bottom: 0.45rem;
+  color: #16C7BD;
+  margin-bottom: 0.48rem;
 }
 
 .pub-highlight-blue {
-  color: #17365D;
+  background: linear-gradient(95deg, #74AEFF 0%, #16C7BD 52%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .pub-accent-bar {
-  width: 56px;
-  height: 3.5px;
+  width: 68px;
+  height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #102744 0 40%, #17365D 40% 74%, #16794C 74% 100%);
+  background: linear-gradient(90deg, #4C8DFF 0%, #7457E8 52%, #16C7BD 100%);
+  box-shadow: 0 0 14px rgba(76, 141, 255, 0.55);
 }
 
 .pub-section {
+  position: relative;
   padding: var(--pub-section-pad) 0;
 }
 
 .pub-section-tinted {
-  background-color: var(--pub-bg);
-  border-top: 1px solid var(--pub-border);
-  border-bottom: 1px solid var(--pub-border);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 64% 48% at 15% 12%, rgba(76, 141, 255, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 45% at 88% 85%, rgba(116, 87, 232, 0.14) 0%, transparent 68%),
+    linear-gradient(160deg, #0C1220 0%, #101522 50%, #0A101E 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pub-section-tinted::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(ellipse 46% 56% at 68% 35%, rgba(22, 199, 189, 0.11) 0%, rgba(76, 141, 255, 0.08) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: liquidChromeWave 14s ease-in-out infinite;
+}
+
+.pub-section-tinted > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Global Dark-Mode Safeguards for Bootstrap Utility Classes & Modals/Forms */
+body.public-site .text-muted {
+  color: #AAB5C7 !important;
+}
+
+body.public-site .text-dark {
+  color: #FFFFFF !important;
+}
+
+body.public-site .bg-light,
+body.public-site .bg-white {
+  background-color: #1B2435 !important;
+  color: #D0D7E4 !important;
+}
+
+body.public-site .border,
+body.public-site .border-top,
+body.public-site .border-bottom {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+body.public-site .form-control,
+body.public-site .form-select,
+body.public-site .input-group-text {
+  background-color: #1B2435 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #FFFFFF !important;
+}
+
+body.public-site .form-control::placeholder {
+  color: #8E9CB3 !important;
+}
+
+body.public-site .form-control:focus,
+body.public-site .form-select:focus {
+  border-color: #4C8DFF !important;
+  box-shadow: 0 0 0 0.2rem rgba(76, 141, 255, 0.22) !important;
+}
+
+body.public-site .modal-content {
+  background-color: #101522 !important;
+  color: #D0D7E4 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+body.public-site .modal-header,
+body.public-site .modal-footer {
+  background-color: #1B2435 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.public-site .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #D0D7E4;
+  --bs-table-border-color: rgba(255, 255, 255, 0.12);
+  --bs-table-hover-bg: rgba(76, 141, 255, 0.10);
+  --bs-table-hover-color: #FFFFFF;
+}
+
+body.public-site .btn-outline-secondary {
+  color: #D0D7E4;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+body.public-site .btn-outline-secondary:hover {
+  background-color: rgba(76, 141, 255, 0.18);
+  border-color: #4C8DFF;
+  color: #FFFFFF;
 }
 
 @media print {

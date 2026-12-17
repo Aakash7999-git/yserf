@@ -14,6 +14,7 @@ use Yserf\Core\View;
 use Yserf\Permissions;
 use Yserf\Repositories\CmsRepository;
 use Yserf\Security;
+use Yserf\Services\PricingService;
 
 final class PublicController
 {
@@ -44,10 +45,26 @@ final class PublicController
             Response::redirect($app->url('index.php?page=works' . $langPart . $legacyWorksRedirects[$page]), 301);
         }
 
+        $legacyProgramsRedirects = [
+            'courses' => '#sec-course-catalog',
+            'admissions' => '#sec-admissions',
+            'events' => '#sec-events',
+            'awards' => '#sec-awards',
+        ];
+        if (isset($legacyProgramsRedirects[$page])) {
+            $forwardParams = ['page' => 'programs'];
+            foreach (['lang', 'course_id', 'program_id', 'option'] as $k) {
+                $val = trim((string) $request->query($k, ''));
+                if ($val !== '') {
+                    $forwardParams[$k] = $val;
+                }
+            }
+            Response::redirect($app->url('index.php?' . http_build_query($forwardParams) . $legacyProgramsRedirects[$page]), 301);
+        }
+
         $allowedPages = [
-            'home', 'about', 'works',
-            'courses', 'admissions', 'events', 'awards', 'ngo',
-            'donate', 'gallery', 'verify', 'contact',
+            'home', 'about', 'works', 'programs',
+            'ngo', 'donate', 'gallery', 'verify', 'contact',
         ];
         if (!in_array($page, $allowedPages, true)) {
             $page = 'home';
@@ -86,7 +103,9 @@ final class PublicController
 
         $departments = $pdo->query('SELECT * FROM departments WHERE status="published" ORDER BY sort_order ASC')->fetchAll();
         $institutions = $pdo->query('SELECT * FROM institutions WHERE status="active" ORDER BY id ASC')->fetchAll();
-        $courses = $pdo->query('SELECT c.*, d.name_en AS dept_name_en, d.name_hi AS dept_name_hi FROM courses c LEFT JOIN departments d ON d.id = c.department_id WHERE c.status="published" ORDER BY c.code ASC')->fetchAll();
+        $courses = PricingService::courseCatalog($pdo, true);
+        $programs = PricingService::programCatalog($pdo, true);
+        $activePromotions = PricingService::activePromotions($pdo);
         $ngoProjects = $pdo->query('SELECT * FROM ngo_projects ORDER BY id ASC')->fetchAll();
         $research = $pdo->query(
             'SELECT submission_ref, title, authors, category, abstract, publication_serial
@@ -138,9 +157,7 @@ final class PublicController
             'home' => 'Yuva Shakti — Education, Research & Social Welfare Foundation',
             'about' => 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
             'works' => 'Our Works — 13 Departments, 5 Institutions & Open Research | Yuva Shakti',
-            'courses' => '73 Courses & Certificate Programs — YSERF',
-            'events' => 'FDPs, Workshops & Conferences — YSERF',
-            'awards' => 'Awards & Fellowships — YSERF',
+            'programs' => 'Programs, 73 Courses, Admissions, FDPs & Fellowships — Yuva Shakti',
             'ngo' => 'NGO, Social Welfare & Volunteers — YSERF',
             'donate' => 'Donations & 80G Fundraising — YSERF',
             'gallery' => 'News, Announcements & Gallery — YSERF',
@@ -169,6 +186,8 @@ final class PublicController
             'institutions' => $institutions,
             'institutionItems' => $institutionItems,
             'courses' => $courses,
+            'programs' => $programs,
+            'promotions' => $activePromotions,
             'ngoProjects' => $ngoProjects,
             'homepageProjects' => $homepageProjects,
             'research' => $research,
@@ -186,6 +205,8 @@ final class PublicController
             'verifyResult' => $verifyResult,
             'recentDocs' => $recentDocs,
             'preselectedCourseId' => (int) $request->query('course_id', 0),
+            'preselectedProgramId' => (int) $request->query('program_id', 0),
+            'preselectedOption' => Security::cleanText((string) $request->query('option', ''), 30),
         ];
     }
 

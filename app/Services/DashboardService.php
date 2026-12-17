@@ -276,16 +276,16 @@ final class DashboardService
             case 'public_user':
                 $roleContext = 'Community Member Workspace — Courses, Events & Certificate Verification';
                 $stats = [
-                    self::kpi('Published Courses', (int) $pdo->query('SELECT COUNT(*) FROM courses WHERE status="published"')->fetchColumn(), 'bi-book', 'navy', 'index.php?page=courses'),
-                    self::kpi('Upcoming Events', (int) $pdo->query('SELECT COUNT(*) FROM events WHERE status="open"')->fetchColumn(), 'bi-calendar-event', 'saffron', 'index.php?page=events'),
+                    self::kpi('Published Courses', (int) $pdo->query('SELECT COUNT(*) FROM courses WHERE status="published"')->fetchColumn(), 'bi-book', 'navy', 'index.php?page=programs#sec-course-catalog'),
+                    self::kpi('Upcoming Events', (int) $pdo->query('SELECT COUNT(*) FROM events WHERE status="open"')->fetchColumn(), 'bi-calendar-event', 'saffron', 'index.php?page=programs#sec-events'),
                     self::kpi('NGO Projects', (int) $pdo->query('SELECT COUNT(*) FROM ngo_projects WHERE status="active"')->fetchColumn(), 'bi-heart-pulse', 'green', 'index.php?page=ngo'),
-                    self::kpi('Departments', (int) $pdo->query('SELECT COUNT(*) FROM departments')->fetchColumn(), 'bi-diagram-3', 'gold', 'index.php?page=departments'),
+                    self::kpi('Departments', (int) $pdo->query('SELECT COUNT(*) FROM departments')->fetchColumn(), 'bi-diagram-3', 'gold', 'index.php?page=works#sec-departments'),
                 ];
                 $quickActions = [
-                    ['label' => 'Browse Course Catalogue', 'href' => 'index.php?page=courses', 'icon' => 'bi-book'],
+                    ['label' => 'Browse Course Catalogue', 'href' => 'index.php?page=programs#sec-course-catalog', 'icon' => 'bi-book'],
                     ['label' => 'Verify a Certificate', 'href' => 'index.php?page=verify', 'icon' => 'bi-patch-check'],
                     ['label' => 'Apply for Volunteering', 'href' => 'index.php?page=ngo#volunteer-apply', 'icon' => 'bi-person-hearts'],
-                    ['label' => 'Submit Admission Enquiry', 'href' => 'index.php?page=admissions', 'icon' => 'bi-pencil-square'],
+                    ['label' => 'Submit Admission Enquiry', 'href' => 'index.php?page=programs#sec-admissions', 'icon' => 'bi-pencil-square'],
                 ];
                 $charts = self::moduleSummaryChart($pdo);
                 break;

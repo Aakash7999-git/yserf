@@ -9,12 +9,12 @@ $name = $name ?? 'education';
 $tone = $tone ?? 'blue';
 
 $tones = [
-    'blue'   => ['bg' => '#EAF3FC', 'primary' => '#142B4F', 'accent' => '#245A91', 'soft' => '#9DC3EC'],
-    'green'  => ['bg' => '#E9F7F0', 'primary' => '#142B4F', 'accent' => '#16794C', 'soft' => '#86D5B0'],
-    'cyan'   => ['bg' => '#E6F6FA', 'primary' => '#142B4F', 'accent' => '#0E7490', 'soft' => '#7ED1E6'],
-    'indigo' => ['bg' => '#F0EEFA', 'primary' => '#142B4F', 'accent' => '#5B4B9E', 'soft' => '#B6ADE6'],
-    'amber'  => ['bg' => '#FDF4E3', 'primary' => '#142B4F', 'accent' => '#C5832B', 'soft' => '#F1CA85'],
-    'navy'   => ['bg' => '#E8EFF8', 'primary' => '#0B1D35', 'accent' => '#245A91', 'soft' => '#8EB8E5'],
+    'blue'   => ['bg' => 'rgba(76, 141, 255, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#4C8DFF', 'soft' => 'rgba(76, 141, 255, 0.42)'],
+    'green'  => ['bg' => 'rgba(22, 199, 189, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#16C7BD', 'soft' => 'rgba(22, 199, 189, 0.42)'],
+    'cyan'   => ['bg' => 'rgba(22, 199, 189, 0.16)', 'primary' => '#FFFFFF', 'accent' => '#38BDF8', 'soft' => 'rgba(56, 189, 248, 0.38)'],
+    'indigo' => ['bg' => 'rgba(116, 87, 232, 0.22)', 'primary' => '#FFFFFF', 'accent' => '#A78BFA', 'soft' => 'rgba(167, 139, 250, 0.42)'],
+    'amber'  => ['bg' => 'rgba(240, 173, 84, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#F0AD54', 'soft' => 'rgba(240, 173, 84, 0.42)'],
+    'navy'   => ['bg' => 'rgba(76, 141, 255, 0.16)', 'primary' => '#FFFFFF', 'accent' => '#7457E8', 'soft' => 'rgba(116, 87, 232, 0.38)'],
 ];
 $p = $tones[$tone] ?? $tones['blue'];
 ?>

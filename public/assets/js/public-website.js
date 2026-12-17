@@ -417,4 +417,22 @@
       });
     },
   };
+
+  // 7. Subtle 3D Interactive Pointer Perspective on Featured Cards (desktop fine pointer only)
+  const canHover3D = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canHover3D && !reducedMotion) {
+    document.querySelectorAll('.pub-focus-card, .pub-program-card, .pub-course-card, .pub-trustee-card, .pub-vision-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dx = (e.clientX - rect.left) / rect.width - 0.5;
+        const dy = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-dy * 4.2).toFixed(2)}deg) rotateY(${(dx * 4.2).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
 }());

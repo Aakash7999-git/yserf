@@ -52,7 +52,7 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
           <?= $isHi ? 'स्थापना 2026 • उत्तर प्रदेश एवं भारत' : 'ESTD. 2026 • UTTAR PRADESH & INDIA' ?>
         </span>
         <div class="pub-accent-bar mb-2" aria-hidden="true"></div>
-        <h1 class="pub-h1 mb-2" style="color: var(--pub-navy-dark);">
+        <h1 class="pub-h1 mb-2" style="color: #FFFFFF;">
           <?php if ($isHi): ?>
             <span class="pub-highlight-blue">युवा शक्ति</span> के बारे में
           <?php else: ?>
@@ -378,10 +378,10 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
             <?= View::e(Translator::bi($founderRow['bio_en'], $founderRow['bio_hi'])) ?>
           </p>
 
-          <blockquote class="pub-founder-quote my-4">
+          <blockquote class="pub-founder-quote my-3 my-md-4">
             <?= $isHi
-                ? '“हमारा उद्देश्य उत्तर प्रदेश और देश भर के युवाओं को व्यावहारिक कौशल, प्रमाणित शिक्षा, सार्थक शोध और जमीनी सामाजिक सेवा के साथ जोड़कर एक आत्मनिर्भर एवं संवेदनशील समाज का निर्माण करना है।”'
-                : '“Yuva Shakti Education, Research & Social Welfare Foundation exists to connect grassroots opportunity in Uttar Pradesh and across India with structured skill education, open academic enquiry, and ethical social responsibility.”' ?>
+                ? 'युवा शक्ति शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन उत्तर प्रदेश और भारत भर के ग्रामीण तथा जनजातीय समुदायों को सशक्त बनाने के लिए समर्पित है। हमारा मुख्य मिशन समर्पित संस्थानों और नैतिक सामाजिक कार्य के माध्यम से निःशुल्क गुणवत्तापूर्ण शिक्षा व सुलभ स्वास्थ्य सेवा प्रदान करने के साथ-साथ कौशल विकास, महिला सशक्तिकरण, पर्यावरण संरक्षण और शैक्षणिक अनुसंधान को बढ़ावा देना है।'
+                : 'Yuva Shakti Education, Research &amp; Social Welfare Foundation is dedicated to empowering rural and tribal communities across Uttar Pradesh and India. Our core mission focuses on providing free quality education and accessible healthcare, alongside driving skill development, women empowerment, environmental conservation, and academic research through dedicated institutions and ethical social work.' ?>
           </blockquote>
           <p class="small text-muted mb-4">
             <em><?= $isHi ? 'संस्थागत प्रारूप वक्तव्य — संस्थापक द्वारा अनुमोदन हेतु संपादनीय।' : 'Institutional founding statement drafted in accordance with the Foundation Charter; editable for formal Founder sign-off.' ?></em>
@@ -511,28 +511,28 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
     </div>
 
     <!-- Visual Organizational Governance Hierarchy Diagram -->
-    <div class="p-3 p-md-4 rounded border bg-white shadow-sm mb-3 d-none d-md-block">
+    <div class="p-3 p-md-4 rounded border shadow-sm mb-3 d-none d-md-block" style="background: #101522; border-color: rgba(255,255,255,0.14) !important;">
       <svg viewBox="0 0 920 110" width="100%" height="auto" role="img" aria-label="Yuva Shakti Organizational Flow Diagram">
         <defs>
           <marker id="orgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#245A91"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4C8DFF"/>
           </marker>
         </defs>
-        <line x1="215" y1="55" x2="258" y2="55" stroke="#245A91" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <line x1="445" y1="55" x2="488" y2="55" stroke="#0E7490" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <line x1="675" y1="55" x2="718" y2="55" stroke="#16794C" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <rect x="12" y="18" width="200" height="74" rx="10" fill="#EAF3FC" stroke="#245A91" stroke-width="1.5"/>
-        <text x="112" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">01. Founder Stewardship</text>
-        <text x="112" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Mission &amp; Charter</text>
-        <rect x="262" y="18" width="180" height="74" rx="10" fill="#E6F6FA" stroke="#0E7490" stroke-width="1.5"/>
-        <text x="352" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">02. Board of Trustees</text>
-        <text x="352" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Policy &amp; Oversight</text>
-        <rect x="492" y="18" width="180" height="74" rx="10" fill="#E9F7F0" stroke="#16794C" stroke-width="1.5"/>
-        <text x="582" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">03. IT &amp; Media Wing</text>
-        <text x="582" y="68" text-anchor="middle" font-size="11" fill="#333D4B">ERP &amp; Digital Systems</text>
-        <rect x="722" y="18" width="186" height="74" rx="10" fill="#F0EEFA" stroke="#5B4B9E" stroke-width="1.5"/>
-        <text x="815" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#142B4F">04. Departments &amp; Wings</text>
-        <text x="815" y="68" text-anchor="middle" font-size="11" fill="#333D4B">Field Execution</text>
+        <line x1="215" y1="55" x2="258" y2="55" stroke="#4C8DFF" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="445" y1="55" x2="488" y2="55" stroke="#16C7BD" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="675" y1="55" x2="718" y2="55" stroke="#A78BFA" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <rect x="12" y="18" width="200" height="74" rx="10" fill="#1B2435" stroke="#4C8DFF" stroke-width="1.5"/>
+        <text x="112" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">01. Founder Stewardship</text>
+        <text x="112" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Mission &amp; Charter</text>
+        <rect x="262" y="18" width="180" height="74" rx="10" fill="#1B2435" stroke="#16C7BD" stroke-width="1.5"/>
+        <text x="352" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">02. Board of Trustees</text>
+        <text x="352" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Policy &amp; Oversight</text>
+        <rect x="492" y="18" width="180" height="74" rx="10" fill="#1B2435" stroke="#A78BFA" stroke-width="1.5"/>
+        <text x="582" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">03. IT &amp; Media Wing</text>
+        <text x="582" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">ERP &amp; Digital Systems</text>
+        <rect x="722" y="18" width="186" height="74" rx="10" fill="#1B2435" stroke="#F0AD54" stroke-width="1.5"/>
+        <text x="815" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">04. Departments &amp; Wings</text>
+        <text x="815" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Field Execution</text>
       </svg>
     </div>
 

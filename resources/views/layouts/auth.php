@@ -14,7 +14,7 @@ $langToggleUrl = '?' . http_build_query($queryParams);
 $cardMaxWidth = $cardMaxWidth ?? '440px';
 ?>
 <!doctype html>
-<html lang="<?= View::e($lang) ?>">
+<html lang="<?= View::e($lang) ?>" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,21 +26,26 @@ $cardMaxWidth = $cardMaxWidth ?? '440px';
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
     :root {
-      --erp-navy: #172A45;
-      --erp-blue: #27466A;
-      --erp-gold: #D6A928;
-      --erp-bg: #F5F7FA;
-      --erp-surface: #FFFFFF;
-      --erp-border: #DCE2EA;
-      --erp-text: #202B3C;
-      --erp-muted: #667085;
+      --erp-navy: #FFFFFF;
+      --erp-blue: #4C8DFF;
+      --erp-teal: #16C7BD;
+      --erp-gold: #F0AD54;
+      --erp-bg: #080D19;
+      --erp-surface: #101522;
+      --erp-surface-alt: #1B2435;
+      --erp-border: rgba(255, 255, 255, 0.15);
+      --erp-text: #D0D7E4;
+      --erp-muted: #AAB5C7;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body.erp-auth-body {
       margin: 0;
       min-height: 100vh;
       font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background-color: var(--erp-bg);
+      background:
+        radial-gradient(760px 440px at 14% 12%, rgba(76, 141, 255, 0.16), transparent 60%),
+        radial-gradient(640px 420px at 88% 84%, rgba(22, 199, 189, 0.12), transparent 60%),
+        var(--erp-bg);
       color: var(--erp-text);
       display: flex;
       flex-direction: column;
@@ -48,7 +53,9 @@ $cardMaxWidth = $cardMaxWidth ?? '440px';
       line-height: 1.5;
     }
     .erp-auth-topbar {
-      background: var(--erp-surface);
+      background: rgba(16, 21, 34, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--erp-border);
       padding: 0.75rem 1.5rem;
     }
@@ -63,9 +70,9 @@ $cardMaxWidth = $cardMaxWidth ?? '440px';
       width: 100%;
       background: var(--erp-surface);
       border: 1px solid var(--erp-border);
-      border-top: 3px solid var(--erp-navy);
-      border-radius: 6px;
-      box-shadow: 0 4px 18px rgba(23, 42, 69, 0.06);
+      border-top: 3px solid var(--erp-blue);
+      border-radius: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
       padding: 2rem;
     }
     .erp-auth-logo {
@@ -76,29 +83,39 @@ $cardMaxWidth = $cardMaxWidth ?? '440px';
       border: 1.5px solid var(--erp-gold);
     }
     .btn-erp-primary {
-      background-color: var(--erp-navy);
-      border-color: var(--erp-navy);
+      background: linear-gradient(135deg, #4C8DFF 0%, #3169D6 100%);
+      border-color: #4C8DFF;
       color: #FFFFFF;
       font-weight: 600;
       font-size: 0.9rem;
-      border-radius: 4px;
+      border-radius: 6px;
       padding: 0.6rem 1.1rem;
     }
     .btn-erp-primary:hover, .btn-erp-primary:focus-visible {
-      background-color: var(--erp-blue);
-      border-color: var(--erp-blue);
+      background: linear-gradient(135deg, #629CFF 0%, #4177DF 100%);
+      border-color: #629CFF;
       color: #FFFFFF;
     }
-    .form-control {
+    .form-control, .form-select {
+      background-color: var(--erp-surface-alt);
       border-color: var(--erp-border);
-      border-radius: 4px;
+      color: #FFFFFF;
+      border-radius: 6px;
       font-size: 0.9rem;
       padding: 0.55rem 0.75rem;
     }
-    .form-control:focus {
+    .form-control:focus, .form-select:focus {
+      background-color: #202B40;
       border-color: var(--erp-blue);
-      box-shadow: 0 0 0 2px rgba(39, 70, 106, 0.14);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.22);
     }
+    .bg-light, .text-bg-light, .input-group-text.bg-light {
+      background-color: var(--erp-surface-alt) !important;
+      color: var(--erp-text) !important;
+      border-color: var(--erp-border) !important;
+    }
+    .text-yserf-navy { color: #FFFFFF !important; }
     .erp-auth-footer {
       text-align: center;
       padding: 1rem;

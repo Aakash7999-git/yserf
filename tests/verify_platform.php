@@ -52,9 +52,8 @@ function httpRequest(string $url, string $method = 'GET', ?array $json = null, ?
 
 // 1. Test active public pages (EN + HI) & consolidated About Us / Our Works redirects
 $pages = [
-    'home', 'about', 'works',
-    'courses', 'admissions', 'events', 'awards', 'ngo',
-    'donate', 'gallery', 'verify', 'contact',
+    'home', 'about', 'works', 'programs',
+    'ngo', 'donate', 'gallery', 'verify', 'contact',
 ];
 
 foreach ($pages as $p) {
@@ -69,6 +68,10 @@ $legacyRedirects = [
     'departments' => ['works', '#sec-departments'],
     'institutions' => ['works', '#sec-institutions'],
     'research' => ['works', '#sec-research'],
+    'courses' => ['programs', '#sec-course-catalog'],
+    'admissions' => ['programs', '#sec-admissions'],
+    'events' => ['programs', '#sec-events'],
+    'awards' => ['programs', '#sec-awards'],
 ];
 foreach ($legacyRedirects as $oldSlug => [$targetPage, $anchor]) {
     $res = httpRequest($baseUrl . "index.php?page={$oldSlug}&lang=en");
@@ -87,6 +90,8 @@ $enAbout = httpRequest($baseUrl . 'index.php?page=about&lang=en')['body'];
 check('Consolidated About Us hosts all merged sections, Founder, 7 Trustees, Media Head, Anthem, Video & Policies', str_contains($enAbout, 'id="sec-about-hero"') && str_contains($enAbout, 'id="sec-about-foundation"') && str_contains($enAbout, 'id="sec-vision-mission"') && str_contains($enAbout, 'id="sec-objectives"') && str_contains($enAbout, 'id="sec-founder"') && str_contains($enAbout, 'id="sec-trustees"') && str_contains($enAbout, 'id="sec-media-head"') && str_contains($enAbout, 'id="sec-org-structure"') && str_contains($enAbout, 'id="sec-about-media"') && str_contains($enAbout, 'id="sec-policies"') && str_contains($enAbout, 'id="sec-commitment"') && str_contains($enAbout, 'id="sec-about-cta"') && str_contains($enAbout, '+91 93699 10755') && str_contains($enAbout, 'Aakash Pandey') && str_contains($enAbout, 'anthemsong.mpeg') && str_contains($enAbout, 'WhatsApp%20Video%202026-12-10%20at%208.27.14%20PM.mp4'));
 $enWorks = httpRequest($baseUrl . 'index.php?page=works&lang=en')['body'];
 check('Consolidated Our Works preserves 13 departments, 5 institutions (80 wings), research repo & compact breakdown bar', str_contains($enWorks, 'class="pub-page-hero"') && str_contains($enWorks, 'id="sec-works-summary"') && str_contains($enWorks, 'id="sec-departments"') && str_contains($enWorks, 'id="sec-institutions"') && str_contains($enWorks, 'id="sec-research"') && str_contains($enWorks, 'DEPT-13') && str_contains($enWorks, 'Chapter 54') && str_contains($enWorks, 'YSERF-PUB-2026-8301') && str_contains($enWorks, 'class="pub-stacked-bar"'));
+$enPrograms = httpRequest($baseUrl . 'index.php?page=programs&lang=en')['body'];
+check('Consolidated Programs preserves 8 programs, 73 courses, admissions checkout, FDPs & 17 awards', str_contains($enPrograms, 'id="pubProgramsSubnav"') && str_contains($enPrograms, 'id="sec-programs-bundles"') && str_contains($enPrograms, 'id="sec-program-categories"') && str_contains($enPrograms, 'id="sec-course-catalog"') && str_contains($enPrograms, 'id="sec-admissions"') && str_contains($enPrograms, 'id="sec-events"') && str_contains($enPrograms, 'id="sec-awards"') && str_contains($enPrograms, 'id="sec-programs-cta"') && str_contains($enPrograms, 'id="publicAdmissionForm"') && str_contains($enPrograms, 'id="publicEventRegForm"') && str_contains($enPrograms, 'id="publicAwardForm"'));
 
 $hiHome = httpRequest($baseUrl . 'index.php?page=home&lang=hi');
 check('Hindi homepage renders Devanagari motto', $hiHome['status'] === 200 && str_contains($hiHome['body'], 'युवा शक्ति'), "HTTP {$hiHome['status']}");

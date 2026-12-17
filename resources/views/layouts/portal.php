@@ -22,7 +22,7 @@ $queryParams['lang'] = $otherLang;
 $langToggleUrl = '?' . http_build_query($queryParams);
 ?>
 <!doctype html>
-<html lang="<?= View::e($lang) ?>">
+<html lang="<?= View::e($lang) ?>" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -144,7 +144,7 @@ $langToggleUrl = '?' . http_build_query($queryParams);
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width:220px;font-size:13.5px;">
             <li class="px-3 py-2 border-bottom">
-              <div class="fw-semibold text-dark"><?= View::e($user['name']) ?></div>
+              <div class="fw-semibold text-white"><?= View::e($user['name']) ?></div>
               <div class="small text-muted"><?= View::e($user['email']) ?></div>
             </li>
             <?php if (count($availableRoles) > 1): ?>

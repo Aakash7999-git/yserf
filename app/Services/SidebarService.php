@@ -95,6 +95,17 @@ final class SidebarService
                 ],
             ],
             [
+                'key' => 'pricing',
+                'label_en' => 'Pricing & Packages',
+                'label_hi' => 'शुल्क एवं पैकेज प्रबंधन',
+                'icon' => 'bi-tags',
+                'items' => [
+                    ['module' => 'pricing', 'section' => 'courses', 'label_en' => 'Course & Cert Pricing', 'label_hi' => 'कोर्स एवं प्रमाणपत्र शुल्क', 'icon' => 'bi-tag', 'perm' => 'fees.manage'],
+                    ['module' => 'pricing', 'section' => 'programs', 'label_en' => 'Programs & Bundles', 'label_hi' => 'प्रोग्राम बंडल', 'icon' => 'bi-layers', 'perm' => 'fees.manage'],
+                    ['module' => 'pricing', 'section' => 'promotions', 'label_en' => 'Discounts & Scholarships', 'label_hi' => 'छूट एवं छात्रवृत्ति', 'icon' => 'bi-percent', 'perm' => 'fees.manage'],
+                ],
+            ],
+            [
                 'key' => 'ngo',
                 'label_en' => 'NGO Projects',
                 'label_hi' => 'एनजीओ परियोजनाएँ',

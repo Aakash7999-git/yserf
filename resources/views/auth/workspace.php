@@ -8,7 +8,7 @@ $app = App::get();
 $isHi = Translator::isHindi();
 ?>
 <!doctype html>
-<html lang="<?= View::e(Translator::lang()) ?>">
+<html lang="<?= View::e(Translator::lang()) ?>" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,54 +21,61 @@ $isHi = Translator::isHindi();
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
-      background: #F5F7FA;
-      color: #202B3C;
+      background:
+        radial-gradient(760px 440px at 14% 12%, rgba(76, 141, 255, 0.16), transparent 60%),
+        radial-gradient(640px 420px at 88% 84%, rgba(22, 199, 189, 0.12), transparent 60%),
+        #080D19;
+      color: #D0D7E4;
       font-size: 14px;
+      min-height: 100vh;
     }
     .ws-shell {
       max-width: 760px;
       margin: 3rem auto;
-      background: #FFFFFF;
-      border: 1px solid #DCE2EA;
-      border-top: 3px solid #172A45;
-      border-radius: 6px;
+      background: #101522;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 3px solid #4C8DFF;
+      border-radius: 10px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
       padding: 2rem;
     }
     .ws-item {
-      border: 1px solid #DCE2EA;
-      border-radius: 6px;
-      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: #1B2435;
+      color: #D0D7E4;
       padding: 1.15rem;
       text-align: left;
       width: 100%;
       height: 100%;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
     }
     .ws-item:hover {
-      border-color: #172A45;
-      background: #F8FAFC;
+      border-color: rgba(76, 141, 255, 0.6);
+      background: #202B40;
+      transform: translateY(-2px);
     }
     .ws-item.active {
-      border-color: #172A45;
-      background: #F0F4F9;
+      border-color: #16C7BD;
+      background: rgba(22, 199, 189, 0.12);
     }
   </style>
 </head>
 <body>
   <div class="container px-3">
     <div class="ws-shell">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom" style="border-color:#DCE2EA !important;">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom" style="border-color:rgba(255,255,255,0.14) !important;">
         <div class="d-flex align-items-center gap-3">
-          <img src="<?= View::e($app->asset('images/logo/yserf-crest.webp')) ?>" alt="YSERF" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid #D6A928;">
+          <img src="<?= View::e($app->asset('images/logo/yserf-crest.webp')) ?>" alt="YSERF" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid #F0AD54;">
           <div>
-            <h1 class="h5 fw-semibold mb-0" style="color:#172A45;"><?= $isHi ? 'अपना कार्यक्षेत्र चुनें' : 'Select Authorised Workspace' ?></h1>
-            <small style="color:#667085;">Signed in as <strong><?= View::e($user['name']) ?></strong> (<?= View::e($user['email']) ?>)</small>
+            <h1 class="h5 fw-semibold mb-0" style="color:#FFFFFF;"><?= $isHi ? 'अपना कार्यक्षेत्र चुनें' : 'Select Authorised Workspace' ?></h1>
+            <small style="color:#AAB5C7;">Signed in as <strong><?= View::e($user['name']) ?></strong> (<?= View::e($user['email']) ?>)</small>
           </div>
         </div>
         <button type="button" id="wsLogoutBtn" class="btn btn-sm btn-outline-danger" style="border-radius:4px;">Sign Out</button>
       </div>
 
-      <p class="small mb-4" style="color:#667085;">
+      <p class="small mb-4" style="color:#AAB5C7;">
         Your account holds multiple approved institutional roles. Select the workspace to enter; server-side permissions and unit scopes are applied automatically.
       </p>
 
@@ -86,13 +93,13 @@ $isHi = Translator::isHindi();
               <?php endif; ?>
               <button type="submit" class="ws-item <?= ((int) $r['role_id'] === (int) $user['role_id'] && empty($user['needs_role_selection'])) ? 'active' : '' ?>">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge text-bg-light border" style="color:#172A45;"><?= View::e($r['portal_key']) ?></span>
+                  <span class="badge border" style="background: rgba(76,141,255,0.16); color:#A9C8FF; border-color: rgba(76,141,255,0.35) !important;"><?= View::e($r['portal_key']) ?></span>
                   <?php if ((int) $r['is_primary'] === 1): ?>
                     <span class="small fw-semibold text-success">Primary</span>
                   <?php endif; ?>
                 </div>
-                <div class="fw-semibold" style="color:#172A45;font-size:0.95rem;"><?= View::e($isHi ? $r['display_name_hi'] : $r['display_name_en']) ?></div>
-                <div class="small mt-1" style="color:#667085;">
+                <div class="fw-semibold" style="color:#FFFFFF;font-size:0.95rem;"><?= View::e($isHi ? $r['display_name_hi'] : $r['display_name_en']) ?></div>
+                <div class="small mt-1" style="color:#AAB5C7;">
                   <?= !empty($r['department_name']) ? 'Scope: ' . View::e($r['department_name']) : (!empty($r['institution_name']) ? 'Scope: ' . View::e($r['institution_name']) : 'Institutional Scope') ?>
                 </div>
               </button>

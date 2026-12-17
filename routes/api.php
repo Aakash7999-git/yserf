@@ -19,6 +19,7 @@ use Yserf\Services\AuditService;
 use Yserf\Services\AuthStatusException;
 use Yserf\Services\AuthWorkflowService;
 use Yserf\Services\DocumentStudioService;
+use Yserf\Services\PricingService;
 
 $app = App::boot(dirname(__DIR__));
 $pdo = $app->pdo();
@@ -49,6 +50,21 @@ if ($request->method() === 'GET') {
             'user' => $user,
             'roles' => Auth::availableRoles(),
         ]);
+    }
+
+    if ($action === 'pricing_quote') {
+        try {
+            $quote = PricingService::calculateQuote($pdo, [
+                'courseId' => (int) $request->query('courseId', 0),
+                'programId' => (int) $request->query('programId', 0),
+                'option' => (string) $request->query('option', 'course_only'),
+                'promoCode' => (string) $request->query('promoCode', ''),
+            ]);
+            Response::json(200, ['success' => true, 'quote' => $quote]);
+        } catch (\RuntimeException $e) {
+            $code = (int) $e->getCode();
+            Response::json($code >= 400 && $code <= 599 ? $code : 422, ['success' => false, 'message' => $e->getMessage()]);
+        }
     }
 
     if ($action === 'verify') {
@@ -132,6 +148,7 @@ if ($action === 'razorpay_webhook') {
                     $pdo->prepare('INSERT IGNORE INTO payment_transactions (order_id, razorpay_payment_id, signature_verified, amount_paise, method, status, raw_payload, captured_at) VALUES (?, ?, 1, ?, ?, "captured", ?, NOW())')
                         ->execute([(int) $ord['id'], $rzpPayId, (int) $ord['amount_paise'], Security::cleanText((string) ($entity['method'] ?? 'online'), 40), $rawBody]);
                     $pdo->prepare('UPDATE payment_orders SET status = "captured" WHERE id = ?')->execute([(int) $ord['id']]);
+                    $pdo->prepare('UPDATE admission_applications SET payment_status = "paid" WHERE payment_order_id = ?')->execute([(int) $ord['id']]);
                 }
             }
         }
@@ -301,23 +318,55 @@ if ($action === 'logout') {
 
 // --- Public Submission Endpoints ---
 if ($action === 'admission') {
-    $missing = validateRequiredFields($input, ['courseId', 'applicantName', 'email', 'phone']);
+    $missing = validateRequiredFields($input, ['applicantName', 'email', 'phone']);
     if ($missing) {
         Response::json(422, ['success' => false, 'message' => "Missing required field: {$missing}"]);
+    }
+    $reqCourseId = (int) ($input['courseId'] ?? 0);
+    $reqProgramId = (int) ($input['programId'] ?? 0);
+    if ($reqCourseId <= 0 && $reqProgramId <= 0) {
+        Response::json(422, ['success' => false, 'message' => 'Please select a course or program.']);
     }
     if (!filter_var((string) $input['email'], FILTER_VALIDATE_EMAIL)) {
         Response::json(422, ['success' => false, 'message' => 'A valid email address is required.']);
     }
 
+    try {
+        // Server-side authoritative pricing calculation (anti-tampering)
+        $quote = PricingService::calculateQuote($pdo, [
+            'courseId' => $reqCourseId,
+            'programId' => $reqProgramId,
+            'option' => (string) ($input['enrollmentOption'] ?? ($reqProgramId > 0 ? 'program_bundle' : 'course_only')),
+            'promoCode' => (string) ($input['promoCode'] ?? ''),
+        ]);
+    } catch (\RuntimeException $e) {
+        $code = (int) $e->getCode();
+        Response::json($code >= 400 && $code <= 599 ? $code : 422, ['success' => false, 'message' => $e->getMessage()]);
+    }
+
     $reference = SerialAllocator::next($pdo, 'YSERF-ADM');
+    $payStatus = $quote['final_payable'] <= 0.0 ? 'free' : 'unpaid';
     $stmt = $pdo->prepare(
         'INSERT INTO admission_applications
-         (reference, course_id, applicant_name, guardian_name, mother_name, date_of_birth, email, phone, address, consent_verified)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+         (reference, course_id, program_id, enrollment_option, promo_id, promo_code,
+          course_fee_snapshot, enrollment_fee_snapshot, cert_fee_snapshot, discount_snapshot, final_payable_snapshot,
+          pricing_breakdown_json, applicant_name, guardian_name, mother_name, date_of_birth, email, phone, address,
+          status, payment_status, consent_verified)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "submitted", ?, ?)'
     );
     $stmt->execute([
         $reference,
-        (int) $input['courseId'],
+        $quote['course_id'],
+        $quote['program_id'],
+        $quote['option'],
+        $quote['promo_id'],
+        $quote['promo_code'],
+        $quote['course_tuition'],
+        $quote['enrollment_fee'],
+        $quote['cert_fee'],
+        $quote['total_discount'],
+        $quote['final_payable'],
+        json_encode($quote, JSON_UNESCAPED_UNICODE),
         Security::cleanText((string) $input['applicantName'], 150),
         isset($input['guardianName']) ? Security::cleanText((string) $input['guardianName'], 150) : null,
         isset($input['motherName']) ? Security::cleanText((string) $input['motherName'], 150) : null,
@@ -325,15 +374,23 @@ if ($action === 'admission') {
         strtolower(Security::cleanText((string) $input['email'], 190)),
         Security::cleanText((string) $input['phone'], 25),
         isset($input['address']) ? Security::cleanText((string) $input['address'], 255) : null,
+        $payStatus,
         !empty($input['consentVerified']) ? 1 : 0,
     ]);
     $appId = (int) $pdo->lastInsertId();
-    AuditService::log($pdo, null, 'admission.submit', 'admission_application', $appId, null, ['reference' => $reference], 'Public admission submitted');
+    AuditService::log($pdo, null, 'admission.submit', 'admission_application', $appId, null, [
+        'reference' => $reference,
+        'option' => $quote['option'],
+        'final_payable' => $quote['final_payable'],
+    ], 'Public admission submitted with server pricing snapshot');
 
     Response::json(201, [
         'success' => true,
+        'applicationId' => $appId,
         'reference' => $reference,
-        'message' => 'Application submitted. Your application is under review.',
+        'quote' => $quote,
+        'razorpayConfigured' => RazorpayClient::isConfigured(),
+        'message' => 'Application submitted. Your official pricing summary has been locked.',
     ]);
 }
 
@@ -545,6 +602,105 @@ if ($action === 'change_password') {
     ]);
 }
 
+if ($action === 'razorpay_create_order') {
+    $purpose = in_array($input['purpose'] ?? '', ['donation', 'course_fee', 'program_fee', 'event_fee'], true) ? (string) $input['purpose'] : 'donation';
+    $refId = (int) ($input['referenceId'] ?? 0);
+    $currentUser = Auth::user();
+    if ($refId <= 0) {
+        Response::json(422, ['success' => false, 'message' => 'Valid reference ID is required.']);
+    }
+
+    // Server-side authoritative amount lookup for course/program fees (prevents client price tampering)
+    if (in_array($purpose, ['course_fee', 'program_fee'], true)) {
+        $admStmt = $pdo->prepare('SELECT id, reference, final_payable_snapshot, payment_status FROM admission_applications WHERE id = ? LIMIT 1');
+        $admStmt->execute([$refId]);
+        $admRow = $admStmt->fetch();
+        if (!$admRow) {
+            Response::json(404, ['success' => false, 'message' => 'Admission application not found for payment.']);
+        }
+        $suppliedRef = strtoupper(Security::cleanText((string) ($input['admissionReference'] ?? ''), 60));
+        if (!$currentUser && ($suppliedRef === '' || !hash_equals(strtoupper((string) $admRow['reference']), $suppliedRef))) {
+            Response::json(403, ['success' => false, 'message' => 'Valid admission reference verification is required for online payment.']);
+        }
+        if ($admRow['payment_status'] === 'paid') {
+            Response::json(409, ['success' => false, 'message' => 'Fee for this admission is already paid.']);
+        }
+        $amountInr = (float) $admRow['final_payable_snapshot'];
+        if ($amountInr < 1) {
+            Response::json(422, ['success' => false, 'message' => 'This enrollment is FREE or has zero payable balance.']);
+        }
+    } else {
+        if (!$currentUser) {
+            Response::json(401, ['success' => false, 'message' => 'Authentication is required for this payment order.']);
+        }
+        $amountInr = (float) ($input['amount'] ?? 0);
+        if ($amountInr < 1) {
+            Response::json(422, ['success' => false, 'message' => 'Valid payment amount is required.']);
+        }
+    }
+
+    $amountPaise = (int) round($amountInr * 100);
+    $internalRef = SerialAllocator::next($pdo, 'YSERF-ORD');
+
+    try {
+        $rzpOrder = RazorpayClient::createOrder($amountPaise, 'INR', $internalRef, ['purpose' => $purpose, 'reference_id' => $refId]);
+        $pdo->prepare('INSERT INTO payment_orders (internal_ref, razorpay_order_id, purpose, reference_id, user_id, amount_paise, currency, status) VALUES (?, ?, ?, ?, ?, ?, "INR", "pending")')
+            ->execute([$internalRef, (string) $rzpOrder['id'], $purpose, $refId, $currentUser ? (int) $currentUser['id'] : null, $amountPaise]);
+        $orderIdDb = (int) $pdo->lastInsertId();
+        if (in_array($purpose, ['course_fee', 'program_fee'], true)) {
+            $pdo->prepare('UPDATE admission_applications SET payment_order_id = ?, payment_status = "pending" WHERE id = ?')->execute([$orderIdDb, $refId]);
+        }
+
+        Response::json(201, [
+            'success' => true,
+            'orderId' => (string) $rzpOrder['id'],
+            'internalRef' => $internalRef,
+            'amountPaise' => $amountPaise,
+            'currency' => 'INR',
+            'keyId' => RazorpayClient::keyId(),
+        ]);
+    } catch (\RuntimeException $e) {
+        Response::json($e->getCode() >= 400 && $e->getCode() <= 599 ? $e->getCode() : 502, ['success' => false, 'message' => $e->getMessage()]);
+    }
+}
+
+if ($action === 'razorpay_verify') {
+    $rzpOrderId = Security::cleanText((string) ($input['razorpay_order_id'] ?? ''), 80);
+    $rzpPayId = Security::cleanText((string) ($input['razorpay_payment_id'] ?? ''), 80);
+    $rzpSig = Security::cleanText((string) ($input['razorpay_signature'] ?? ''), 255);
+
+    if (!RazorpayClient::verifyPaymentSignature($rzpOrderId, $rzpPayId, $rzpSig)) {
+        Response::json(400, ['success' => false, 'message' => 'Payment signature verification failed.']);
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $ordStmt = $pdo->prepare('SELECT * FROM payment_orders WHERE razorpay_order_id = ? LIMIT 1 FOR UPDATE');
+        $ordStmt->execute([$rzpOrderId]);
+        $ord = $ordStmt->fetch();
+        if (!$ord) {
+            $pdo->rollBack();
+            Response::json(404, ['success' => false, 'message' => 'Payment order not found.']);
+        }
+        if ($ord['status'] === 'captured') {
+            $pdo->commit();
+            Response::json(200, ['success' => true, 'idempotent' => true, 'message' => 'Payment already verified.']);
+        }
+
+        $pdo->prepare('INSERT IGNORE INTO payment_transactions (order_id, razorpay_payment_id, razorpay_signature, signature_verified, amount_paise, status, captured_at) VALUES (?, ?, ?, 1, ?, "captured", NOW())')
+            ->execute([(int) $ord['id'], $rzpPayId, $rzpSig, (int) $ord['amount_paise']]);
+        $pdo->prepare('UPDATE payment_orders SET status = "captured" WHERE id = ?')->execute([(int) $ord['id']]);
+        if (in_array($ord['purpose'], ['course_fee', 'program_fee'], true)) {
+            $pdo->prepare('UPDATE admission_applications SET payment_status = "paid" WHERE id = ?')->execute([(int) $ord['reference_id']]);
+        }
+        $pdo->commit();
+        Response::json(200, ['success' => true, 'message' => 'Payment verified and captured.']);
+    } catch (\Throwable) {
+        $pdo->rollBack();
+        Response::json(500, ['success' => false, 'message' => 'Unable to verify payment.']);
+    }
+}
+
 // --- Authenticated ERP API Endpoints ---
 $user = AuthMiddleware::requireUser($request);
 $userId = (int) $user['id'];
@@ -577,8 +733,36 @@ if ($action === 'approve_admission') {
         ]);
         $studentId = (int) $pdo->lastInsertId();
 
-        $pdo->prepare('INSERT IGNORE INTO enrolments (student_id, course_id, status) VALUES (?, ?, "active")')
-            ->execute([$studentId, (int) $row['course_id']]);
+        $pdo->prepare(
+            'INSERT IGNORE INTO enrolments (student_id, course_id, program_id, enrollment_option, agreed_fee, paid_amount, pricing_snapshot_json, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, "active")'
+        )->execute([
+            $studentId,
+            (int) $row['course_id'],
+            !empty($row['program_id']) ? (int) $row['program_id'] : null,
+            (string) ($row['enrollment_option'] ?? 'course_only'),
+            (float) ($row['final_payable_snapshot'] ?? 0),
+            ($row['payment_status'] ?? '') === 'paid' ? (float) ($row['final_payable_snapshot'] ?? 0) : 0.00,
+            $row['pricing_breakdown_json'] ?? null,
+        ]);
+
+        // Create immutable fee account ledger reflecting exact locked admission fee
+        $lockedTotal = max(0.0, (float) ($row['final_payable_snapshot'] ?? 0) + (float) ($row['discount_snapshot'] ?? 0));
+        $lockedDisc = max(0.0, (float) ($row['discount_snapshot'] ?? 0));
+        $lockedPaid = ($row['payment_status'] ?? '') === 'paid' ? max(0.0, (float) ($row['final_payable_snapshot'] ?? 0)) : 0.00;
+        $feeStatus = ($lockedTotal - $lockedDisc <= 0.0 || $lockedPaid >= ($lockedTotal - $lockedDisc)) ? 'paid' : ($lockedPaid > 0.0 ? 'partial' : 'pending');
+        $pdo->prepare(
+            'INSERT INTO student_fee_accounts (student_id, course_id, total_fee, discount_amount, waiver_reason, paid_amount, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?)'
+        )->execute([
+            $studentId,
+            (int) ($row['course_id'] ?: 1),
+            $lockedTotal,
+            $lockedDisc,
+            !empty($row['promo_code']) ? ('Promo/Scholarship: ' . $row['promo_code']) : null,
+            $lockedPaid,
+            $feeStatus,
+        ]);
 
         $pdo->prepare('UPDATE admission_applications SET status = "approved", reviewed_by = ?, reviewed_at = NOW() WHERE id = ?')
             ->execute([$userId, $appId]);
@@ -646,69 +830,6 @@ if ($action === 'issue_document') {
     DocumentStudioService::logRevision($pdo, $docId, 'issued', 'Issued via Document Studio', $userId);
     AuditService::log($pdo, $userId, 'document.issue', 'document', $docId, null, ['serial' => $serial, 'type' => $docType], 'Issued via Document Studio');
     Response::json(201, ['success' => true, 'serial' => $serial, 'message' => "Issued {$docType} ({$serial})."]);
-}
-
-if ($action === 'razorpay_create_order') {
-    $purpose = in_array($input['purpose'] ?? '', ['donation', 'course_fee', 'event_fee'], true) ? (string) $input['purpose'] : 'donation';
-    $refId = (int) ($input['referenceId'] ?? 0);
-    $amountInr = (float) ($input['amount'] ?? 0);
-    if ($refId <= 0 || $amountInr < 1) {
-        Response::json(422, ['success' => false, 'message' => 'Valid reference ID and amount are required.']);
-    }
-    $amountPaise = (int) round($amountInr * 100);
-    $internalRef = SerialAllocator::next($pdo, 'YSERF-ORD');
-
-    try {
-        $rzpOrder = RazorpayClient::createOrder($amountPaise, 'INR', $internalRef, ['purpose' => $purpose, 'reference_id' => $refId]);
-        $currentUser = Auth::user();
-        $pdo->prepare('INSERT INTO payment_orders (internal_ref, razorpay_order_id, purpose, reference_id, user_id, amount_paise, currency, status) VALUES (?, ?, ?, ?, ?, ?, "INR", "pending")')
-            ->execute([$internalRef, (string) $rzpOrder['id'], $purpose, $refId, $currentUser ? (int) $currentUser['id'] : null, $amountPaise]);
-
-        Response::json(201, [
-            'success' => true,
-            'orderId' => (string) $rzpOrder['id'],
-            'internalRef' => $internalRef,
-            'amountPaise' => $amountPaise,
-            'currency' => 'INR',
-            'keyId' => RazorpayClient::keyId(),
-        ]);
-    } catch (\RuntimeException $e) {
-        Response::json($e->getCode() >= 400 && $e->getCode() <= 599 ? $e->getCode() : 502, ['success' => false, 'message' => $e->getMessage()]);
-    }
-}
-
-if ($action === 'razorpay_verify') {
-    $rzpOrderId = Security::cleanText((string) ($input['razorpay_order_id'] ?? ''), 80);
-    $rzpPayId = Security::cleanText((string) ($input['razorpay_payment_id'] ?? ''), 80);
-    $rzpSig = Security::cleanText((string) ($input['razorpay_signature'] ?? ''), 255);
-
-    if (!RazorpayClient::verifyPaymentSignature($rzpOrderId, $rzpPayId, $rzpSig)) {
-        Response::json(400, ['success' => false, 'message' => 'Payment signature verification failed.']);
-    }
-
-    $pdo->beginTransaction();
-    try {
-        $ordStmt = $pdo->prepare('SELECT * FROM payment_orders WHERE razorpay_order_id = ? LIMIT 1 FOR UPDATE');
-        $ordStmt->execute([$rzpOrderId]);
-        $ord = $ordStmt->fetch();
-        if (!$ord) {
-            $pdo->rollBack();
-            Response::json(404, ['success' => false, 'message' => 'Payment order not found.']);
-        }
-        if ($ord['status'] === 'captured') {
-            $pdo->commit();
-            Response::json(200, ['success' => true, 'idempotent' => true, 'message' => 'Payment already verified.']);
-        }
-
-        $pdo->prepare('INSERT IGNORE INTO payment_transactions (order_id, razorpay_payment_id, razorpay_signature, signature_verified, amount_paise, status, captured_at) VALUES (?, ?, ?, 1, ?, "captured", NOW())')
-            ->execute([(int) $ord['id'], $rzpPayId, $rzpSig, (int) $ord['amount_paise']]);
-        $pdo->prepare('UPDATE payment_orders SET status = "captured" WHERE id = ?')->execute([(int) $ord['id']]);
-        $pdo->commit();
-        Response::json(200, ['success' => true, 'message' => 'Payment verified and captured.']);
-    } catch (\Throwable) {
-        $pdo->rollBack();
-        Response::json(500, ['success' => false, 'message' => 'Unable to verify payment.']);
-    }
 }
 
 if ($action === 'revoke_document') {

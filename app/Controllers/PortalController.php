@@ -21,6 +21,7 @@ use Yserf\Services\AuthWorkflowService;
 use Yserf\Services\CmsWorkflowService;
 use Yserf\Services\DashboardService;
 use Yserf\Services\MediaService;
+use Yserf\Services\PricingService;
 use Yserf\Services\SidebarService;
 
 final class PortalController
@@ -83,7 +84,7 @@ final class PortalController
         }
 
         $moduleData = $this->loadModuleData($pdo, $user, $module, $section);
-        $template = ($module === 'cms') ? 'portal/cms' : 'portal/module';
+        $template = ($module === 'cms') ? 'portal/cms' : (($module === 'pricing') ? 'portal/pricing' : 'portal/module');
         $html = View::render($template, [
             'pageTitle' => ucfirst($module) . ' — YSERF Portal',
             'headerTitle' => $moduleData['title'],
@@ -563,6 +564,163 @@ final class PortalController
                 AuditService::log($pdo, $uid, 'cms.settings.update', 'org_settings', null);
                 return ['type' => 'success', 'text' => 'Website branding, contact & footer settings saved.'];
             }
+
+            if ($op === 'save_course_pricing') {
+                if (!Permissions::can($pdo, $roleId, 'fees.manage') && !Permissions::can($pdo, $roleId, 'academic.manage')) {
+                    throw new \RuntimeException('Permission denied.');
+                }
+                $courseId = (int) $request->input('course_id', 0);
+                if ($courseId <= 0) {
+                    throw new \RuntimeException('Invalid course selected.');
+                }
+                $isFree = !empty($request->input('is_free')) ? 1 : 0;
+                $skillLevel = in_array($request->input('skill_level'), ['Beginner', 'Intermediate', 'Advanced'], true)
+                    ? (string) $request->input('skill_level') : 'Beginner';
+                $durationHours = max(1, (int) $request->input('duration_hours', 120));
+                $durationLabel = Security::cleanText((string) $request->input('duration', '3 Months'), 100) ?: '3 Months';
+                $baseFee = $isFree ? 0.0 : max(0.0, round((float) $request->input('base_fee', 0), 2));
+                $enrollFee = $isFree ? 0.0 : max(0.0, round((float) $request->input('enrollment_fee', 0), 2));
+                $certMode = in_array($request->input('certification_mode'), ['included', 'paid_optional', 'premium_only', 'not_applicable'], true)
+                    ? (string) $request->input('certification_mode') : 'paid_optional';
+                $certExam = in_array($certMode, ['included', 'not_applicable'], true) ? 0.0 : max(0.0, round((float) $request->input('cert_exam_fee', 0), 2));
+                $certIssuance = in_array($certMode, ['included', 'not_applicable'], true) ? 0.0 : max(0.0, round((float) $request->input('cert_issuance_fee', 0), 2));
+                $practicalFee = in_array($certMode, ['included', 'not_applicable'], true) ? 0.0 : max(0.0, round((float) $request->input('practical_assessment_fee', 0), 2));
+                $pkgDisc = min(50.0, max(0.0, round((float) $request->input('package_discount_pct', 0), 2)));
+                $pricingActive = !empty($request->input('pricing_active')) ? 1 : 0;
+                $status = in_array($request->input('status'), ['published', 'draft'], true) ? (string) $request->input('status') : 'published';
+                $notes = Security::cleanText((string) $request->input('pricing_notes', ''), 255);
+
+                $pdo->prepare(
+                    'UPDATE courses
+                     SET skill_level = ?, duration = ?, duration_hours = ?, enrollment_fee = ?, base_fee = ?, fees = ?,
+                         certification_mode = ?, cert_exam_fee = ?, cert_issuance_fee = ?, practical_assessment_fee = ?,
+                         package_discount_pct = ?, is_free = ?, pricing_active = ?, status = ?, pricing_notes = ?
+                     WHERE id = ?'
+                )->execute([
+                    $skillLevel, $durationLabel, $durationHours, $enrollFee, $baseFee, $baseFee,
+                    $certMode, $certExam, $certIssuance, $practicalFee,
+                    $pkgDisc, $isFree, $pricingActive, $status, $notes ?: null, $courseId,
+                ]);
+                AuditService::log($pdo, $uid, 'pricing.course.update', 'course', $courseId, null, [
+                    'base_fee' => $baseFee, 'cert_mode' => $certMode, 'is_free' => $isFree, 'pricing_active' => $pricingActive,
+                ], 'Updated course pricing configuration');
+                return ['type' => 'success', 'text' => "Course #{$courseId} pricing & certification updated dynamically across public catalog and checkout."];
+            }
+
+            if ($op === 'save_program') {
+                if (!Permissions::can($pdo, $roleId, 'fees.manage') && !Permissions::can($pdo, $roleId, 'academic.manage')) {
+                    throw new \RuntimeException('Permission denied.');
+                }
+                $programId = (int) $request->input('program_id', 0);
+                $code = strtoupper(Security::cleanText((string) $request->input('code', ''), 50));
+                $titleEn = Security::cleanText((string) $request->input('title_en', ''), 190);
+                $titleHi = Security::cleanText((string) $request->input('title_hi', ''), 190);
+                $descEn = Security::cleanMultiline((string) $request->input('description_en', ''), 1500);
+                $deptId = $request->input('department_id') !== '' && $request->input('department_id') !== null ? (int) $request->input('department_id') : null;
+                $skillLevel = in_array($request->input('skill_level'), ['Beginner', 'Intermediate', 'Advanced'], true) ? (string) $request->input('skill_level') : 'Intermediate';
+                $durationLabel = Security::cleanText((string) $request->input('duration_label', '6 Months'), 100);
+                $pricingMode = in_array($request->input('pricing_mode'), ['auto_calculated', 'fixed_override', 'free'], true) ? (string) $request->input('pricing_mode') : 'auto_calculated';
+                $bundleDisc = min(80.0, max(0.0, round((float) $request->input('bundle_discount_pct', 0), 2)));
+                $fixedPrice = max(0.0, round((float) $request->input('fixed_price', 0), 2));
+                $certIncluded = !empty($request->input('cert_included')) ? 1 : 0;
+                $certFee = $certIncluded ? 0.0 : max(0.0, round((float) $request->input('cert_fee', 0), 2));
+                $scholarshipEligible = !empty($request->input('scholarship_eligible')) ? 1 : 0;
+                $status = in_array($request->input('status'), ['published', 'draft', 'inactive'], true) ? (string) $request->input('status') : 'published';
+                $courseIds = array_values(array_unique(array_filter(array_map('intval', (array) $request->input('course_ids', [])))));
+
+                if ($code === '' || $titleEn === '') {
+                    throw new \RuntimeException('Program code and English title are required.');
+                }
+
+                $pdo->beginTransaction();
+                if ($programId > 0) {
+                    $pdo->prepare(
+                        'UPDATE programs
+                         SET code = ?, department_id = ?, title_en = ?, title_hi = ?, description_en = ?,
+                             skill_level = ?, duration_label = ?, pricing_mode = ?, bundle_discount_pct = ?, fixed_price = ?,
+                             cert_included = ?, cert_fee = ?, scholarship_eligible = ?, status = ?
+                         WHERE id = ?'
+                    )->execute([
+                        $code, $deptId, $titleEn, $titleHi ?: null, $descEn ?: null,
+                        $skillLevel, $durationLabel, $pricingMode, $bundleDisc, $fixedPrice,
+                        $certIncluded, $certFee, $scholarshipEligible, $status, $programId,
+                    ]);
+                } else {
+                    $pdo->prepare(
+                        'INSERT INTO programs (code, department_id, title_en, title_hi, description_en, skill_level, duration_label, pricing_mode, bundle_discount_pct, fixed_price, cert_included, cert_fee, scholarship_eligible, image_path, status)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "assets/images/courses/it-classroom.webp", ?)'
+                    )->execute([
+                        $code, $deptId, $titleEn, $titleHi ?: null, $descEn ?: null,
+                        $skillLevel, $durationLabel, $pricingMode, $bundleDisc, $fixedPrice,
+                        $certIncluded, $certFee, $scholarshipEligible, $status,
+                    ]);
+                    $programId = (int) $pdo->lastInsertId();
+                }
+
+                $pdo->prepare('DELETE FROM program_courses WHERE program_id = ?')->execute([$programId]);
+                $insLink = $pdo->prepare('INSERT INTO program_courses (program_id, course_id, sort_order, is_mandatory) VALUES (?, ?, ?, 1)');
+                foreach ($courseIds as $idx => $cid) {
+                    $insLink->execute([$programId, $cid, $idx + 1]);
+                }
+                $pdo->commit();
+                AuditService::log($pdo, $uid, 'pricing.program.save', 'program', $programId, null, ['code' => $code, 'courses' => count($courseIds)], 'Saved program bundle & courses');
+                return ['type' => 'success', 'text' => "Program {$code} saved with " . count($courseIds) . ' linked courses.'];
+            }
+
+            if ($op === 'save_promotion') {
+                if (!Permissions::can($pdo, $roleId, 'fees.manage')) {
+                    throw new \RuntimeException('Permission denied.');
+                }
+                $promoId = (int) $request->input('promo_id', 0);
+                $code = strtoupper(preg_replace('/[^A-Z0-9_-]/', '', (string) $request->input('code', '')));
+                $titleEn = Security::cleanText((string) $request->input('title_en', ''), 160);
+                $promoType = in_array($request->input('promo_type'), ['promotional', 'scholarship', 'coupon'], true) ? (string) $request->input('promo_type') : 'scholarship';
+                $scopeType = in_array($request->input('scope_type'), ['global', 'category', 'course', 'program'], true) ? (string) $request->input('scope_type') : 'global';
+                $scopeVal = Security::cleanText((string) $request->input('scope_value', ''), 150) ?: null;
+                $discType = $request->input('discount_type') === 'fixed' ? 'fixed' : 'percentage';
+                $discVal = max(0.0, round((float) $request->input('discount_value', 0), 2));
+                if ($discType === 'percentage') {
+                    $discVal = min(100.0, $discVal);
+                }
+                $appliesCert = !empty($request->input('applies_to_cert')) ? 1 : 0;
+                $startsAt = Security::cleanText((string) $request->input('starts_at', ''), 19);
+                $endsAt = Security::cleanText((string) $request->input('ends_at', ''), 19);
+                $startsDt = $startsAt !== '' ? str_replace('T', ' ', $startsAt) . (strlen($startsAt) === 16 ? ':00' : '') : null;
+                $endsDt = $endsAt !== '' ? str_replace('T', ' ', $endsAt) . (strlen($endsAt) === 16 ? ':00' : '') : null;
+                $active = !empty($request->input('active')) ? 1 : 0;
+                $note = Security::cleanText((string) $request->input('eligibility_note', ''), 255);
+
+                if ($code === '' || $titleEn === '') {
+                    throw new \RuntimeException('Promotion code and English title are required.');
+                }
+
+                if ($promoId > 0) {
+                    $pdo->prepare(
+                        'UPDATE pricing_promotions
+                         SET code = ?, title_en = ?, promo_type = ?, scope_type = ?, scope_value = ?, discount_type = ?, discount_value = ?, applies_to_cert = ?, starts_at = ?, ends_at = ?, active = ?, eligibility_note = ?
+                         WHERE id = ?'
+                    )->execute([$code, $titleEn, $promoType, $scopeType, $scopeVal, $discType, $discVal, $appliesCert, $startsDt, $endsDt, $active, $note ?: null, $promoId]);
+                } else {
+                    $pdo->prepare(
+                        'INSERT INTO pricing_promotions (code, title_en, promo_type, scope_type, scope_value, discount_type, discount_value, applies_to_cert, starts_at, ends_at, active, eligibility_note)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                    )->execute([$code, $titleEn, $promoType, $scopeType, $scopeVal, $discType, $discVal, $appliesCert, $startsDt, $endsDt, $active, $note ?: null]);
+                    $promoId = (int) $pdo->lastInsertId();
+                }
+                AuditService::log($pdo, $uid, 'pricing.promo.save', 'pricing_promotion', $promoId, null, ['code' => $code, 'active' => $active], 'Saved promotion / scholarship');
+                return ['type' => 'success', 'text' => "Promotion / Scholarship {$code} saved."];
+            }
+
+            if ($op === 'toggle_promotion') {
+                if (!Permissions::can($pdo, $roleId, 'fees.manage')) {
+                    throw new \RuntimeException('Permission denied.');
+                }
+                $promoId = (int) $request->input('promo_id', 0);
+                $newActive = !empty($request->input('active')) ? 1 : 0;
+                $pdo->prepare('UPDATE pricing_promotions SET active = ? WHERE id = ?')->execute([$newActive, $promoId]);
+                AuditService::log($pdo, $uid, 'pricing.promo.toggle', 'pricing_promotion', $promoId, null, ['active' => $newActive]);
+                return ['type' => 'success', 'text' => "Promotion #{$promoId} updated."];
+            }
         } catch (\Throwable $e) {
             return ['type' => 'danger', 'text' => $e->getMessage()];
         }
@@ -611,7 +769,7 @@ final class PortalController
                 }
 
                 if ($isStudent) {
-                    $appStmt = $pdo->prepare('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id WHERE LOWER(a.email) = LOWER(?) ORDER BY a.submitted_at DESC');
+                    $appStmt = $pdo->prepare('SELECT a.*, COALESCE(c.title_en, p.title_en) AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id LEFT JOIN programs p ON p.id = a.program_id WHERE LOWER(a.email) = LOWER(?) ORDER BY a.submitted_at DESC');
                     $appStmt->execute([$email]);
                     $applications = $appStmt->fetchAll();
 
@@ -623,7 +781,7 @@ final class PortalController
                     $resStmt->execute([$uid, $email]);
                     $results = $resStmt->fetchAll();
                 } elseif ($slug === 'department_head' && $deptId) {
-                    $appStmt = $pdo->prepare('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id WHERE c.department_id = ? ORDER BY a.submitted_at DESC');
+                    $appStmt = $pdo->prepare('SELECT a.*, COALESCE(c.title_en, p.title_en) AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id LEFT JOIN programs p ON p.id = a.program_id WHERE c.department_id = ? ORDER BY a.submitted_at DESC');
                     $appStmt->execute([(int) $deptId]);
                     $applications = $appStmt->fetchAll();
 
@@ -635,7 +793,7 @@ final class PortalController
                     $resStmt->execute([(int) $deptId]);
                     $results = $resStmt->fetchAll();
                 } else {
-                    $applications = $pdo->query('SELECT a.*, c.title_en AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id ORDER BY a.submitted_at DESC')->fetchAll();
+                    $applications = $pdo->query('SELECT a.*, COALESCE(c.title_en, p.title_en) AS course_title FROM admission_applications a LEFT JOIN courses c ON c.id = a.course_id LEFT JOIN programs p ON p.id = a.program_id ORDER BY a.submitted_at DESC')->fetchAll();
                     $attendance = $pdo->query('SELECT ar.*, s.full_name, s.registration_no FROM attendance_records ar INNER JOIN students s ON s.id = ar.student_id ORDER BY ar.attendance_date DESC LIMIT 50')->fetchAll();
                     $results = $pdo->query('SELECT r.*, s.full_name, s.registration_no, c.title_en AS course_title FROM results r INNER JOIN students s ON s.id = r.student_id LEFT JOIN courses c ON c.id = s.course_id ORDER BY r.id DESC')->fetchAll();
                 }
@@ -761,6 +919,21 @@ final class PortalController
                 return [
                     'title' => 'Finance & Accounts',
                     'transactions' => $pdo->query('SELECT ft.*, p.title_en AS project_title FROM finance_transactions ft LEFT JOIN ngo_projects p ON p.id = ft.project_id ORDER BY ft.txn_date DESC')->fetchAll(),
+                ];
+
+            case 'pricing':
+                $allCourses = PricingService::courseCatalog($pdo, false);
+                $cats = [];
+                foreach ($allCourses as $cr) {
+                    $cats[$cr['category_en']] = true;
+                }
+                return [
+                    'title' => 'Dynamic Course, Program & Certification Pricing',
+                    'courses' => $allCourses,
+                    'programs' => PricingService::programCatalog($pdo, false),
+                    'promotions' => PricingService::allPromotions($pdo),
+                    'departments' => $pdo->query('SELECT id, name_en FROM departments ORDER BY sort_order ASC')->fetchAll(),
+                    'categories' => array_keys($cats),
                 ];
 
             case 'cms':

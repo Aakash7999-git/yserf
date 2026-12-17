@@ -40,11 +40,11 @@ $langHomeSuffix = $isHi ? '?lang=hi' : '';
 
 $aboutPages = ['about'];
 $workPages = ['works'];
-$programPages = ['courses', 'admissions', 'events', 'awards'];
+$programPages = ['programs'];
 $impactPages = ['ngo', 'donate', 'verify'];
 ?>
 <!doctype html>
-<html lang="<?= View::e($lang) ?>">
+<html lang="<?= View::e($lang) ?>" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,7 +63,7 @@ $impactPages = ['ngo', 'donate', 'verify'];
   <meta property="og:image" content="<?= View::e($app->url($ogImage ?? $logoPath)) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="<?= View::e($app->asset('css/public/tokens-base.css')) ?>" rel="stylesheet">
@@ -124,20 +124,14 @@ $impactPages = ['ngo', 'donate', 'verify'];
 
           <li class="pub-nav-item">
             <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="pub-nav-link <?= in_array($currentPage, $workPages, true) ? 'active' : '' ?>">
-              <?= $isHi ? 'हमारे कार्य' : 'Our Works' ?>
+              <?= $isHi ? 'हमारे कार्य एवं शोध' : 'Works & Research' ?>
             </a>
           </li>
 
-          <li class="pub-nav-item" data-has-dropdown>
-            <button type="button" class="pub-nav-link <?= in_array($currentPage, $programPages, true) ? 'active' : '' ?>" aria-expanded="false">
-              <span><?= $isHi ? 'कार्यक्रम' : 'Programs' ?></span><i class="bi bi-chevron-down" style="font-size:0.68rem;"></i>
-            </button>
-            <ul class="pub-dropdown-menu">
-              <li><a class="pub-dropdown-item <?= $currentPage === 'courses' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>"><?= $isHi ? 'पाठ्यक्रम एवं प्रशिक्षण' : 'Courses & Certification' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'admissions' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=admissions' . $langSuffix)) ?>"><?= $isHi ? 'ऑनलाइन प्रवेश' : 'Online Admissions' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'events' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=events' . $langSuffix)) ?>"><?= $isHi ? 'एफडीपी, कार्यशालाएँ एवं आयोजन' : 'FDPs, Workshops & Events' ?></a></li>
-              <li><a class="pub-dropdown-item <?= $currentPage === 'awards' ? 'active' : '' ?>" href="<?= View::e($app->url('index.php?page=awards' . $langSuffix)) ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a></li>
-            </ul>
+          <li class="pub-nav-item">
+            <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>" class="pub-nav-link <?= in_array($currentPage, $programPages, true) ? 'active' : '' ?>">
+              <?= $isHi ? 'कार्यक्रम' : 'Programs' ?>
+            </a>
           </li>
 
           <li class="pub-nav-item" data-has-dropdown>
@@ -192,7 +186,7 @@ $impactPages = ['ngo', 'donate', 'verify'];
       <div class="d-flex align-items-center gap-2 min-w-0" id="pubMobileMenuLabel">
         <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandName) ?>" class="pub-brand-crest" style="width:38px;height:38px;">
         <div class="min-w-0">
-          <div class="fw-bold text-dark lh-1"><?= View::e($brandName) ?></div>
+          <div class="fw-bold text-white lh-1"><?= View::e($brandName) ?></div>
           <small class="text-muted d-block text-truncate"><?= View::e($brandSubtitle) ?></small>
         </div>
       </div>
@@ -205,12 +199,13 @@ $impactPages = ['ngo', 'donate', 'verify'];
 
       <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="pub-mobile-nav-link <?= $currentPage === 'works' ? 'active' : '' ?>"><?= $isHi ? 'हमारे कार्य' : 'Our Works' ?></a>
 
-      <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'कार्यक्रम' : 'Programs' ?></div>
+      <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>" class="pub-mobile-nav-link fw-bold <?= $currentPage === 'programs' ? 'active' : '' ?>"><?= $isHi ? 'कार्यक्रम' : 'Programs' ?></a>
       <div class="pub-mobile-sub">
-        <a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>" class="<?= $currentPage === 'courses' ? 'active' : '' ?>"><?= $isHi ? 'पाठ्यक्रम एवं प्रशिक्षण' : 'Courses & Certification' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=admissions' . $langSuffix)) ?>" class="<?= $currentPage === 'admissions' ? 'active' : '' ?>"><?= $isHi ? 'प्रवेश एवं आवेदन' : 'Online Admissions' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=events' . $langSuffix)) ?>" class="<?= $currentPage === 'events' ? 'active' : '' ?>"><?= $isHi ? 'एफडीपी एवं कार्यशालाएँ' : 'FDPs, Workshops & Events' ?></a>
-        <a href="<?= View::e($app->url('index.php?page=awards' . $langSuffix)) ?>" class="<?= $currentPage === 'awards' ? 'active' : '' ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-programs-bundles')) ?>"><?= $isHi ? 'संस्थागत कार्यक्रम' : 'Program Bundles' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-course-catalog')) ?>"><?= $isHi ? 'पाठ्यक्रम एवं प्रशिक्षण' : 'Courses & Certification' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-admissions')) ?>"><?= $isHi ? 'प्रवेश एवं आवेदन' : 'Online Admissions' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-events')) ?>"><?= $isHi ? 'एफडीपी एवं कार्यशालाएँ' : 'FDPs, Workshops & Events' ?></a>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-awards')) ?>"><?= $isHi ? 'पुरस्कार एवं फेलोशिप' : 'Awards & Fellowships' ?></a>
       </div>
 
       <div class="pub-mobile-nav-link fw-bold"><?= $isHi ? 'सामाजिक प्रभाव' : 'Impact' ?></div>
@@ -285,7 +280,7 @@ $impactPages = ['ngo', 'donate', 'verify'];
           <h6><?= $isHi ? 'हमारा कार्य' : 'Programs & Impact' ?></h6>
           <ul class="list-unstyled small d-grid gap-2">
             <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>"><?= $isHi ? 'हमारे कार्य एवं विभाग' : 'Our Works & Departments' ?></a></li>
-            <li><a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>"><?= $isHi ? 'पाठ्यक्रम' : 'Courses & Programs' ?></a></li>
+            <li><a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>"><?= $isHi ? 'कार्यक्रम एवं पाठ्यक्रम' : 'Programs & Courses' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-research')) ?>"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Publications' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=ngo' . $langSuffix)) ?>"><?= $isHi ? 'समाज कल्याण' : 'NGO & Volunteers' ?></a></li>
             <li><a href="<?= View::e($app->url('index.php?page=verify' . $langSuffix)) ?>"><?= $isHi ? 'प्रमाणपत्र सत्यापन' : 'QR Verification' ?></a></li>

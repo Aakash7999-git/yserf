@@ -18,12 +18,17 @@ $homepageProjects = $homepageProjects ?? [];
 $galleryPosts = $galleryPosts ?? [];
 $campaigns = $campaigns ?? [];
 
+$programs = $programs ?? [];
+$research = $research ?? [];
+$newsPosts = $newsPosts ?? [];
+$upcomingEvents = $upcomingEvents ?? [];
+
 // Compute verified live DB distributions for Homepage Charts (Zero invented numbers)
 $homeClusterPalette = [
-    'Education & Tech' => ['color' => '#17365D', 'bg' => '#EAF3FC'],
-    'Social & Health'  => ['color' => '#16794C', 'bg' => '#E9F7F0'],
-    'Rural & Green'    => ['color' => '#0E7490', 'bg' => '#E6F6FA'],
-    'Youth & Awards'   => ['color' => '#5B4B9E', 'bg' => '#F0EEFA'],
+    'Education & Tech' => ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)'],
+    'Social & Health'  => ['color' => '#16C7BD', 'bg' => 'rgba(22, 199, 189, 0.16)'],
+    'Rural & Green'    => ['color' => '#A78BFA', 'bg' => 'rgba(167, 139, 250, 0.16)'],
+    'Youth & Awards'   => ['color' => '#F0AD54', 'bg' => 'rgba(240, 173, 84, 0.16)'],
 ];
 $homeClusterCounts = [];
 foreach ($departments as $dp) {
@@ -42,14 +47,14 @@ foreach ($courses as $cr) {
 arsort($homeCourseCatCounts);
 $homeCourseCatTop = array_slice($homeCourseCatCounts, 0, 6, true);
 $homeTotalCourses = max(1, count($courses));
-$homeCoursePalette = ['#102744', '#245A91', '#0E7490', '#16794C', '#5B4B9E', '#D4942A'];
+$homeCoursePalette = ['#4C8DFF', '#16C7BD', '#7457E8', '#F0AD54', '#A78BFA', '#38BDF8'];
 
 $homePillarStyles = [
-    'media'       => ['color' => '#245A91', 'bg' => '#EAF3FC', 'icon' => 'bi-broadcast'],
-    'chapter54'   => ['color' => '#5B4B9E', 'bg' => '#F0EEFA', 'icon' => 'bi-diagram-3'],
-    'agriculture' => ['color' => '#16794C', 'bg' => '#E9F7F0', 'icon' => 'bi-tree'],
-    'honours'     => ['color' => '#BA7F1E', 'bg' => '#FDF4E3', 'icon' => 'bi-award'],
-    'culture'     => ['color' => '#0E7490', 'bg' => '#E6F6FA', 'icon' => 'bi-compass'],
+    'media'       => ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)',  'icon' => 'bi-broadcast'],
+    'chapter54'   => ['color' => '#A78BFA', 'bg' => 'rgba(167, 139, 250, 0.16)', 'icon' => 'bi-diagram-3'],
+    'agriculture' => ['color' => '#16C7BD', 'bg' => 'rgba(22, 199, 189, 0.16)',  'icon' => 'bi-tree'],
+    'honours'     => ['color' => '#F0AD54', 'bg' => 'rgba(240, 173, 84, 0.16)',  'icon' => 'bi-award'],
+    'culture'     => ['color' => '#7457E8', 'bg' => 'rgba(116, 87, 232, 0.18)',  'icon' => 'bi-compass'],
 ];
 $homeTotalWings = 0;
 foreach ($institutions as $instRow) {
@@ -100,72 +105,32 @@ $heroSlides = [
     ],
 ];
 
-// 2. "What We Stand For" — 6 Core Focus Areas with Custom Multi-Tone SVG Badges
+// 2. "What We Stand For" — All 8 Core Focus Areas with Custom Multi-Tone SVG Badges
 $standForItems = [
-    [
-        'svg' => 'education',
-        'tone' => 'blue',
-        'title' => $isHi ? 'शिक्षा एवं शिक्षण' : 'Education & Learning',
-        'desc' => $isHi
-            ? 'शिक्षा तक पहुंच, सीखने के अवसरों और शैक्षणिक जागरूकता को बढ़ावा देना।'
-            : 'Promoting access to education, learning opportunities, and educational awareness.',
-    ],
-    [
-        'svg' => 'youth',
-        'tone' => 'indigo',
-        'title' => $isHi ? 'युवा सशक्तिकरण' : 'Youth Empowerment',
-        'desc' => $isHi
-            ? 'युवाओं को उनके कौशल, आत्मविश्वास और नेतृत्व क्षमता को विकसित करने के लिए प्रोत्साहित करना।'
-            : 'Encouraging young people to develop their skills, confidence, and leadership potential.',
-    ],
-    [
-        'svg' => 'research',
-        'tone' => 'cyan',
-        'title' => $isHi ? 'अनुसंधान एवं विकास' : 'Research & Development',
-        'desc' => $isHi
-            ? 'सामाजिक विकास के लिए अनुसंधान, ज्ञान-साझाकरण और सूचित दृष्टिकोण का समर्थन करना।'
-            : 'Supporting research, knowledge sharing, and informed approaches to social development.',
-    ],
-    [
-        'svg' => 'welfare',
-        'tone' => 'green',
-        'title' => $isHi ? 'समाज कल्याण' : 'Social Welfare',
-        'desc' => $isHi
-            ? 'सामुदायिक कल्याण और समावेशी सामाजिक विकास की दिशा में सतत कार्य करना।'
-            : 'Working towards community well-being and inclusive social development.',
-    ],
-    [
-        'svg' => 'awareness',
-        'tone' => 'amber',
-        'title' => $isHi ? 'सामुदायिक जागरूकता' : 'Community Awareness',
-        'desc' => $isHi
-            ? 'महत्वपूर्ण सामाजिक पहलों में जागरूकता और सक्रिय सहभागिता को बढ़ावा देना।'
-            : 'Promoting awareness and participation in important social initiatives.',
-    ],
-    [
-        'svg' => 'skill',
-        'tone' => 'navy',
-        'title' => $isHi ? 'कौशल विकास' : 'Skill Development',
-        'desc' => $isHi
-            ? 'व्यावहारिक प्रशिक्षण, क्षमता निर्माण और व्यक्तिगत विकास को प्रोत्साहन देना।'
-            : 'Encouraging practical learning, capacity building, and personal growth.',
-    ],
+    ['svg' => 'education', 'tone' => 'blue',   'accent' => '#4C8DFF', 'title' => $isHi ? 'निःशुल्क एवं गुणवत्तापूर्ण शिक्षा' : 'Education & Literacy',      'desc' => $isHi ? 'शिक्षा तक पहुंच, डिजिटल साक्षरता और छात्रवृत्ति के अवसर।' : 'Promoting accessible schooling, foundational learning, and digital literacy.'],
+    ['svg' => 'welfare',   'tone' => 'green',  'accent' => '#16C7BD', 'title' => $isHi ? 'सुलभ स्वास्थ्य सेवा' : 'Community Healthcare',    'desc' => $isHi ? 'ग्रामीण एवं वंचित क्षेत्रों में स्वास्थ्य शिविर व स्वच्छता जागरूकता।' : 'Organising preventive medical camps, maternal health, and public hygiene.'],
+    ['svg' => 'compass',   'tone' => 'indigo', 'accent' => '#A78BFA', 'title' => $isHi ? 'ग्रामीण एवं जनजातीय विकास' : 'Rural & Tribal Dev.',     'desc' => $isHi ? 'उत्तर प्रदेश एवं भारत के ग्रामीण व जनजातीय समुदायों का समग्र उत्थान।' : 'Empowering rural and tribal communities across Uttar Pradesh and India.'],
+    ['svg' => 'youth',     'tone' => 'amber',  'accent' => '#F0AD54', 'title' => $isHi ? 'महिला सशक्तिकरण' : 'Women Empowerment',       'desc' => $isHi ? 'स्वयं सहायता समूह, व्यावसायिक प्रशिक्षण एवं आत्मनिर्भरता पहल।' : 'Self-help collectives, vocational crafts, and women-led micro-enterprises.'],
+    ['svg' => 'skill',     'tone' => 'navy',   'accent' => '#7457E8', 'title' => $isHi ? 'कौशल विकास' : 'Skill Development',       'desc' => $isHi ? 'युवाओं के लिए रोजगारपरक तकनीकी, आईटी व व्यावसायिक प्रशिक्षण।' : 'Practical coding, vocational trades, and industry-aligned skill training.'],
+    ['svg' => 'awareness', 'tone' => 'green',  'accent' => '#16C7BD', 'title' => $isHi ? 'पर्यावरण संरक्षण' : 'Environment Care',        'desc' => $isHi ? 'वृक्षारोपण, जल संरक्षण एवं सतत हरित सामुदायिक अभियान।' : 'Sapling drives, water conservation, and sustainable rural awareness.'],
+    ['svg' => 'research',  'tone' => 'cyan',   'accent' => '#38BDF8', 'title' => $isHi ? 'शैक्षणिक अनुसंधान' : 'Academic Research',       'desc' => $isHi ? 'अध्याय 54 अनुसंधान केंद्र, शोध पत्र व नीतिगत अध्ययन।' : 'Peer-reviewed publications, SPSS analytics, and Chapter 54 innovation labs.'],
+    ['svg' => 'shield',    'tone' => 'blue',   'accent' => '#4C8DFF', 'title' => $isHi ? 'समाज कल्याण' : 'Social Welfare',          'desc' => $isHi ? 'बाल अधिकार, सामुदायिक सेवा और नैतिक सामाजिक उत्तरदायित्व।' : 'Inclusive citizen welfare, disaster preparedness, and social responsibility.'],
 ];
 
 // 3. "Turning Our Mission Into Action" — Grounded Only in Existing Platform Programmes
 $programCards = [
     [
-        'accent' => '#245A91',
+        'accent' => '#4C8DFF',
         'tag' => $isHi ? 'कौशल एवं आईटी' : 'Education & IT',
         'title' => $isHi ? 'प्रमाणित शैक्षणिक एवं डिजिटल पाठ्यक्रम' : 'Academic & Digital Skill Courses',
         'desc' => $isHi
             ? (int) ($stats['departments'] ?? 13) . ' विभागों के अंतर्गत ' . (int) ($stats['courses'] ?? 73) . ' व्यावहारिक एवं रोजगारपरक प्रमाणपत्र कार्यक्रम।'
-            : 'Delivering ' . (int) ($stats['courses'] ?? 73) . ' career-ready certificate and technical programmes across ' . (int) ($stats['departments'] ?? 13) . ' departments.',
+            : 'Delivering ' . (int) ($stats['courses'] ?? 73) . ' individually priced skill and certificate programmes across ' . (int) ($stats['departments'] ?? 13) . ' departments.',
         'img' => 'assets/images/courses/it-classroom.webp',
-        'url' => 'index.php?page=courses' . $langSuffix,
+        'url' => 'index.php?page=programs' . $langSuffix . '#sec-course-catalog',
     ],
     [
-        'accent' => '#5B4B9E',
+        'accent' => '#7457E8',
         'tag' => $isHi ? 'अनुसंधान' : 'Research Labs',
         'title' => $isHi ? 'अध्याय 54 अनुसंधान एवं नवाचार केंद्र' : 'Chapter 54 Research & Innovation',
         'desc' => $isHi
@@ -175,7 +140,7 @@ $programCards = [
         'url' => 'index.php?page=works' . $langSuffix . '#sec-research',
     ],
     [
-        'accent' => '#16794C',
+        'accent' => '#16C7BD',
         'tag' => $isHi ? 'समाज कल्याण' : 'Livelihoods',
         'title' => $isHi ? 'कौशल भारत एवं आजीविका प्रशिक्षण' : 'Vocational & Livelihood Training',
         'desc' => $isHi
@@ -185,14 +150,14 @@ $programCards = [
         'url' => 'index.php?page=works' . $langSuffix . '#sec-departments',
     ],
     [
-        'accent' => '#0E7490',
+        'accent' => '#F0AD54',
         'tag' => $isHi ? 'संगोष्ठी व सम्मान' : 'FDPs & Awards',
         'title' => $isHi ? 'कार्यशालाएँ, संगोष्ठियाँ एवं फेलोशिप' : 'FDPs, Conferences & Recognition',
         'desc' => $isHi
             ? 'राष्ट्रीय सम्मेलन, संकाय विकास कार्यक्रम और मेधावी छात्रों का सम्मान।'
             : 'Organising national workshops, faculty development seminars, and merit fellowships.',
         'img' => 'assets/images/events/conference-fdp.webp',
-        'url' => 'index.php?page=events' . $langSuffix,
+        'url' => 'index.php?page=programs' . $langSuffix . '#sec-events',
     ],
 ];
 
@@ -246,39 +211,43 @@ $whyValues = [
     <?php endforeach; ?>
   </div>
   <div class="pub-hero-overlay" aria-hidden="true"></div>
+  <div class="pub-aurora-stage" aria-hidden="true">
+    <span class="pub-aurora-orb orb-blue"></span>
+    <span class="pub-aurora-orb orb-teal"></span>
+  </div>
   <div class="container pub-hero-content">
     <div class="pub-hero-panel">
       <div class="pub-hero-kicker hero-fade-1">
-        <i class="bi bi-compass-fill" style="color: var(--pub-blue);" aria-hidden="true"></i>
-        <span><?= $isHi ? 'युवा शक्ति फाउंडेशन • उत्तर प्रदेश, भारत' : 'Yuva Shakti Foundation &bull; Uttar Pradesh, India' ?></span>
+        <i class="bi bi-stars" style="color: #16C7BD;" aria-hidden="true"></i>
+        <span><?= $isHi ? 'शिक्षा • अनुसंधान • समाज कल्याण | उ.प्र., भारत' : 'Education. Research. Social Welfare. • Uttar Pradesh &amp; India' ?></span>
       </div>
       <div class="pub-accent-bar mb-3 hero-fade-1" aria-hidden="true"></div>
       <h1 class="pub-h1 mb-3 hero-fade-2">
         <?php if ($isHi): ?>
-          <span class="pub-highlight-blue">युवा मनों</span> का सशक्तिकरण। समुदायों का रूपांतरण। <span class="pub-highlight-blue">बेहतर कल</span> का निर्माण।
+          एक सशक्त, उज्ज्वल और <span class="pub-highlight-blue">समावेशी भारत</span> के लिए एक साथ।
         <?php else: ?>
-          Empowering <span class="pub-highlight-blue">Young Minds.</span> Transforming <span class="pub-highlight-blue">Communities.</span> Building a Better Tomorrow.
+          Together for a <span class="pub-highlight-blue">Stronger, Brighter</span> and Inclusive India.
         <?php endif; ?>
       </h1>
       <p class="mb-4 hero-fade-3 pub-hero-lead">
         <?= $isHi
-            ? 'युवा शक्ति शिक्षा, अनुसंधान, जागरूकता और सामुदायिक विकास के माध्यम से सार्थक सामाजिक परिवर्तन लाने के लिए प्रतिबद्ध है। हमारा विश्वास है कि व्यक्तियों का सशक्तिकरण और समुदायों की मजबूती ही एक बेहतर और समतामूलक भविष्य की नींव है।'
-            : 'Yuva Shakti is committed to creating meaningful social change through education, research, awareness, and community development. We believe that empowering individuals and strengthening communities is the foundation of a better and more equitable future.' ?>
+            ? 'युवा शक्ति शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन उत्तर प्रदेश और भारत भर के ग्रामीण तथा जनजातीय समुदायों को निःशुल्क गुणवत्तापूर्ण शिक्षा, सुलभ स्वास्थ्य सेवा, कौशल विकास और नैतिक सामाजिक सेवा के माध्यम से सशक्त बनाता है।'
+            : 'Yuva Shakti Education, Research & Social Welfare Foundation empowers rural and tribal communities across Uttar Pradesh and India through free quality education, healthcare, skill development, academic research, and ethical social work.' ?>
       </p>
       <div class="pub-hero-cta-row hero-fade-3">
         <a href="#sec-focus" class="btn-pub-navy">
           <span><?= $isHi ? 'हमारा कार्य देखें' : 'Explore Our Work' ?></span>
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
-        <a href="<?= View::e($app->url('index.php?page=ngo#volunteer' . $langSuffix)) ?>" class="btn-pub-outline">
-          <i class="bi bi-people-fill" aria-hidden="true"></i>
-          <span><?= $isHi ? 'हमारे साथ जुड़ें' : 'Get Involved' ?></span>
+        <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>" class="btn-pub-outline">
+          <i class="bi bi-mortarboard-fill" style="color: #16C7BD;" aria-hidden="true"></i>
+          <span><?= $isHi ? 'पाठ्यक्रम एवं कार्यक्रम' : 'Programs & Courses' ?></span>
         </a>
       </div>
       <div class="pub-hero-pillars-strip hero-fade-3">
-        <span class="pub-hero-pillar-tag"><i class="bi bi-mortarboard-fill" style="color: var(--pub-blue);" aria-hidden="true"></i><?= $isHi ? 'शिक्षा' : 'Education' ?></span>
-        <span class="pub-hero-pillar-tag"><i class="bi bi-journal-check" style="color: var(--pub-cyan);" aria-hidden="true"></i><?= $isHi ? 'अनुसंधान' : 'Research' ?></span>
-        <span class="pub-hero-pillar-tag"><i class="bi bi-heart-pulse-fill" style="color: var(--pub-green);" aria-hidden="true"></i><?= $isHi ? 'समाज कल्याण' : 'Social Welfare' ?></span>
+        <span class="pub-hero-pillar-tag"><i class="bi bi-mortarboard-fill" style="color: #4C8DFF;" aria-hidden="true"></i><?= $isHi ? 'शिक्षा' : 'Education' ?></span>
+        <span class="pub-hero-pillar-tag"><i class="bi bi-journal-check" style="color: #16C7BD;" aria-hidden="true"></i><?= $isHi ? 'अनुसंधान' : 'Research' ?></span>
+        <span class="pub-hero-pillar-tag"><i class="bi bi-heart-pulse-fill" style="color: #F0AD54;" aria-hidden="true"></i><?= $isHi ? 'समाज कल्याण' : 'Social Welfare' ?></span>
       </div>
     </div>
   </div>
@@ -317,20 +286,20 @@ $whyValues = [
         <!-- Visual Identity Triad Infographic -->
         <div class="row g-2">
           <div class="col-4">
-            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: #EAF3FC; border-color: #B9D4F1 !important;">
-              <div class="small fw-bold" style="color: #102744;"><?= $isHi ? 'दृष्टि' : 'Vision' ?></div>
+            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: rgba(76, 141, 255, 0.14); border-color: rgba(76, 141, 255, 0.4) !important;">
+              <div class="small fw-bold" style="color: #FFFFFF;"><?= $isHi ? 'दृष्टि' : 'Vision' ?></div>
               <div class="text-muted" style="font-size: 0.72rem; line-height: 1.3;"><?= $isHi ? 'शिक्षित एवं समावेशी समाज' : 'Inclusive Educated Society' ?></div>
             </div>
           </div>
           <div class="col-4">
-            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: #E6F6FA; border-color: #A7DCE9 !important;">
-              <div class="small fw-bold" style="color: #0E7490;"><?= $isHi ? 'मिशन' : 'Mission' ?></div>
+            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: rgba(22, 199, 189, 0.14); border-color: rgba(22, 199, 189, 0.4) !important;">
+              <div class="small fw-bold" style="color: #16C7BD;"><?= $isHi ? 'मिशन' : 'Mission' ?></div>
               <div class="text-muted" style="font-size: 0.72rem; line-height: 1.3;"><?= count($departments) ?> <?= $isHi ? 'विभाग • खुला शोध' : 'Depts • Open Research' ?></div>
             </div>
           </div>
           <div class="col-4">
-            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: #E9F7F0; border-color: #A9E0C4 !important;">
-              <div class="small fw-bold" style="color: #16794C;"><?= $isHi ? 'सेवा' : 'Welfare' ?></div>
+            <div class="p-2 p-sm-3 rounded border text-center h-100" style="background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.4) !important;">
+              <div class="small fw-bold" style="color: #A78BFA;"><?= $isHi ? 'सेवा' : 'Welfare' ?></div>
               <div class="text-muted" style="font-size: 0.72rem; line-height: 1.3;"><?= $isHi ? 'जमीनी सामाजिक प्रभाव' : 'Grassroots Impact' ?></div>
             </div>
           </div>
@@ -355,8 +324,8 @@ $whyValues = [
 
     <div class="row g-4">
       <?php foreach ($standForItems as $item): ?>
-        <div class="col-md-6 col-lg-4">
-          <article class="pub-focus-card p-4 h-100">
+        <div class="col-sm-6 col-lg-3">
+          <article class="pub-focus-card p-4 h-100" style="border-top: 3px solid <?= View::e($item['accent'] ?? '#4C8DFF') ?>;">
             <div class="mb-3">
               <?php View::partial('public/_svg_icon', ['name' => $item['svg'], 'tone' => $item['tone']]); ?>
             </div>
@@ -382,7 +351,7 @@ $whyValues = [
               : 'Structured educational tracks, research establishments, and community initiatives across India.' ?>
         </p>
       </div>
-      <a href="<?= View::e($app->url('index.php?page=courses' . $langSuffix)) ?>" class="pub-link-arrow">
+      <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix)) ?>" class="pub-link-arrow">
         <span><?= $isHi ? 'सभी कार्यक्रम देखें' : 'Browse all programs' ?></span>
         <i class="bi bi-arrow-right"></i>
       </a>
@@ -414,6 +383,49 @@ $whyValues = [
         </div>
       <?php endforeach; ?>
     </div>
+
+    <?php if (!empty($programs)): ?>
+      <div class="mt-4 pt-4 border-top">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <span class="pub-kicker mb-0"><?= $isHi ? 'प्रमुख कार्यक्रम एवं शुल्क' : 'Featured Programs & Value Pricing' ?></span>
+            <h3 class="pub-h3 mb-0"><?= $isHi ? 'बंडल कार्यक्रम और प्रमाणपत्र विकल्प' : 'Career Programs & Certified Tracks' ?></h3>
+          </div>
+          <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-course-catalog')) ?>" class="pub-link-arrow small">
+            <span><?= $isHi ? 'सभी ' . count($courses) . ' कोर्स और शुल्क देखें' : 'Compare All ' . count($courses) . ' Courses' ?></span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="row g-3">
+          <?php foreach (array_slice($programs, 0, 4) as $fp):
+            $fpp = $fp['pricing'];
+          ?>
+            <div class="col-sm-6 col-lg-3">
+              <div class="pub-process-card d-flex flex-column justify-content-between" style="border-top-color: #16C7BD;">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <span class="badge rounded-pill" style="background: rgba(76,141,255,0.18); color:#8CBAFF; border: 1px solid rgba(76,141,255,0.42); font-size:0.68rem;">
+                      <?= $fpp['course_count'] ?> Courses &bull; <?= View::e($fp['duration_label']) ?>
+                    </span>
+                    <span class="small fw-bold" style="color: <?= $fpp['is_free'] ? '#16C7BD' : '#FFFFFF' ?>;">
+                      <?= View::e($fpp['display_price']) ?>
+                    </span>
+                  </div>
+                  <h4 class="h6 fw-bold mb-1" style="color:#FFFFFF; font-family:var(--pub-font-heading);">
+                    <?= View::e(Translator::bi($fp['title_en'], $fp['title_hi'])) ?>
+                  </h4>
+                  <p class="small text-muted mb-2" style="font-size:0.78rem;"><?= View::e($fp['skill_level']) ?> &bull; <?= $fpp['cert_included'] ? 'Cert Included' : 'Optional Cert' ?></p>
+                </div>
+                <a href="<?= View::e($app->url('index.php?page=programs&program_id=' . (int) $fp['id'] . '&option=program_bundle' . $langSuffix . '#sec-admissions')) ?>" class="pub-link-arrow small">
+                  <span><?= $isHi ? 'प्रवेश लें' : 'Enroll Program' ?></span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endif; ?>
   </div>
 </section>
 
@@ -478,10 +490,10 @@ $whyValues = [
           <div class="col-lg-5">
             <div class="pub-chart-box h-100 d-flex flex-column justify-content-between">
               <div>
-                <div class="small fw-bold text-uppercase mb-1" style="color: #245A91; letter-spacing: 0.06em;">
+                <div class="small fw-bold text-uppercase mb-1" style="color: #4C8DFF; letter-spacing: 0.06em;">
                   <?= $isHi ? 'विभागीय संरचना चार्ट' : 'Verified Department Distribution' ?>
                 </div>
-                <h3 class="h6 fw-bold mb-3" style="color: #102744; font-family: var(--pub-font-heading);">
+                <h3 class="h6 fw-bold mb-3" style="color: #FFFFFF; font-family: var(--pub-font-heading);">
                   <?= $isHi ? count($departments) . ' विभाग (विषय-आधारित विभाजन)' : count($departments) . ' Operational Departments by Focus Area' ?>
                 </h3>
               </div>
@@ -492,9 +504,9 @@ $whyValues = [
                 $offset = 0.0;
                 ?>
                 <svg width="142" height="142" viewBox="0 0 120 120" class="pub-donut-svg flex-shrink-0" role="img" aria-label="Department Distribution Donut Chart">
-                  <circle cx="60" cy="60" r="42" fill="none" stroke="#EAF3FC" stroke-width="15"/>
+                  <circle cx="60" cy="60" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="15"/>
                   <?php foreach ($homeClusterCounts as $cg => $cnt):
-                    $meta = $homeClusterPalette[$cg] ?? ['color' => '#17365D', 'bg' => '#EAF3FC'];
+                    $meta = $homeClusterPalette[$cg] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)'];
                     $len = ($cnt / $homeTotalDepts) * $circ;
                   ?>
                     <circle cx="60" cy="60" r="42" fill="none"
@@ -505,22 +517,22 @@ $whyValues = [
                             transform="rotate(-90 60 60)"/>
                     <?php $offset += $len; ?>
                   <?php endforeach; ?>
-                  <text x="60" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#102744"><?= count($departments) ?></text>
-                  <text x="60" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3E4856"><?= $isHi ? 'विभाग' : 'DEPTS' ?></text>
+                  <text x="60" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF"><?= count($departments) ?></text>
+                  <text x="60" y="73" text-anchor="middle" font-size="9.5" font-weight="700" fill="#AAB5C7"><?= $isHi ? 'विभाग' : 'DEPTS' ?></text>
                 </svg>
 
                 <div class="flex-grow-1 min-w-0 d-grid gap-2 w-100">
                   <?php foreach ($homeClusterCounts as $cg => $cnt):
-                    $meta = $homeClusterPalette[$cg] ?? ['color' => '#17365D', 'bg' => '#EAF3FC'];
+                    $meta = $homeClusterPalette[$cg] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)'];
                     $share = round(($cnt / $homeTotalDepts) * 100);
                   ?>
                     <div>
                       <div class="d-flex justify-content-between align-items-center small mb-1">
-                        <span class="d-inline-flex align-items-center gap-2 fw-semibold" style="color: #252D38;">
+                        <span class="d-inline-flex align-items-center gap-2 fw-semibold" style="color: #D0D7E4;">
                           <span style="width: 10px; height: 10px; border-radius: 3px; background: <?= View::e($meta['color']) ?>; display: inline-block;"></span>
                           <?= View::e($cg) ?>
                         </span>
-                        <span class="fw-bold" style="color: #102744;"><?= $cnt ?> (<?= $share ?>%)</span>
+                        <span class="fw-bold" style="color: #FFFFFF;"><?= $cnt ?> (<?= $share ?>%)</span>
                       </div>
                       <div class="pub-bar-track" style="height: 6px;">
                         <div class="pub-bar-fill" style="width: <?= $share ?>%; background: <?= View::e($meta['color']) ?>;"></div>
@@ -532,7 +544,7 @@ $whyValues = [
 
               <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small">
                 <span class="text-muted"><?= $isHi ? 'स्रोत: सत्यापित MySQL विभाग डेटा' : 'Source: Published MySQL directory' ?></span>
-                <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-departments')) ?>" class="fw-semibold text-decoration-none" style="color: #17365D;">
+                <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-departments')) ?>" class="fw-semibold text-decoration-none" style="color: #16C7BD;">
                   <?= $isHi ? 'सभी देखें' : 'Inspect All' ?> <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -544,14 +556,14 @@ $whyValues = [
             <div class="pub-chart-box h-100 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-                  <div class="small fw-bold text-uppercase" style="color: #0E7490; letter-spacing: 0.06em;">
+                  <div class="small fw-bold text-uppercase" style="color: #16C7BD; letter-spacing: 0.06em;">
                     <?= $isHi ? 'पाठ्यक्रम पोर्टफोलियो वितरण' : 'Academic & Skill Course Catalog' ?>
                   </div>
-                  <span class="badge rounded-pill" style="background: #EAF3FC; color: #102744; border: 1px solid #B9D4F1;">
+                  <span class="badge rounded-pill" style="background: rgba(76, 141, 255, 0.18); color: #FFFFFF; border: 1px solid rgba(76, 141, 255, 0.45);">
                     <?= count($courses) ?> <?= $isHi ? 'कुल पाठ्यक्रम' : 'Published Courses' ?>
                   </span>
                 </div>
-                <h3 class="h6 fw-bold mb-3" style="color: #102744; font-family: var(--pub-font-heading);">
+                <h3 class="h6 fw-bold mb-3" style="color: #FFFFFF; font-family: var(--pub-font-heading);">
                   <?= $isHi ? 'प्रमुख श्रेणियों में प्रमाणित पाठ्यक्रमों की संख्या' : 'Course Distribution Across Leading Specialisations' ?>
                 </h3>
 
@@ -566,8 +578,8 @@ $whyValues = [
                   ?>
                     <div>
                       <div class="d-flex justify-content-between align-items-center small mb-1">
-                        <span class="fw-semibold text-truncate pe-2" style="color: #252D38;"><?= View::e($catLabel) ?></span>
-                        <span class="fw-bold flex-shrink-0" style="color: #102744;"><?= $catCnt ?> <?= $isHi ? 'कोर्स' : 'courses' ?></span>
+                        <span class="fw-semibold text-truncate pe-2" style="color: #D0D7E4;"><?= View::e($catLabel) ?></span>
+                        <span class="fw-bold flex-shrink-0" style="color: #FFFFFF;"><?= $catCnt ?> <?= $isHi ? 'कोर्स' : 'courses' ?></span>
                       </div>
                       <div class="pub-bar-track">
                         <div class="pub-bar-fill" style="width: <?= $relWidth ?>%; background: linear-gradient(90deg, <?= $barCol ?>, <?= $barCol ?>cc);"></div>
@@ -579,7 +591,7 @@ $whyValues = [
 
               <?php if (!empty($ngoProjects)): ?>
                 <div class="pt-3 border-top">
-                  <div class="small fw-bold mb-2" style="color: #16794C;">
+                  <div class="small fw-bold mb-2" style="color: #16C7BD;">
                     <i class="bi bi-people-fill me-1" aria-hidden="true"></i><?= $isHi ? 'सक्रिय एनजीओ परियोजनाओं की लाभार्थी प्रगति' : 'Active Field Project Reach vs Target' ?>
                   </div>
                   <div class="row g-2">
@@ -589,16 +601,16 @@ $whyValues = [
                       $rpct = min(100, round(($reach / $tgt) * 100));
                     ?>
                       <div class="col-md-4">
-                        <div class="p-2 rounded border" style="background: #F8FAFD; border-color: #D8E4F2 !important;">
-                          <div class="small fw-semibold text-truncate mb-1" style="color: #102744; font-size: 0.75rem;" title="<?= View::e(Translator::bi($np['title_en'], $np['title_hi'])) ?>">
+                        <div class="p-2 rounded border" style="background: #202B40; border-color: rgba(255,255,255,0.14) !important;">
+                          <div class="small fw-semibold text-truncate mb-1" style="color: #FFFFFF; font-size: 0.75rem;" title="<?= View::e(Translator::bi($np['title_en'], $np['title_hi'])) ?>">
                             <?= View::e(Translator::bi($np['title_en'], $np['title_hi'])) ?>
                           </div>
                           <div class="d-flex justify-content-between mb-1" style="font-size: 0.72rem;">
-                            <span class="fw-bold" style="color: #16794C;"><?= $reach ?> / <?= $tgt ?></span>
+                            <span class="fw-bold" style="color: #16C7BD;"><?= $reach ?> / <?= $tgt ?></span>
                             <span class="text-muted"><?= $rpct ?>%</span>
                           </div>
                           <div class="pub-bar-track" style="height: 5px;">
-                            <div class="pub-bar-fill" style="width: <?= $rpct ?>%; background: #16794C;"></div>
+                            <div class="pub-bar-fill" style="width: <?= $rpct ?>%; background: #16C7BD;"></div>
                           </div>
                         </div>
                       </div>
@@ -673,6 +685,64 @@ $whyValues = [
         </div>
       <?php endforeach; ?>
     </div>
+
+    <?php if (!empty($research) || !empty($upcomingEvents) || !empty($newsPosts)): ?>
+      <div class="row g-4 mt-2 pt-4 border-top">
+        <div class="col-lg-6">
+          <div class="pub-chart-box h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="pub-kicker mb-0"><?= $isHi ? 'अनुसंधान एवं प्रकाशन' : 'Research & Knowledge Repository' ?></span>
+                <h3 class="h6 fw-bold mb-0"><?= $isHi ? 'नवीनतम शोध प्रकाशन' : 'Published Foundation Studies' ?></h3>
+              </div>
+              <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix . '#sec-research')) ?>" class="pub-link-arrow small">View All</a>
+            </div>
+            <div class="d-grid gap-2">
+              <?php foreach (array_slice($research, 0, 3) as $rs): ?>
+                <div class="p-3 rounded border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12) !important;">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                    <span class="badge rounded-pill" style="background: rgba(167,139,250,0.18); color:#C4B5FD; font-size:0.68rem;"><?= View::e($rs['category']) ?></span>
+                    <span class="font-monospace small text-muted"><?= View::e($rs['publication_serial'] ?: $rs['submission_ref']) ?></span>
+                  </div>
+                  <div class="fw-semibold small text-white"><?= View::e($rs['title']) ?></div>
+                  <div class="small text-muted" style="font-size:0.74rem;"><?= View::e($rs['authors']) ?></div>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="pub-chart-box h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <span class="pub-kicker mb-0"><?= $isHi ? 'नवीनतम सूचनाएँ एवं आयोजन' : 'Latest Updates & Events' ?></span>
+                <h3 class="h6 fw-bold mb-0"><?= $isHi ? 'आगामी कार्यशालाएँ एवं समाचार' : 'Events, FDPs & Announcements' ?></h3>
+              </div>
+              <a href="<?= View::e($app->url('index.php?page=programs' . $langSuffix . '#sec-events')) ?>" class="pub-link-arrow small">Explore Events</a>
+            </div>
+            <div class="d-grid gap-2">
+              <?php
+              $updatesMerged = [];
+              foreach (array_slice($upcomingEvents, 0, 2) as $ev) {
+                  $updatesMerged[] = ['badge' => $ev['event_type'], 'title' => Translator::bi($ev['title_en'], $ev['title_hi']), 'meta' => $ev['event_date'] . ' • ' . $ev['venue'], 'url' => 'index.php?page=programs' . $langSuffix . '#sec-events'];
+              }
+              foreach (array_slice($newsPosts, 0, 2) as $np) {
+                  $updatesMerged[] = ['badge' => 'News', 'title' => Translator::bi($np['title_en'], $np['title_hi']), 'meta' => $np['published_at'] ?: '', 'url' => 'index.php?page=gallery' . $langSuffix];
+              }
+              foreach (array_slice($updatesMerged, 0, 3) as $up): ?>
+                <a href="<?= View::e($app->url($up['url'])) ?>" class="p-3 rounded border text-decoration-none d-block" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12) !important;">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                    <span class="badge rounded-pill" style="background: rgba(22,199,189,0.18); color:#16C7BD; font-size:0.68rem;"><?= View::e($up['badge']) ?></span>
+                    <span class="small text-muted" style="font-size:0.72rem;"><?= View::e($up['meta']) ?></span>
+                  </div>
+                  <div class="fw-semibold small text-white"><?= View::e($up['title']) ?></div>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    <?php endif; ?>
   </div>
 </section>
 
@@ -802,17 +872,17 @@ $whyValues = [
 
       <!-- 5-Pillar Institutional Architecture Diagram -->
       <?php if (!empty($institutions)): ?>
-        <div class="p-3 p-md-4 rounded border" style="background: #F8FAFD; border-color: #D8E4F2 !important;">
+        <div class="p-3 p-md-4 rounded border" style="background: #101522; border-color: rgba(255,255,255,0.16) !important;">
           <div class="text-center mb-3">
             <div class="pub-ecosystem-hub mx-auto">
-              <i class="bi bi-diagram-3-fill me-2" style="color: #5EA2E3;" aria-hidden="true"></i>
+              <i class="bi bi-diagram-3-fill me-2" style="color: #FFFFFF;" aria-hidden="true"></i>
               <span><?= $isHi ? 'युवा शक्ति मुख्य न्यास • ' . count($institutions) . ' स्तंभ (' . $homeTotalWings . ' इकाइयाँ)' : 'Yuva Shakti Trust Architecture • ' . count($institutions) . ' Pillars (' . $homeTotalWings . ' Wings)' ?></span>
             </div>
           </div>
           <div class="row g-2 row-cols-2 row-cols-md-3 row-cols-lg-5">
             <?php foreach ($institutions as $inst):
               $pKey = (string) ($inst['pillar'] ?? '');
-              $st = $homePillarStyles[$pKey] ?? ['color' => '#17365D', 'bg' => '#EAF3FC', 'icon' => 'bi-building'];
+              $st = $homePillarStyles[$pKey] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76,141,255,0.16)', 'icon' => 'bi-building'];
               $wCnt = count($institutionItems[$pKey] ?? []);
             ?>
               <div class="col">
@@ -827,7 +897,7 @@ $whyValues = [
                       <?= $wCnt ?> <?= $isHi ? 'इकाइयाँ' : 'wings' ?>
                     </span>
                   </div>
-                  <div class="small fw-bold" style="color: #102744; line-height: 1.3;"><?= View::e(Translator::bi($inst['name_en'], $inst['name_hi'] ?? null)) ?></div>
+                  <div class="small fw-bold" style="color: #FFFFFF; line-height: 1.3;"><?= View::e(Translator::bi($inst['name_en'], $inst['name_hi'] ?? null)) ?></div>
                 </a>
               </div>
             <?php endforeach; ?>
