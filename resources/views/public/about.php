@@ -48,11 +48,11 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
     <div class="row g-4 align-items-center">
       <div class="col-lg-6">
         <span class="pub-role-badge mb-2">
-          <i class="bi bi-award-fill me-1" style="color: var(--pub-blue);" aria-hidden="true"></i>
+          <i class="bi bi-award-fill me-1" style="color: #D98A35;" aria-hidden="true"></i>
           <?= $isHi ? 'स्थापना 2026 • उत्तर प्रदेश एवं भारत' : 'ESTD. 2026 • UTTAR PRADESH & INDIA' ?>
         </span>
         <div class="pub-accent-bar mb-2" aria-hidden="true"></div>
-        <h1 class="pub-h1 mb-2" style="color: #FFFFFF;">
+        <h1 class="pub-h1 mb-2" style="color: #252525;">
           <?php if ($isHi): ?>
             <span class="pub-highlight-blue">युवा शक्ति</span> के बारे में
           <?php else: ?>
@@ -511,28 +511,28 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
     </div>
 
     <!-- Visual Organizational Governance Hierarchy Diagram -->
-    <div class="p-3 p-md-4 rounded border shadow-sm mb-3 d-none d-md-block" style="background: #101522; border-color: rgba(255,255,255,0.14) !important;">
+    <div class="p-3 p-md-4 rounded border shadow-sm mb-3 d-none d-md-block" style="background: #FAFAF8; border-color: #EAE2D7 !important;">
       <svg viewBox="0 0 920 110" width="100%" height="auto" role="img" aria-label="Yuva Shakti Organizational Flow Diagram">
         <defs>
           <marker id="orgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4C8DFF"/>
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D98A35"/>
           </marker>
         </defs>
-        <line x1="215" y1="55" x2="258" y2="55" stroke="#4C8DFF" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <line x1="445" y1="55" x2="488" y2="55" stroke="#16C7BD" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <line x1="675" y1="55" x2="718" y2="55" stroke="#A78BFA" stroke-width="2" marker-end="url(#orgArrow)"/>
-        <rect x="12" y="18" width="200" height="74" rx="10" fill="#1B2435" stroke="#4C8DFF" stroke-width="1.5"/>
-        <text x="112" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">01. Founder Stewardship</text>
-        <text x="112" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Mission &amp; Charter</text>
-        <rect x="262" y="18" width="180" height="74" rx="10" fill="#1B2435" stroke="#16C7BD" stroke-width="1.5"/>
-        <text x="352" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">02. Board of Trustees</text>
-        <text x="352" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Policy &amp; Oversight</text>
-        <rect x="492" y="18" width="180" height="74" rx="10" fill="#1B2435" stroke="#A78BFA" stroke-width="1.5"/>
-        <text x="582" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">03. IT &amp; Media Wing</text>
-        <text x="582" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">ERP &amp; Digital Systems</text>
-        <rect x="722" y="18" width="186" height="74" rx="10" fill="#1B2435" stroke="#F0AD54" stroke-width="1.5"/>
-        <text x="815" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">04. Departments &amp; Wings</text>
-        <text x="815" y="68" text-anchor="middle" font-size="11" fill="#D0D7E4">Field Execution</text>
+        <line x1="215" y1="55" x2="258" y2="55" stroke="#D98A35" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="445" y1="55" x2="488" y2="55" stroke="#0D9488" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <line x1="675" y1="55" x2="718" y2="55" stroke="#6D4AE3" stroke-width="2" marker-end="url(#orgArrow)"/>
+        <rect x="12" y="18" width="200" height="74" rx="10" fill="#FBF3E9" stroke="#D98A35" stroke-width="1.6"/>
+        <text x="112" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#252525">01. Founder Stewardship</text>
+        <text x="112" y="68" text-anchor="middle" font-size="11" fill="#686868">Mission &amp; Charter</text>
+        <rect x="262" y="18" width="180" height="74" rx="10" fill="#E5F3F0" stroke="#0D9488" stroke-width="1.6"/>
+        <text x="352" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#252525">02. Board of Trustees</text>
+        <text x="352" y="68" text-anchor="middle" font-size="11" fill="#686868">Policy &amp; Oversight</text>
+        <rect x="492" y="18" width="180" height="74" rx="10" fill="#F0ECFA" stroke="#6D4AE3" stroke-width="1.6"/>
+        <text x="582" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#252525">03. IT &amp; Media Wing</text>
+        <text x="582" y="68" text-anchor="middle" font-size="11" fill="#686868">ERP &amp; Digital Systems</text>
+        <rect x="722" y="18" width="186" height="74" rx="10" fill="#EAF3FC" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="815" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="#252525">04. Departments &amp; Wings</text>
+        <text x="815" y="68" text-anchor="middle" font-size="11" fill="#686868">Field Execution</text>
       </svg>
     </div>
 
@@ -791,18 +791,18 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
   <div class="container">
     <div class="row g-4 align-items-center justify-content-between">
       <div class="col-lg-7">
-        <span class="pub-kicker" style="color: var(--pub-saffron);"><?= $isHi ? 'सहभागिता का आह्वान' : 'Join Our Mission' ?></span>
-        <h2 class="pub-h2 text-white mb-2">
+        <span class="pub-kicker" style="color: #A85E18;"><?= $isHi ? 'सहभागिता का आह्वान' : 'Join Our Mission' ?></span>
+        <h2 class="pub-h2 mb-2" style="color: #252525;">
           <?= $isHi ? 'मिलकर हम सार्थक बदलाव ला सकते हैं।' : 'Together, We Can Create Meaningful Change.' ?>
         </h2>
-        <p class="text-light opacity-90 mb-0" style="max-width: 620px;">
+        <p class="mb-0" style="max-width: 620px; color: #414141;">
           <?= $isHi
               ? 'व्यक्तियों को सशक्त बनाने, समुदायों को सुदृढ़ करने और एक बेहतर समाज के निर्माण के हमारे साझा दृष्टिकोण का हिस्सा बनें।'
               : 'Be a part of a shared vision to empower individuals, strengthen communities, and contribute towards a better society.' ?>
         </p>
       </div>
       <div class="col-lg-auto d-flex flex-wrap gap-3">
-        <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="btn-pub-teal">
+        <a href="<?= View::e($app->url('index.php?page=works' . $langSuffix)) ?>" class="btn-pub-navy">
           <span><?= $isHi ? 'हमारा कार्य देखें' : 'Explore Our Work' ?></span>
           <i class="bi bi-arrow-right"></i>
         </a>

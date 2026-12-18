@@ -55,12 +55,12 @@ $totalPhotos = count($galleryPosts);
     <?php if (!empty($announcements)): ?>
       <div class="mb-4 pb-2">
         <?php foreach ($announcements as $ann): ?>
-          <div class="p-3 p-md-4 rounded border d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: rgba(76, 141, 255, 0.08); border-color: rgba(76, 141, 255, 0.28) !important;">
+          <div class="p-3 p-md-4 rounded border d-flex flex-wrap justify-content-between align-items-center gap-3" style="background: #FBF3E9; border-color: #EBD1B0 !important;">
             <div style="max-width: 780px;">
-              <span class="badge rounded-pill mb-1" style="background: rgba(22, 199, 189, 0.2); color: #16C7BD; font-size: 0.72rem;">
+              <span class="badge rounded-pill mb-1" style="background: #E5F3F0; color: #0F6A62; border: 1px solid #B8E0D8; font-size: 0.72rem;">
                 <?= View::e($translateCat((string) ($ann['category'] ?? 'Notice'))) ?>
               </span>
-              <h2 class="h6 fw-bold text-white mb-1"><?= View::e(Translator::bi($ann['title_en'], $ann['title_hi'])) ?></h2>
+              <h2 class="h6 fw-bold mb-1" style="color: #252525;"><?= View::e(Translator::bi($ann['title_en'], $ann['title_hi'])) ?></h2>
               <p class="small text-muted mb-0"><?= View::e(Translator::bi($ann['summary_en'], $ann['summary_hi'])) ?></p>
             </div>
             <?php if (!empty($ann['published_at'])): ?>
@@ -96,10 +96,10 @@ $totalPhotos = count($galleryPosts);
             </div>
             <div class="p-4 flex-grow-1 d-flex flex-column">
               <div class="d-flex justify-content-between small text-muted mb-2">
-                <span class="fw-bold" style="color:var(--pub-teal-light);"><?= View::e($translateCat((string) $post['category'])) ?></span>
+                <span class="fw-bold" style="color:#A85E18;"><?= View::e($translateCat((string) $post['category'])) ?></span>
                 <span><?= View::e($post['published_at']) ?></span>
               </div>
-              <h3 class="h5 fw-bold mb-2 text-white" style="font-size:1.05rem;"><?= View::e($nTitle) ?></h3>
+              <h3 class="h5 fw-bold mb-2" style="font-size:1.05rem; color: #252525;"><?= View::e($nTitle) ?></h3>
               <p class="small text-muted mb-0 flex-grow-1"><?= View::e($nSummary) ?></p>
             </div>
           </div>
@@ -121,7 +121,7 @@ $totalPhotos = count($galleryPosts);
               : 'Explore educational initiatives, health camps, women empowerment workshops, plantation drives, and academic milestones. Click any photograph for full-screen preview with next/previous navigation.' ?>
         </p>
       </div>
-      <div class="small fw-semibold px-3 py-2 rounded-pill border" style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.14) !important; color: #D0D7E4;" id="galleryCountStatus" aria-live="polite">
+      <div class="small fw-semibold px-3 py-2 rounded-pill border" style="background: #FFFFFF; border-color: #E5D6C3 !important; color: #252525;" id="galleryCountStatus" aria-live="polite">
         <?= $isHi ? "प्रदर्शित चित्र: {$totalPhotos} / {$totalPhotos}" : "Showing {$totalPhotos} of {$totalPhotos} photographs" ?>
       </div>
     </div>

@@ -1,10 +1,11 @@
-/* YSERF Lightweight GPU-Accelerated 3D Aurora & Specular Animations */
+/* YSERF Lightweight GPU-Accelerated Light Animations & Toasts */
 
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -15,31 +16,39 @@
   0% {
     transform: scale(1.02) translate3d(0, 0, 0);
   }
+
   50% {
-    transform: scale(1.06) translate3d(-1%, -0.6%, 0);
+    transform: scale(1.05) translate3d(-0.8%, -0.5%, 0);
   }
+
   100% {
     transform: scale(1.02) translate3d(0, 0, 0);
   }
 }
 
 @keyframes auroraDrift {
-  0%, 100% {
-    transform: translate3d(-3%, 0, 0) scale(1);
-    opacity: 0.72;
+
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.65;
   }
+
   50% {
-    transform: translate3d(4%, -3%, 0) scale(1.08);
-    opacity: 0.96;
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+    opacity: 0.9;
   }
 }
 
 @keyframes orbFloat3D {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
+
   50% {
-    transform: translate3d(0, -14px, 0) rotate(4deg);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
@@ -48,12 +57,15 @@
     transform: translate3d(-145%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
-  18% {
-    opacity: 0.85;
+
+  20% {
+    opacity: 0.55;
   }
-  82% {
-    opacity: 0.85;
+
+  80% {
+    opacity: 0.55;
   }
+
   100% {
     transform: translate3d(265%, 0, 0) skewX(-22deg);
     opacity: 0;
@@ -61,25 +73,20 @@
 }
 
 @keyframes chromeAmbientPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translate3d(-135%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
-  8% {
-    opacity: 0.65;
+
+  10% {
+    opacity: 0.45;
   }
-  26% {
+
+  28% {
     transform: translate3d(245%, 0, 0) skewX(-24deg);
     opacity: 0;
-  }
-}
-
-@keyframes liquidChromeWave {
-  0%, 100% {
-    transform: translate3d(-2%, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -1.2%, 0) scale(1.03);
   }
 }
 
@@ -89,27 +96,27 @@
 }
 
 .hero-fade-1 {
-  animation: heroFadeUp 0.55s ease both;
+  animation: heroFadeUp 0.5s ease both;
 }
 
 .hero-fade-2 {
-  animation: heroFadeUp 0.55s 0.1s ease both;
+  animation: heroFadeUp 0.5s 0.08s ease both;
 }
 
 .hero-fade-3 {
-  animation: heroFadeUp 0.55s 0.2s ease both;
+  animation: heroFadeUp 0.5s 0.16s ease both;
 }
 
-/* Scroll-triggered reveal (visible by default; fades in below-fold JS items safely) */
+/* Scroll-triggered reveal */
 .reveal {
   opacity: 1;
   transform: none;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-reveal-pending {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
 }
 
 .reveal.is-visible {
@@ -117,7 +124,7 @@
   transform: translateY(0);
 }
 
-/* Toast notifications */
+/* Clean Light Institutional Toasts */
 .yserf-toast-stack {
   position: fixed;
   right: 1.25rem;
@@ -130,26 +137,27 @@
 }
 
 .yserf-toast {
-  background: #1B2435;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #252525;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 4px solid #4C8DFF;
-  box-shadow: 0 14px 30px rgba(4, 8, 18, 0.55);
+  border: 1px solid #EAE1D5;
+  border-left: 4px solid #D98A35;
+  box-shadow: 0 12px 28px rgba(37, 37, 37, 0.12);
   font-size: 0.86rem;
   animation: heroFadeUp 0.22s ease both;
 }
 
 .yserf-toast.toast-success {
-  border-left-color: #16C7BD;
+  border-left-color: #0D9488;
 }
 
 .yserf-toast.toast-error {
-  border-left-color: #F0AD54;
+  border-left-color: #C2410C;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -158,6 +166,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .reveal {
     opacity: 1;
     transform: none;

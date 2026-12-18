@@ -27,14 +27,14 @@ $initialProgramId = $preselectedProgramId > 0 ? $preselectedProgramId : (!empty(
 $initialCourseOption = ($preselectedOption === 'course_with_cert') ? 'course_with_cert' : 'course_only';
 
 $catStyles = [
-    'Computer & IT Courses'                  => ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)', 'icon' => 'bi-pc-display',       'pillar' => $isHi ? 'शिक्षा एवं डिजिटल साक्षरता' : 'Education & Digital Literacy',    'summary' => 'Foundational computing, office suites, GST accounting, and digital productivity tracks.'],
-    'Programming & Technology'               => ['color' => '#16C7BD', 'bg' => 'rgba(22, 199, 189, 0.16)', 'icon' => 'bi-code-slash',       'pillar' => $isHi ? 'तकनीकी एवं सॉफ्टवेयर नवाचार' : 'Technology & Engineering Labs',    'summary' => 'Structured software engineering, web technologies, data science, AI, and security labs.'],
-    'Digital Skills & Graphic Design'        => ['color' => '#A78BFA', 'bg' => 'rgba(167, 139, 250, 0.16)', 'icon' => 'bi-palette2',         'pillar' => $isHi ? 'मीडिया एवं रचनात्मक कौशल' : 'Creative & Digital Outreach',      'summary' => 'Visual communication, DTP, multimedia editing, UI web design, and digital outreach tools.'],
-    'Education & Teaching Courses'           => ['color' => '#38BDF8', 'bg' => 'rgba(56, 189, 248, 0.16)', 'icon' => 'bi-mortarboard',      'pillar' => $isHi ? 'शैक्षणिक एवं संकाय विकास' : 'Education & Academic Development', 'summary' => 'Classroom pedagogy, bilingual communication, foundational STEM, and ed-tech readiness.'],
-    'Professional & Office Management'       => ['color' => '#B79EFF', 'bg' => 'rgba(183, 158, 255, 0.16)', 'icon' => 'bi-briefcase',        'pillar' => $isHi ? 'व्यावसायिक एवं प्रशासनिक दक्षता' : 'Career & Institutional Governance', 'summary' => 'Institutional administration, computerized accounting, HR coordination, and office operations.'],
-    'Research & Academic Programs'           => ['color' => '#2DD4BF', 'bg' => 'rgba(45, 212, 191, 0.16)', 'icon' => 'bi-journal-richtext', 'pillar' => $isHi ? 'शोध, प्रकाशन एवं नवाचार' : 'Research & Innovation',            'summary' => 'Research methodology, academic writing, SPSS analytics, IPR, and publication ethics.'],
-    'Skill Development & Vocational Courses' => ['color' => '#F0AD54', 'bg' => 'rgba(240, 173, 84, 0.16)', 'icon' => 'bi-tools',            'pillar' => $isHi ? 'कौशल विकास एवं आजीविका' : 'Skill Development & Women Empowerment', 'summary' => 'Hands-on vocational trades, tailoring, electronics servicing, handicrafts, and self-employment.'],
-    'Social Welfare & Community Development' => ['color' => '#34D399', 'bg' => 'rgba(52, 211, 153, 0.16)', 'icon' => 'bi-heart-pulse',      'pillar' => $isHi ? 'समाज कल्याण एवं ग्रामीण स्वास्थ्य' : 'Community Welfare, Health & Environment', 'summary' => 'Community leadership, SHG mobilization, financial literacy, public hygiene, and NGO administration.'],
+    'Computer & IT Courses'                  => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-pc-display',       'pillar' => $isHi ? 'शिक्षा एवं डिजिटल साक्षरता' : 'Education & Digital Literacy',    'summary' => 'Foundational computing, office suites, GST accounting, and digital productivity tracks.'],
+    'Programming & Technology'               => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-code-slash',       'pillar' => $isHi ? 'तकनीकी एवं सॉफ्टवेयर नवाचार' : 'Technology & Engineering Labs',    'summary' => 'Structured software engineering, web technologies, data science, AI, and security labs.'],
+    'Digital Skills & Graphic Design'        => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-palette2',         'pillar' => $isHi ? 'मीडिया एवं रचनात्मक कौशल' : 'Creative & Digital Outreach',      'summary' => 'Visual communication, DTP, multimedia editing, UI web design, and digital outreach tools.'],
+    'Education & Teaching Courses'           => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-mortarboard',      'pillar' => $isHi ? 'शैक्षणिक एवं संकाय विकास' : 'Education & Academic Development', 'summary' => 'Classroom pedagogy, bilingual communication, foundational STEM, and ed-tech readiness.'],
+    'Professional & Office Management'       => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-briefcase',        'pillar' => $isHi ? 'व्यावसायिक एवं प्रशासनिक दक्षता' : 'Career & Institutional Governance', 'summary' => 'Institutional administration, computerized accounting, HR coordination, and office operations.'],
+    'Research & Academic Programs'           => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-journal-richtext', 'pillar' => $isHi ? 'शोध, प्रकाशन एवं नवाचार' : 'Research & Innovation',            'summary' => 'Research methodology, academic writing, SPSS analytics, IPR, and publication ethics.'],
+    'Skill Development & Vocational Courses' => ['color' => '#A85E18', 'bg' => '#FBF3E9', 'icon' => 'bi-tools',            'pillar' => $isHi ? 'कौशल विकास एवं आजीविका' : 'Skill Development & Women Empowerment', 'summary' => 'Hands-on vocational trades, tailoring, electronics servicing, handicrafts, and self-employment.'],
+    'Social Welfare & Community Development' => ['color' => '#1F5B27', 'bg' => '#EAF3E8', 'icon' => 'bi-heart-pulse',      'pillar' => $isHi ? 'समाज कल्याण एवं ग्रामीण स्वास्थ्य' : 'Community Welfare, Health & Environment', 'summary' => 'Community leadership, SHG mobilization, financial literacy, public hygiene, and NGO administration.'],
 ];
 
 $categories = [];
@@ -126,27 +126,27 @@ View::partial('public/_page_hero', [
 
         <div class="row g-2 mb-3">
           <div class="col-6 col-sm-3 col-lg-6 col-xl-3">
-            <div class="p-2 rounded border text-center h-100" style="background: rgba(76, 141, 255, 0.14); border-color: rgba(76, 141, 255, 0.35) !important;">
-              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #FFFFFF;"><?= count($programs) ?></div>
-              <div class="small fw-semibold" style="color: #A9C8FF; font-size: 0.7rem;"><?= $isHi ? 'प्रोग्राम बंडल' : 'Programs' ?></div>
+            <div class="p-2 rounded border text-center h-100" style="background: #FBF3E9; border-color: #EBD1B0 !important;">
+              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #252525;"><?= count($programs) ?></div>
+              <div class="small fw-semibold" style="color: #A85E18; font-size: 0.7rem;"><?= $isHi ? 'प्रोग्राम बंडल' : 'Programs' ?></div>
             </div>
           </div>
           <div class="col-6 col-sm-3 col-lg-6 col-xl-3">
-            <div class="p-2 rounded border text-center h-100" style="background: rgba(22, 199, 189, 0.14); border-color: rgba(22, 199, 189, 0.35) !important;">
-              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #16C7BD;"><?= count($courses) ?></div>
-              <div class="small fw-semibold" style="color: #D0D7E4; font-size: 0.7rem;"><?= $isHi ? 'विशिष्ट कोर्स' : 'Courses' ?></div>
+            <div class="p-2 rounded border text-center h-100" style="background: #E5F3F0; border-color: #B8E0D8 !important;">
+              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #0F6A62;"><?= count($courses) ?></div>
+              <div class="small fw-semibold" style="color: #414141; font-size: 0.7rem;"><?= $isHi ? 'विशिष्ट कोर्स' : 'Courses' ?></div>
             </div>
           </div>
           <div class="col-6 col-sm-3 col-lg-6 col-xl-3">
-            <div class="p-2 rounded border text-center h-100" style="background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.35) !important;">
-              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #34D399;"><?= $freeCourseCount ?></div>
-              <div class="small fw-semibold" style="color: #D0D7E4; font-size: 0.7rem;"><?= $isHi ? 'निःशुल्क कोर्स' : 'FREE Tracks' ?></div>
+            <div class="p-2 rounded border text-center h-100" style="background: #EAF3E8; border-color: #C2DEC0 !important;">
+              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #1F5B27;"><?= $freeCourseCount ?></div>
+              <div class="small fw-semibold" style="color: #414141; font-size: 0.7rem;"><?= $isHi ? 'निःशुल्क कोर्स' : 'FREE Tracks' ?></div>
             </div>
           </div>
           <div class="col-6 col-sm-3 col-lg-6 col-xl-3">
-            <div class="p-2 rounded border text-center h-100" style="background: rgba(240, 173, 84, 0.14); border-color: rgba(240, 173, 84, 0.35) !important;">
-              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #F0AD54;"><?= count($awardCategories) ?></div>
-              <div class="small fw-semibold" style="color: #D0D7E4; font-size: 0.7rem;"><?= $isHi ? 'पुरस्कार श्रेणियाँ' : 'Awards' ?></div>
+            <div class="p-2 rounded border text-center h-100" style="background: #EAF3FC; border-color: #C5DCF5 !important;">
+              <div class="fw-bolder fs-5 lh-1 mb-1" style="color: #1D4E89;"><?= count($awardCategories) ?></div>
+              <div class="small fw-semibold" style="color: #414141; font-size: 0.7rem;"><?= $isHi ? 'पुरस्कार श्रेणियाँ' : 'Awards' ?></div>
             </div>
           </div>
         </div>
@@ -169,25 +169,25 @@ View::partial('public/_page_hero', [
               <div class="pub-kicker mb-1" style="font-size: 0.68rem;">
                 <?= $isHi ? count($categories) . ' विषय श्रेणियों में ' . count($courses) . ' पाठ्यक्रम' : count($courses) . ' Courses Across ' . count($categories) . ' Domains' ?>
               </div>
-              <h3 class="h6 fw-bold mb-0" style="color: #FFFFFF;">
+              <h3 class="h6 fw-bold mb-0" style="color: #252525;">
                 <?= $isHi ? 'फ़िल्टर करने के लिए किसी भी श्रेणी पर क्लिक करें' : 'Click any category bar below to filter the live directory' ?>
               </h3>
             </div>
-            <span class="badge rounded-pill" style="background: rgba(76, 141, 255, 0.16); color: #A9C8FF; border: 1px solid rgba(76, 141, 255, 0.35);">
+            <span class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;">
               <?= count($promotions) ?> <?= $isHi ? 'सक्रिय छात्रवृत्ति / छूट' : 'Active Scholarships & Offers' ?>
             </span>
           </div>
 
           <div class="row g-2">
             <?php foreach ($categories as $en => $hi):
-              $st = $catStyles[$en] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)', 'icon' => 'bi-book'];
+              $st = $catStyles[$en] ?? ['color' => '#A85E18', 'bg' => '#FBF3E9', 'icon' => 'bi-book'];
               $cnt = $catCounts[$en] ?? 0;
               $barPct = round(($cnt / $maxCatCount) * 100);
             ?>
               <div class="col-sm-6">
                 <button type="button" class="pub-course-cat-bar" data-jump-course-cat="<?= View::e($en) ?>">
                   <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                    <span class="small fw-bold text-truncate d-inline-flex align-items-center gap-1" style="color: #FFFFFF;">
+                    <span class="small fw-bold text-truncate d-inline-flex align-items-center gap-1" style="color: #252525;">
                       <i class="bi <?= View::e($st['icon']) ?>" style="color: <?= View::e($st['color']) ?>;" aria-hidden="true"></i>
                       <span><?= View::e($isHi ? $hi : $en) ?></span>
                     </span>
@@ -299,8 +299,8 @@ View::partial('public/_page_hero', [
               </p>
 
               <!-- Compact Key Highlights Strip (Full module breakdown inside Modal) -->
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 py-1 rounded border mb-2" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12) !important; font-size: 0.71rem;">
-                <span style="color: #16C7BD; font-weight: 600;">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 py-1 rounded border mb-2" style="background: #FAFAF8; border-color: #EAE2D7 !important; font-size: 0.71rem;">
+                <span style="color: #0F6A62; font-weight: 600;">
                   <i class="bi bi-journal-check me-1" aria-hidden="true"></i><?= $pp['course_count'] ?> <?= $isHi ? 'मॉड्यूल' : 'Modules' ?> &bull; <?= (int) $pp['total_hours'] ?>h
                 </span>
                 <span class="text-muted text-truncate" style="max-width: 130px;"><?= View::e($prog['dept_name_en'] ?: 'YSERF Wing') ?></span>
@@ -315,7 +315,7 @@ View::partial('public/_page_hero', [
                       <?php if ($pp['savings_amount'] > 0): ?>
                         <div class="pub-price-old"><?= View::e($pp['display_combined']) ?></div>
                       <?php endif; ?>
-                      <div class="fw-bolder fs-6 lh-1" style="color: #FFFFFF;"><?= View::e($pp['display_price']) ?></div>
+                      <div class="fw-bolder fs-6 lh-1" style="color: #252525;"><?= View::e($pp['display_price']) ?></div>
                     <?php endif; ?>
                   </div>
                   <div class="text-end">
@@ -361,34 +361,34 @@ View::partial('public/_page_hero', [
     <div class="modal-content">
       <div class="modal-header border-bottom">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <span id="pmModalCode" class="badge font-monospace" style="background: rgba(76,141,255,0.22); color: #A9C8FF; border: 1px solid rgba(76,141,255,0.45);"></span>
-          <span id="pmModalDept" class="badge rounded-pill" style="background: rgba(22,199,189,0.18); color: #16C7BD; border: 1px solid rgba(22,199,189,0.42);"></span>
+          <span id="pmModalCode" class="badge font-monospace" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"></span>
+          <span id="pmModalDept" class="badge rounded-pill" style="background: #E5F3F0; color: #0F6A62; border: 1px solid #B8E0D8;"></span>
           <span id="pmModalLevel" class="pub-level-pill"></span>
-          <span id="pmModalDurationBadge" class="badge rounded-pill" style="background: rgba(240,173,84,0.16); color: #F0AD54; border: 1px solid rgba(240,173,84,0.42);"></span>
+          <span id="pmModalDurationBadge" class="badge rounded-pill" style="background: #EAF3FC; color: #1D4E89; border: 1px solid #BCD8F6;"></span>
         </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close program details"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close program details"></button>
       </div>
       <div class="modal-body p-3 p-md-4">
         <div class="row g-4 align-items-start">
           <div class="col-lg-5">
-            <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 9; background: #101522; border-color: rgba(255,255,255,0.16) !important;">
+            <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 9; background: #FAFAF8; border-color: #EAE2D7 !important;">
               <img id="pmModalImg" src="" alt="Program Overview" class="w-100 h-100" style="object-fit: cover;">
             </div>
 
             <div class="pub-modal-tile p-3 mb-3">
-              <div class="small fw-bold text-uppercase mb-2" style="color: #16C7BD; font-size: 0.7rem; letter-spacing: 0.05em;">
+              <div class="small fw-bold text-uppercase mb-2" style="color: #0F6A62; font-size: 0.7rem; letter-spacing: 0.05em;">
                 <i class="bi bi-card-checklist me-1" aria-hidden="true"></i><?= $isHi ? 'प्रमुख विवरण एवं पात्रता' : 'Eligibility, Mode & Structure' ?>
               </div>
-              <div class="d-grid gap-2 small" style="color: #D0D7E4;">
-                <div><strong class="text-white">Duration &amp; Study Hours:</strong> <span id="pmModalDuration"></span></div>
-                <div><strong class="text-white">Target Beneficiaries / Eligibility:</strong> <span id="pmModalElig"></span></div>
-                <div><strong class="text-white">Training Mode:</strong> <span id="pmModalModes"></span></div>
-                <div><strong class="text-white">Certification Credential:</strong> <span id="pmModalCertSummary"></span></div>
+              <div class="d-grid gap-2 small" style="color: #414141;">
+                <div><strong style="color: #252525;">Duration &amp; Study Hours:</strong> <span id="pmModalDuration"></span></div>
+                <div><strong style="color: #252525;">Target Beneficiaries / Eligibility:</strong> <span id="pmModalElig"></span></div>
+                <div><strong style="color: #252525;">Training Mode:</strong> <span id="pmModalModes"></span></div>
+                <div><strong style="color: #252525;">Certification Credential:</strong> <span id="pmModalCertSummary"></span></div>
               </div>
             </div>
 
-            <div class="pub-modal-tile p-3" style="border-color: rgba(76, 141, 255, 0.36);">
-              <div class="small fw-bold text-uppercase mb-2" style="color: #A9C8FF; font-size: 0.7rem; letter-spacing: 0.05em;">
+            <div class="pub-modal-tile p-3" style="border-color: #EBD1B0;">
+              <div class="small fw-bold text-uppercase mb-2" style="color: #A85E18; font-size: 0.7rem; letter-spacing: 0.05em;">
                 <i class="bi bi-receipt me-1" aria-hidden="true"></i><?= $isHi ? 'शुल्क एवं छात्रवृत्ति लाभ' : 'Fee, Bundle Savings & Benefits' ?>
               </div>
               <div id="pmBreakdownRows"></div>
@@ -397,22 +397,22 @@ View::partial('public/_page_hero', [
           </div>
 
           <div class="col-lg-7">
-            <h3 id="pmModalTitle" class="h4 fw-bold mb-2" style="color: #FFFFFF; font-family: var(--pub-font-heading);"></h3>
-            <p id="pmModalDesc" class="small mb-3" style="color: #D0D7E4; line-height: 1.65; font-size: 0.88rem;"></p>
+            <h3 id="pmModalTitle" class="h4 fw-bold mb-2" style="color: #252525; font-family: var(--pub-font-heading);"></h3>
+            <p id="pmModalDesc" class="small mb-3" style="color: #414141; line-height: 1.65; font-size: 0.88rem;"></p>
 
             <div class="pub-modal-tile p-3 mb-3">
-              <div class="small fw-bold text-uppercase mb-2" style="color: #F0AD54; font-size: 0.7rem; letter-spacing: 0.05em;">
+              <div class="small fw-bold text-uppercase mb-2" style="color: #A85E18; font-size: 0.7rem; letter-spacing: 0.05em;">
                 <i class="bi bi-bullseye me-1" aria-hidden="true"></i><?= $isHi ? 'उद्देश्य एवं अपेक्षित परिणाम' : 'Objectives, Benefits & Outcomes' ?>
               </div>
-              <ul id="pmOutcomesList" class="small mb-0 ps-3 d-grid gap-1" style="color: #D0D7E4;"></ul>
+              <ul id="pmOutcomesList" class="small mb-0 ps-3 d-grid gap-1" style="color: #414141;"></ul>
             </div>
 
             <div class="pub-modal-tile p-3">
               <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="small fw-bold text-uppercase" style="color: #16C7BD; font-size: 0.7rem; letter-spacing: 0.05em;">
+                <span class="small fw-bold text-uppercase" style="color: #0F6A62; font-size: 0.7rem; letter-spacing: 0.05em;">
                   <i class="bi bi-layers me-1" aria-hidden="true"></i><?= $isHi ? 'शामिल पाठ्यक्रम एवं गतिविधियाँ' : 'Curriculum Modules & Activities' ?>
                 </span>
-                <span id="pmModulesBadge" class="badge rounded-pill" style="background: rgba(255,255,255,0.08); color: #FFFFFF;"></span>
+                <span id="pmModulesBadge" class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"></span>
               </div>
               <div id="pmModulesList" class="d-grid gap-2"></div>
             </div>
@@ -480,7 +480,7 @@ View::partial('public/_page_hero', [
             <div class="small fw-semibold mb-1" style="color: <?= View::e($st['color']) ?>; font-size: 0.7rem; letter-spacing: 0.03em; text-transform: uppercase;">
               <?= View::e($st['pillar']) ?>
             </div>
-            <h3 class="h6 fw-bold mb-1" style="color: #FFFFFF; font-family: var(--pub-font-heading);">
+            <h3 class="h6 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);">
               <?= View::e($isHi ? $hi : $en) ?>
             </h3>
             <p class="small text-muted mb-2" style="font-size: 0.78rem; line-height: 1.45;">
@@ -488,7 +488,7 @@ View::partial('public/_page_hero', [
             </p>
             <?php if (!empty($examples)): ?>
               <div class="small text-muted mb-2" style="font-size: 0.72rem;">
-                <strong style="color: #D0D7E4;"><?= $isHi ? 'प्रमुख विषय:' : 'Key Tracks:' ?></strong>
+                <strong style="color: #414141;"><?= $isHi ? 'प्रमुख विषय:' : 'Key Tracks:' ?></strong>
                 <?= View::e(implode(' • ', $examples)) ?>
               </div>
             <?php endif; ?>
@@ -508,47 +508,47 @@ View::partial('public/_page_hero', [
 <section class="pub-section pub-section-tinted border-bottom" id="sec-course-catalog">
   <div class="container">
     <!-- Compact 4-Stage Learning & Certification Process -->
-    <div class="p-3 rounded border mb-4" style="background: rgba(16, 21, 34, 0.78); border-color: rgba(255,255,255,0.14) !important;">
+    <div class="p-3 rounded border mb-4" style="background: #FFFFFF; border-color: #EAE2D7 !important;">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <span class="pub-kicker"><?= $isHi ? 'शिक्षण एवं प्रमाणन प्रक्रिया' : 'Training Methodology' ?></span>
-          <h3 class="h5 fw-bold mb-0" style="color: #FFFFFF; font-family: var(--pub-font-heading);"><?= $isHi ? 'प्रवेश से प्रमाणपत्र तक 4-चरणीय शिक्षण प्रक्रिया' : '4-Stage Course Learning & Verification Journey' ?></h3>
+          <h3 class="h5 fw-bold mb-0" style="color: #252525; font-family: var(--pub-font-heading);"><?= $isHi ? 'प्रवेश से प्रमाणपत्र तक 4-चरणीय शिक्षण प्रक्रिया' : '4-Stage Course Learning & Verification Journey' ?></h3>
         </div>
-        <span class="small fw-semibold" style="color: #16C7BD;"><?= $isHi ? 'प्रत्येक श्रेणी में सिद्धांत + अभ्यास' : 'Theory, Guided Practicals & Faculty Evaluation' ?></span>
+        <span class="small fw-semibold" style="color: #0F6A62;"><?= $isHi ? 'प्रत्येक श्रेणी में सिद्धांत + अभ्यास' : 'Theory, Guided Practicals & Faculty Evaluation' ?></span>
       </div>
 
       <div class="d-none d-lg-block mb-1" aria-hidden="true">
         <svg viewBox="0 0 1000 30" width="100%" height="30">
           <defs>
             <marker id="crsFlowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#4C8DFF"/>
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#D98A35"/>
             </marker>
           </defs>
-          <circle cx="125" cy="15" r="7" fill="#4C8DFF"/>
-          <line x1="138" y1="15" x2="358" y2="15" stroke="#4C8DFF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
-          <circle cx="375" cy="15" r="7" fill="#A78BFA"/>
-          <line x1="388" y1="15" x2="608" y2="15" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
-          <circle cx="625" cy="15" r="7" fill="#16C7BD"/>
-          <line x1="638" y1="15" x2="858" y2="15" stroke="#16C7BD" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
-          <circle cx="875" cy="15" r="7" fill="#F0AD54"/>
+          <circle cx="125" cy="15" r="7" fill="#D98A35"/>
+          <line x1="138" y1="15" x2="358" y2="15" stroke="#D98A35" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
+          <circle cx="375" cy="15" r="7" fill="#6D4AE3"/>
+          <line x1="388" y1="15" x2="608" y2="15" stroke="#6D4AE3" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
+          <circle cx="625" cy="15" r="7" fill="#0D9488"/>
+          <line x1="638" y1="15" x2="858" y2="15" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#crsFlowArrow)"/>
+          <circle cx="875" cy="15" r="7" fill="#2563EB"/>
         </svg>
       </div>
 
       <div class="row g-2 align-items-stretch">
         <?php
         $journeySteps = [
-            ['num' => '01', 'color' => '#4C8DFF', 'icon' => 'bi-book-half',       'title' => $isHi ? 'मूलभूत सिद्धांत' : 'Core Fundamentals',     'desc' => $isHi ? 'योग्यता के अनुरूप बुनियादी अवधारणाओं और विषय ज्ञान का अध्ययन।' : 'Structured conceptual study aligned with verified course eligibility.'],
-            ['num' => '02', 'color' => '#A78BFA', 'icon' => 'bi-laptop',          'title' => $isHi ? 'व्यावहारिक अभ्यास' : 'Guided Practicals',     'desc' => $isHi ? 'हाइब्रिड एवं कक्षा मोड में संकाय मार्गदर्शन के साथ कौशल अभ्यास।' : 'Applied lab, design, coding, or workshop exercises led by assigned faculty.'],
-            ['num' => '03', 'color' => '#16C7BD', 'icon' => 'bi-clipboard2-check','title' => $isHi ? 'मूल्यांकन एवं उपस्थिति' : 'Assessment & Review',  'desc' => $isHi ? 'असाइनमेंट, उपस्थिति और संकाय द्वारा प्रदर्शन मूल्यांकन।' : 'Faculty attendance tracking and formal academic assessment evaluation.'],
-            ['num' => '04', 'color' => '#F0AD54', 'icon' => 'bi-patch-check',     'title' => $isHi ? 'क्यूआर प्रमाणपत्र' : 'YSERF QR Credential',   'desc' => $isHi ? 'सत्यापन योग्य आधिकारिक पूर्णता प्रमाणपत्र और अभिलेख प्रकाशन।' : 'Official YSERF QR Certificate recorded in the public verification registry.'],
+            ['num' => '01', 'color' => '#D98A35', 'icon' => 'bi-book-half',       'title' => $isHi ? 'मूलभूत सिद्धांत' : 'Core Fundamentals',     'desc' => $isHi ? 'योग्यता के अनुरूप बुनियादी अवधारणाओं और विषय ज्ञान का अध्ययन।' : 'Structured conceptual study aligned with verified course eligibility.'],
+            ['num' => '02', 'color' => '#6D4AE3', 'icon' => 'bi-laptop',          'title' => $isHi ? 'व्यावहारिक अभ्यास' : 'Guided Practicals',     'desc' => $isHi ? 'हाइब्रिड एवं कक्षा मोड में संकाय मार्गदर्शन के साथ कौशल अभ्यास।' : 'Applied lab, design, coding, or workshop exercises led by assigned faculty.'],
+            ['num' => '03', 'color' => '#0D9488', 'icon' => 'bi-clipboard2-check','title' => $isHi ? 'मूल्यांकन एवं उपस्थिति' : 'Assessment & Review',  'desc' => $isHi ? 'असाइनमेंट, उपस्थिति और संकाय द्वारा प्रदर्शन मूल्यांकन।' : 'Faculty attendance tracking and formal academic assessment evaluation.'],
+            ['num' => '04', 'color' => '#2563EB', 'icon' => 'bi-patch-check',     'title' => $isHi ? 'क्यूआर प्रमाणपत्र' : 'YSERF QR Credential',   'desc' => $isHi ? 'सत्यापन योग्य आधिकारिक पूर्णता प्रमाणपत्र और अभिलेख प्रकाशन।' : 'Official YSERF QR Certificate recorded in the public verification registry.'],
         ];
         foreach ($journeySteps as $js): ?>
           <div class="col-sm-6 col-lg-3">
             <div class="pub-process-card" style="border-top-color: <?= $js['color'] ?>;">
               <div class="d-flex align-items-center justify-content-between mb-1">
                 <div class="d-flex align-items-center gap-2">
-                  <span class="pub-step-pill" style="background: <?= $js['color'] ?>; color: #080D19;"><?= $js['num'] ?></span>
-                  <h4 class="h6 fw-bold mb-0" style="color: #FFFFFF; font-family: var(--pub-font-heading); font-size: 0.9rem;"><?= View::e($js['title']) ?></h4>
+                  <span class="pub-step-pill" style="background: <?= $js['color'] ?>; color: #FFFFFF;"><?= $js['num'] ?></span>
+                  <h4 class="h6 fw-bold mb-0" style="color: #252525; font-family: var(--pub-font-heading); font-size: 0.9rem;"><?= View::e($js['title']) ?></h4>
                 </div>
                 <i class="bi <?= $js['icon'] ?>" style="color: <?= $js['color'] ?>;" aria-hidden="true"></i>
               </div>
@@ -565,7 +565,7 @@ View::partial('public/_page_hero', [
         <span class="pub-kicker"><?= $isHi ? 'पूर्ण पाठ्यक्रम सूची' : 'Related Courses & Certifications' ?></span>
         <h2 class="pub-h2 mb-0"><?= $isHi ? 'सभी ' . count($courses) . ' पाठ्यक्रम एवं प्रशिक्षण कार्यक्रम' : 'Browse All ' . count($courses) . ' Individually Priced Courses' ?></h2>
       </div>
-      <div class="small fw-semibold" style="color: #A9C8FF;">
+      <div class="small fw-semibold" style="color: #A85E18;">
         <?= $isHi ? 'दिखाए गए पाठ्यक्रम:' : 'Showing' ?> <span id="courseVisibleCount"><?= count($courses) ?></span> <?= $isHi ? 'कुल ' . count($courses) . ' में से' : 'of ' . count($courses) . ' courses' ?>
       </div>
     </div>
@@ -583,15 +583,15 @@ View::partial('public/_page_hero', [
       </div>
       <div class="col-lg-4">
         <div class="input-group">
-          <span class="input-group-text border-end-0" style="background: #1B2435; border-color: var(--pub-border);"><i class="bi bi-search" style="color: #16C7BD;"></i></span>
-          <input type="search" id="courseSearchInput" class="form-control border-start-0" style="border-color: var(--pub-border);" placeholder="<?= $isHi ? 'Python, Tally, SPSS, सिलाई खोजें...' : 'Search Python, Tally, SPSS, Tailoring...' ?>" aria-label="Search courses">
+          <span class="input-group-text border-end-0" style="background: #FFFFFF; border-color: #DCD4C8;"><i class="bi bi-search" style="color: #A85E18;"></i></span>
+          <input type="search" id="courseSearchInput" class="form-control border-start-0" style="border-color: #DCD4C8;" placeholder="<?= $isHi ? 'Python, Tally, SPSS, सिलाई खोजें...' : 'Search Python, Tally, SPSS, Tailoring...' ?>" aria-label="Search courses">
         </div>
       </div>
     </div>
 
     <!-- Skill Level & Free Course Filter Bar -->
     <div class="d-flex flex-wrap align-items-center gap-2 mb-4 pb-2 border-bottom">
-      <span class="small fw-bold text-uppercase" style="color: #A9C8FF; font-size: 0.72rem; letter-spacing: 0.05em;">
+      <span class="small fw-bold text-uppercase" style="color: #A85E18; font-size: 0.72rem; letter-spacing: 0.05em;">
         <?= $isHi ? 'स्तर / शुल्क:' : 'Filter by Level:' ?>
       </span>
       <button type="button" class="btn btn-sm btn-primary course-lvl-btn active" data-lvl="ALL"><?= $isHi ? 'सभी स्तर' : 'All Levels' ?></button>
@@ -654,11 +654,11 @@ View::partial('public/_page_hero', [
                 <span class="pub-level-pill is-<?= View::e($lvlSlug) ?>"><?= View::e($pr['skill_level']) ?></span>
               </div>
 
-              <h3 class="h6 fw-bold mb-1" style="color: #FFFFFF; font-family: var(--pub-font-heading);">
+              <h3 class="h6 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);">
                 <?= View::e($course['title_en']) ?>
               </h3>
 
-              <p class="small mb-2" style="color: #D0D7E4; font-size: 0.78rem; line-height: 1.45;">
+              <p class="small mb-2" style="color: #414141; font-size: 0.78rem; line-height: 1.45;">
                 <?= View::e($overviewText) ?>
               </p>
 
@@ -672,7 +672,7 @@ View::partial('public/_page_hero', [
                   <span><strong><?= $isHi ? 'पात्रता:' : 'Eligibility:' ?></strong> <?= View::e($course['eligibility']) ?></span>
                 </div>
                 <div class="pub-course-meta-row">
-                  <i class="bi bi-patch-check" style="color: #34D399;" aria-hidden="true"></i>
+                  <i class="bi bi-patch-check" style="color: #0F6A62;" aria-hidden="true"></i>
                   <span><strong><?= $isHi ? 'प्रमाणन:' : 'Certification:' ?></strong> <?= View::e($cert) ?></span>
                 </div>
               </div>
@@ -687,7 +687,7 @@ View::partial('public/_page_hero', [
                       <div class="mt-1"><span class="pub-price-free"><i class="bi bi-gift-fill" aria-hidden="true"></i>FREE</span></div>
                     <?php else: ?>
                       <div class="d-flex align-items-baseline gap-2 flex-wrap">
-                        <span class="fw-bolder fs-6 lh-1" style="color: #FFFFFF;"><?= View::e($pr['display_price']) ?></span>
+                        <span class="fw-bolder fs-6 lh-1" style="color: #252525;"><?= View::e($pr['display_price']) ?></span>
                         <?php if ($pr['discount_pct'] > 0): ?>
                           <span class="pub-price-old"><?= View::e($pr['display_original']) ?></span>
                           <span class="pub-price-disc-pill"><?= (int) $pr['discount_pct'] ?>% OFF</span>
@@ -703,7 +703,7 @@ View::partial('public/_page_hero', [
                     </span>
                     <?php if ($pr['certification_mode'] === 'paid_optional' && $pr['cert_total_fee'] > 0): ?>
                       <div class="small text-muted mt-1" style="font-size: 0.69rem;">
-                        <?= $isHi ? 'पैकेज:' : 'With Cert Pkg:' ?> <strong style="color:#FFFFFF;"><?= View::e($pr['display_package']) ?></strong>
+                        <?= $isHi ? 'पैकेज:' : 'With Cert Pkg:' ?> <strong style="color:#252525;"><?= View::e($pr['display_package']) ?></strong>
                       </div>
                     <?php endif; ?>
                   </div>
@@ -749,8 +749,8 @@ View::partial('public/_page_hero', [
     </div>
 
     <div id="courseNoResults" class="text-center p-5 rounded border bg-light mt-3 d-none">
-      <i class="bi bi-search fs-2 mb-2 d-block" style="color: #4C8DFF;" aria-hidden="true"></i>
-      <div class="fw-bold mb-1" style="color: #FFFFFF;"><?= $isHi ? 'कोई मेल खाता पाठ्यक्रम नहीं मिला' : 'No Matching Courses Found' ?></div>
+      <i class="bi bi-search fs-2 mb-2 d-block" style="color: #A85E18;" aria-hidden="true"></i>
+      <div class="fw-bold mb-1" style="color: #252525;"><?= $isHi ? 'कोई मेल खाता पाठ्यक्रम नहीं मिला' : 'No Matching Courses Found' ?></div>
       <div class="small text-muted"><?= $isHi ? 'कृपया अन्य खोज शब्द आज़माएँ या सभी श्रेणियाँ चुनें।' : 'Try clearing the search query or selecting "All" categories above.' ?></div>
     </div>
   </div>
@@ -760,18 +760,18 @@ View::partial('public/_page_hero', [
 <div class="modal fade pub-modal-glass" id="courseDetailModal" tabindex="-1" aria-labelledby="cdModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
     <div class="modal-content">
-      <div class="modal-header border-bottom" style="background: #1B2435;">
+      <div class="modal-header border-bottom">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <span id="cdModalCat" class="badge rounded-pill"></span>
           <span id="cdModalCode" class="badge bg-secondary font-monospace"></span>
           <span id="cdModalLevel" class="pub-level-pill"></span>
         </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-4">
         <div class="row g-4 align-items-start">
           <div class="col-md-5">
-            <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 10; background: #1B2435;">
+            <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 10; background: #FAFAF8;">
               <img id="cdModalImg" src="" alt="Course Preview" class="w-100 h-100" style="object-fit: cover;">
             </div>
             <div class="d-grid gap-2 small">
@@ -782,12 +782,12 @@ View::partial('public/_page_hero', [
           </div>
 
           <div class="col-md-7">
-            <h3 id="cdModalTitle" class="h4 fw-bold mb-2" style="color: #FFFFFF; font-family: var(--pub-font-heading);"></h3>
-            <p id="cdModalOverview" class="small mb-2" style="color: #D0D7E4; line-height: 1.6;"></p>
+            <h3 id="cdModalTitle" class="h4 fw-bold mb-2" style="color: #252525; font-family: var(--pub-font-heading);"></h3>
+            <p id="cdModalOverview" class="small mb-2" style="color: #414141; line-height: 1.6;"></p>
             <p id="cdModalNotes" class="small text-muted mb-3"></p>
 
-            <div class="rounded border p-3 mb-3" style="background: #1B2435; border-color: rgba(76, 141, 255, 0.32) !important;">
-              <div class="small fw-bold text-uppercase mb-2" style="color: #16C7BD; letter-spacing: 0.05em;">
+            <div class="rounded border p-3 mb-3" style="background: #FAFAF8; border-color: #EBD1B0 !important;">
+              <div class="small fw-bold text-uppercase mb-2" style="color: #A85E18; letter-spacing: 0.05em;">
                 <i class="bi bi-receipt me-1" aria-hidden="true"></i><?= $isHi ? 'पारदर्शी शुल्क विवरण' : 'Course & Certification Price Breakdown' ?>
               </div>
               <div id="cdBreakdownRows"></div>
@@ -796,7 +796,7 @@ View::partial('public/_page_hero', [
           </div>
         </div>
       </div>
-      <div class="modal-footer border-top d-flex flex-wrap justify-content-between gap-2" style="background: #1B2435;">
+      <div class="modal-footer border-top d-flex flex-wrap justify-content-between gap-2">
         <a href="<?= View::e($app->url('index.php?page=contact' . $langSuffix)) ?>" class="btn-pub-outline btn-sm">
           <i class="bi bi-envelope" aria-hidden="true"></i><span><?= $isHi ? 'प्रवेश पूछताछ' : 'Admissions Help' ?></span>
         </a>
@@ -841,7 +841,7 @@ View::partial('public/_page_hero', [
 
           <form id="publicAdmissionForm" class="row g-3">
             <div class="col-12">
-              <label class="form-label small fw-bold text-uppercase" style="color: #16C7BD; letter-spacing: 0.04em;">1. Enrollment Track Type *</label>
+              <label class="form-label small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;">1. Enrollment Track Type *</label>
               <div class="btn-group w-100" role="group" aria-label="Enrollment Track Type">
                 <input type="radio" class="btn-check" name="enrollMode" id="modeCourseRadio" value="course" <?= $initialMode === 'course' ? 'checked' : '' ?>>
                 <label class="btn btn-outline-primary fw-semibold" for="modeCourseRadio">
@@ -869,7 +869,7 @@ View::partial('public/_page_hero', [
               </select>
 
               <div class="mt-3 p-3 rounded border bg-light" id="admCertOptionWrap">
-                <div class="small fw-bold mb-2" style="color: #FFFFFF;">Certification Package Option</div>
+                <div class="small fw-bold mb-2" style="color: #252525;">Certification Package Option</div>
                 <div class="row g-2">
                   <div class="col-sm-6">
                     <div class="form-check p-2 border rounded bg-white h-100">
@@ -925,7 +925,7 @@ View::partial('public/_page_hero', [
             </div>
 
             <div class="col-12 pt-2 border-top">
-              <div class="small fw-bold text-uppercase" style="color: #16C7BD; letter-spacing: 0.04em;">2. Applicant Particulars</div>
+              <div class="small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;">2. Applicant Particulars</div>
             </div>
 
             <div class="col-md-6">
@@ -981,32 +981,32 @@ View::partial('public/_page_hero', [
       </div>
 
       <div class="col-lg-5 d-grid gap-3">
-        <div class="pub-card p-4" style="border-top: 4px solid var(--pub-blue);" id="admQuoteCard">
+        <div class="pub-card p-4" style="border-top: 4px solid #D98A35;" id="admQuoteCard">
           <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
             <span class="pub-kicker mb-0">Live Checkout Breakdown</span>
-            <span class="badge rounded-pill" style="background: rgba(76, 141, 255, 0.16); color: #A9C8FF; border: 1px solid rgba(76, 141, 255, 0.35);" id="quoteOptionBadge">Course</span>
+            <span class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;" id="quoteOptionBadge">Course</span>
           </div>
-          <h3 class="h5 fw-bold mb-1" style="color: #FFFFFF; font-family: var(--pub-font-heading);" id="quoteItemTitle">Loading fee breakdown...</h3>
+          <h3 class="h5 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);" id="quoteItemTitle">Loading fee breakdown...</h3>
           <div class="small text-muted mb-3" id="quoteItemMeta"></div>
 
           <div id="quoteRowsContainer" class="mb-3"></div>
 
           <div id="quoteIncludedCoursesWrap" class="mb-3 p-2 rounded bg-light border d-none">
-            <div class="small fw-bold mb-1" style="color: #16C7BD;">Courses Included in Program:</div>
+            <div class="small fw-bold mb-1" style="color: #0F6A62;">Courses Included in Program:</div>
             <ul id="quoteIncludedCoursesList" class="list-unstyled small mb-0 d-grid gap-1"></ul>
           </div>
 
-          <div class="p-3 rounded border d-flex justify-content-between align-items-center" style="background: rgba(76, 141, 255, 0.14); border-color: rgba(76, 141, 255, 0.35) !important;">
+          <div class="p-3 rounded border d-flex justify-content-between align-items-center" style="background: #FBF3E9; border-color: #EBD1B0 !important;">
             <div>
-              <div class="small fw-bold text-uppercase" style="color: #A9C8FF; font-size: 0.72rem; letter-spacing: 0.04em;">Total Payable Amount</div>
+              <div class="small fw-bold text-uppercase" style="color: #A85E18; font-size: 0.72rem; letter-spacing: 0.04em;">Total Payable Amount</div>
               <div class="small text-muted" style="font-size: 0.72rem;">Server-verified INR total</div>
             </div>
-            <div class="fs-3 fw-bolder lh-1" style="color: #FFFFFF;" id="quoteFinalAmount">₹0</div>
+            <div class="fs-3 fw-bolder lh-1" style="color: #252525;" id="quoteFinalAmount">₹0</div>
           </div>
         </div>
 
         <div class="pub-card p-3 p-md-4">
-          <h4 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><i class="bi bi-list-check me-2" style="color:var(--pub-blue);"></i>7-Step Academic &amp; Credential Lifecycle</h4>
+          <h4 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><i class="bi bi-list-check me-2" style="color:#D98A35;"></i>7-Step Academic &amp; Credential Lifecycle</h4>
           <ol class="small text-muted d-grid gap-1 ps-3 mb-0">
             <li><strong>Application &amp; Locked Fee:</strong> Fee &amp; scholarship snapshot saved immutably.</li>
             <li><strong>Coordinator Verification:</strong> Admission Coordinator verifies eligibility and records.</li>
@@ -1018,10 +1018,10 @@ View::partial('public/_page_hero', [
           </ol>
         </div>
 
-        <div class="pub-card p-3 p-md-4 text-white" style="background:linear-gradient(135deg, #101522 0%, #1B2435 100%); border-top: 3px solid var(--pub-teal);">
-          <h4 class="h6 fw-bold mb-1" style="color:var(--pub-teal-light);">Already Enrolled?</h4>
-          <p class="small text-light opacity-75 mb-3">Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.</p>
-          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-gold btn-sm">Open Student Portal Login</a>
+        <div class="pub-card p-3 p-md-4" style="background: #FBF3E9; border-color: #EBD1B0; border-top: 3px solid #D98A35;">
+          <h4 class="h6 fw-bold mb-1" style="color:#A85E18;">Already Enrolled?</h4>
+          <p class="small text-muted mb-3">Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.</p>
+          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-navy btn-sm">Open Student Portal Login</a>
         </div>
       </div>
     </div>
@@ -1037,7 +1037,7 @@ View::partial('public/_page_hero', [
         <h2 class="pub-h2 mb-1"><?= $isHi ? 'एफडीपी, कार्यशालाएँ, संगोष्ठी एवं सम्मेलन' : 'FDPs, Workshops, Seminars & Conferences' ?></h2>
         <p class="small text-muted mb-0">Register online for upcoming faculty development programs, symposia, and skill workshops.</p>
       </div>
-      <span class="small fw-semibold" style="color: #16C7BD;"><?= count($events) ?> <?= $isHi ? 'सक्रिय कार्यक्रम' : 'Scheduled Events' ?></span>
+      <span class="small fw-semibold" style="color: #0F6A62;"><?= count($events) ?> <?= $isHi ? 'सक्रिय कार्यक्रम' : 'Scheduled Events' ?></span>
     </div>
 
     <div class="row g-4 align-items-start">
@@ -1050,7 +1050,7 @@ View::partial('public/_page_hero', [
               </div>
               <div class="col-md-7 p-3 p-md-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge text-uppercase" style="background: rgba(76, 141, 255, 0.16); color: #A9C8FF; border: 1px solid rgba(76, 141, 255, 0.35);"><?= View::e($evt['event_type']) ?></span>
+                  <span class="badge text-uppercase" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"><?= View::e($evt['event_type']) ?></span>
                   <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> seats left</span>
                 </div>
                 <h3 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h3>
@@ -1163,8 +1163,8 @@ View::partial('public/_page_hero', [
             <?php foreach ($awardees as $awd): ?>
               <div class="p-3 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
-                  <span class="badge mb-1" style="background: rgba(76, 141, 255, 0.16); color: #A9C8FF; border: 1px solid rgba(76, 141, 255, 0.35);"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
-                  <div class="fw-bold text-white"><?= View::e($awd['nominee_name']) ?></div>
+                  <span class="badge mb-1" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"><?= View::e(Translator::bi($awd['category_en'], $awd['category_hi'])) ?></span>
+                  <div class="fw-bold" style="color: #252525;"><?= View::e($awd['nominee_name']) ?></div>
                   <div class="small text-muted"><?= View::e($awd['citation']) ?></div>
                 </div>
                 <?php if (!empty($awd['certificate_serial'])): ?>
@@ -1401,7 +1401,7 @@ View::partial('public/_page_hero', [
         }
         addModalRow(bd, 'Program Tuition', pr.is_free ? 'FREE' : formatInr(pr.program_tuition));
         addModalRow(bd, 'Certification Package', pr.cert_included ? 'Included (₹0 extra)' : formatInr(pr.cert_fee), false, pr.cert_included ? 'text-success' : '');
-        addModalRow(bd, 'Total Payable Program Fee', pr.is_free ? 'FREE' : formatInr(pr.final_price), true, 'text-white');
+        addModalRow(bd, 'Total Payable Program Fee', pr.is_free ? 'FREE' : formatInr(pr.final_price), true, 'text-dark');
       }
 
       const pmPromo = document.getElementById('pmEligiblePromos');
@@ -1425,18 +1425,19 @@ View::partial('public/_page_hero', [
         (payload.included_courses || []).forEach((m, idx) => {
           const item = document.createElement('div');
           item.className = 'p-2 rounded border';
-          item.style.background = 'rgba(255,255,255,0.04)';
-          item.style.borderColor = 'rgba(255,255,255,0.12)';
+          item.style.background = '#FFFFFF';
+          item.style.borderColor = '#EAE2D7';
 
           const top = document.createElement('div');
           top.className = 'd-flex justify-content-between align-items-start gap-2 mb-1';
           const titleWrap = document.createElement('div');
-          titleWrap.className = 'fw-bold text-white small';
+          titleWrap.className = 'fw-bold small';
+          titleWrap.style.color = '#252525';
           titleWrap.textContent = `${idx + 1}. ${m.code} — ${m.title_en}`;
           const feeTag = document.createElement('span');
           feeTag.className = 'badge rounded-pill flex-shrink-0';
-          feeTag.style.background = m.is_free ? 'rgba(52,211,153,0.18)' : 'rgba(76,141,255,0.18)';
-          feeTag.style.color = m.is_free ? '#34D399' : '#A9C8FF';
+          feeTag.style.background = m.is_free ? '#EAF3E8' : '#FBF3E9';
+          feeTag.style.color = m.is_free ? '#1F5B27' : '#A85E18';
           feeTag.textContent = m.is_free ? 'FREE' : formatInr(m.course_fee);
           top.append(titleWrap, feeTag);
 
@@ -1449,7 +1450,7 @@ View::partial('public/_page_hero', [
           if (m.description_en) {
             const desc = document.createElement('div');
             desc.className = 'small mt-1';
-            desc.style.color = '#D0D7E4';
+            desc.style.color = '#414141';
             desc.style.fontSize = '0.75rem';
             desc.textContent = m.description_en;
             item.appendChild(desc);
@@ -1540,7 +1541,7 @@ View::partial('public/_page_hero', [
             if (pr.cert_issuance_fee > 0) addModalRow(bdBox, 'Certificate Issuance & Verification', formatInr(pr.cert_issuance_fee));
             if (pr.practical_assessment_fee > 0) addModalRow(bdBox, 'Practical Assessment Fee', formatInr(pr.practical_assessment_fee));
             if (pr.package_savings > 0) addModalRow(bdBox, `Package Bundle Savings (${pr.package_discount_pct}%)`, '-' + formatInr(pr.package_savings), false, 'text-success fw-semibold');
-            addModalRow(bdBox, 'Course + Certification Package', formatInr(pr.package_total_fee), true, 'text-white');
+            addModalRow(bdBox, 'Course + Certification Package', formatInr(pr.package_total_fee), true, 'text-dark');
           }
         }
 

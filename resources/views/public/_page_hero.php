@@ -28,12 +28,12 @@ $bgPos = $bgPos ?? 'center 40%';
     <div class="pub-page-hero-inner">
       <?php if ($sectionLabel !== '' || $eyebrow !== ''): ?>
         <div class="pub-page-hero-pill mb-2">
-          <i class="bi bi-layers-half" style="color: var(--pub-blue);" aria-hidden="true"></i>
+          <i class="bi bi-layers-half" style="color: #D98A35;" aria-hidden="true"></i>
           <span><?= View::e($sectionLabel !== '' ? $sectionLabel : $eyebrow) ?></span>
         </div>
       <?php endif; ?>
       <div class="pub-accent-bar mb-2" aria-hidden="true"></div>
-      <h1 class="pub-h2 mb-2" style="font-size: clamp(1.7rem, 2.7vw, 2.38rem);"><?= View::e($title) ?></h1>
+      <h1 class="pub-h2 mb-2" style="font-size: clamp(1.7rem, 2.7vw, 2.38rem); color: #252525;"><?= View::e($title) ?></h1>
       <?php if ($subtitle !== ''): ?>
         <p class="pub-page-hero-sub mb-0"><?= View::e($subtitle) ?></p>
       <?php endif; ?>

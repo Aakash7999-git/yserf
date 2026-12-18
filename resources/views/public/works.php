@@ -15,10 +15,10 @@ $research = $research ?? [];
 
 // Compute exact cluster breakdown from DB departments
 $clusterPalette = [
-    'Education & Tech' => ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)', 'icon' => 'bi-laptop'],
-    'Social & Health'  => ['color' => '#16C7BD', 'bg' => 'rgba(22, 199, 189, 0.16)', 'icon' => 'bi-heart-pulse'],
-    'Rural & Green'    => ['color' => '#F0AD54', 'bg' => 'rgba(240, 173, 84, 0.16)', 'icon' => 'bi-tree'],
-    'Youth & Awards'   => ['color' => '#A78BFA', 'bg' => 'rgba(167, 139, 250, 0.16)', 'icon' => 'bi-award'],
+    'Education & Tech' => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-laptop'],
+    'Social & Health'  => ['color' => '#0A5E56', 'bg' => '#E5F3F0', 'icon' => 'bi-heart-pulse'],
+    'Rural & Green'    => ['color' => '#1F5B27', 'bg' => '#EAF3E8', 'icon' => 'bi-tree'],
+    'Youth & Awards'   => ['color' => '#8A450B', 'bg' => '#FBF3E9', 'icon' => 'bi-award'],
 ];
 $clusterCounts = [];
 foreach ($departments as $d) {
@@ -28,11 +28,11 @@ foreach ($departments as $d) {
 $totalDepts = max(1, count($departments));
 
 $pillarColors = [
-    'media'       => '#4C8DFF',
-    'chapter54'   => '#A78BFA',
-    'agriculture' => '#16C7BD',
-    'honours'     => '#F0AD54',
-    'culture'     => '#7457E8',
+    'media'       => '#2563EB',
+    'chapter54'   => '#6D4AE3',
+    'agriculture' => '#2E7D32',
+    'honours'     => '#A85E18',
+    'culture'     => '#0B7A70',
 ];
 $totalWings = 0;
 foreach ($institutions as $inst) {
@@ -84,9 +84,9 @@ View::partial('public/_page_hero', [
         $dashOffset = 0.0;
         ?>
         <svg width="72" height="72" viewBox="0 0 100 100" class="flex-shrink-0" role="img" aria-label="Department Distribution Donut Chart">
-          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#ECE6DC" stroke-width="14"/>
           <?php foreach ($clusterCounts as $cg => $cnt):
-            $meta = $clusterPalette[$cg] ?? ['color' => '#4C8DFF'];
+            $meta = $clusterPalette[$cg] ?? ['color' => '#D98A35'];
             $segLen = ($cnt / $totalDepts) * $circumference;
           ?>
             <circle cx="50" cy="50" r="40" fill="none"
@@ -97,7 +97,7 @@ View::partial('public/_page_hero', [
                     transform="rotate(-90 50 50)"/>
             <?php $dashOffset += $segLen; ?>
           <?php endforeach; ?>
-          <text x="50" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFFFF"><?= count($departments) ?></text>
+          <text x="50" y="54" text-anchor="middle" font-size="22" font-weight="800" fill="#252525"><?= count($departments) ?></text>
         </svg>
         <div class="flex-grow-1 min-w-0">
           <div class="small fw-semibold mb-1" style="color: var(--pub-navy);"><?= $isHi ? 'विभागीय क्लस्टर वितरण' : 'Department Cluster Breakdown' ?></div>
@@ -191,7 +191,7 @@ View::partial('public/_page_hero', [
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0 small">
-          <thead style="background: #202B40; color: #FFFFFF;">
+          <thead style="background: #FBF3E9; color: #252525; border-bottom: 2px solid #EBD1B0;">
             <tr><th>#</th><th>Code</th><th>Department (विभाग)</th><th>Website Section</th><th>Cluster</th></tr>
           </thead>
           <tbody>
@@ -258,8 +258,8 @@ View::partial('public/_page_hero', [
           <div class="row g-2">
             <?php foreach ($items as $idx => $wingName): ?>
               <div class="col-sm-6 col-md-4 col-lg-3">
-                <div class="p-2 rounded bg-light border small fw-semibold text-white d-flex align-items-center gap-2 h-100">
-                  <span class="badge flex-shrink-0" style="background: <?= View::e($pCol) ?>; color: #080D19; font-weight: 800;"><?= $idx + 1 ?></span>
+                <div class="p-2 rounded bg-light border small fw-semibold d-flex align-items-center gap-2 h-100" style="color: #252525;">
+                  <span class="badge flex-shrink-0" style="background: <?= View::e($pCol) ?>; color: #FFFFFF; font-weight: 800;"><?= $idx + 1 ?></span>
                   <span><?= View::e($wingName) ?></span>
                 </div>
               </div>

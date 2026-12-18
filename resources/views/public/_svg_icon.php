@@ -1,24 +1,25 @@
 <?php
 /**
  * Reusable Dual-Tone Institutional SVG Icon Partial
- * Renders sharp, coordinated multi-colour SVG badges aligned to YSERF White + Navy identity.
+ * Renders sharp, colorful SVG icon badges tailored for YSERF White + Bhagwa Light Theme.
  * @var string $name  Icon key (education, youth, research, welfare, awareness, skill, compass, target, shield, verify)
- * @var string $tone  Color family (blue, green, cyan, indigo, amber, navy)
+ * @var string $tone  Color family (blue, green, cyan, indigo, amber, saffron, navy)
  */
 $name = $name ?? 'education';
-$tone = $tone ?? 'blue';
+$tone = $tone ?? 'saffron';
 
 $tones = [
-    'blue'   => ['bg' => 'rgba(76, 141, 255, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#4C8DFF', 'soft' => 'rgba(76, 141, 255, 0.42)'],
-    'green'  => ['bg' => 'rgba(22, 199, 189, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#16C7BD', 'soft' => 'rgba(22, 199, 189, 0.42)'],
-    'cyan'   => ['bg' => 'rgba(22, 199, 189, 0.16)', 'primary' => '#FFFFFF', 'accent' => '#38BDF8', 'soft' => 'rgba(56, 189, 248, 0.38)'],
-    'indigo' => ['bg' => 'rgba(116, 87, 232, 0.22)', 'primary' => '#FFFFFF', 'accent' => '#A78BFA', 'soft' => 'rgba(167, 139, 250, 0.42)'],
-    'amber'  => ['bg' => 'rgba(240, 173, 84, 0.18)', 'primary' => '#FFFFFF', 'accent' => '#F0AD54', 'soft' => 'rgba(240, 173, 84, 0.42)'],
-    'navy'   => ['bg' => 'rgba(76, 141, 255, 0.16)', 'primary' => '#FFFFFF', 'accent' => '#7457E8', 'soft' => 'rgba(116, 87, 232, 0.38)'],
+    'saffron' => ['bg' => '#FBF3E9', 'border' => '#EBD1B0', 'primary' => '#252525', 'accent' => '#D98A35', 'soft' => 'rgba(217, 138, 53, 0.22)'],
+    'amber'   => ['bg' => '#FFF8ED', 'border' => '#EFD2A8', 'primary' => '#252525', 'accent' => '#C27320', 'soft' => 'rgba(217, 138, 53, 0.22)'],
+    'blue'    => ['bg' => '#EAF3FC', 'border' => '#C5DCF5', 'primary' => '#1E3A5F', 'accent' => '#2563EB', 'soft' => 'rgba(37, 99, 235, 0.16)'],
+    'green'   => ['bg' => '#EAF3E8', 'border' => '#C2DEC0', 'primary' => '#1F3A26', 'accent' => '#2E7D32', 'soft' => 'rgba(46, 125, 50, 0.18)'],
+    'cyan'    => ['bg' => '#E5F3F0', 'border' => '#B8E0D8', 'primary' => '#163D39', 'accent' => '#0D9488', 'soft' => 'rgba(13, 148, 136, 0.18)'],
+    'indigo'  => ['bg' => '#F0ECFA', 'border' => '#D4C8F2', 'primary' => '#2F2452', 'accent' => '#6D4AE3', 'soft' => 'rgba(109, 74, 227, 0.18)'],
+    'navy'    => ['bg' => '#FBF3E9', 'border' => '#EBD1B0', 'primary' => '#252525', 'accent' => '#A85E18', 'soft' => 'rgba(168, 94, 24, 0.18)'],
 ];
-$p = $tones[$tone] ?? $tones['blue'];
+$p = $tones[$tone] ?? $tones['saffron'];
 ?>
-<span class="pub-svg-badge" style="background: <?= $p['bg'] ?>;" aria-hidden="true">
+<span class="pub-svg-badge" style="background: <?= $p['bg'] ?>; border-color: <?= $p['border'] ?>;" aria-hidden="true">
   <?php if ($name === 'education'): ?>
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
       <path d="M12 3L2 8.2L12 13.4L22 8.2L12 3Z" fill="<?= $p['soft'] ?>" stroke="<?= $p['primary'] ?>" stroke-width="1.7" stroke-linejoin="round"/>

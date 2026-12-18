@@ -50,7 +50,7 @@ $programPages = ['programs'];
 $impactPages = ['impact'];
 ?>
 <!doctype html>
-<html lang="<?= View::e($lang) ?>" data-bs-theme="dark">
+<html lang="<?= View::e($lang) ?>" data-bs-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,7 +69,7 @@ $impactPages = ['impact'];
   <meta property="og:image" content="<?= View::e($app->url($ogImage ?? $logoPath)) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="<?= View::e($app->asset('css/public/tokens-base.css')) ?>" rel="stylesheet">
@@ -187,7 +187,7 @@ $impactPages = ['impact'];
       <div class="d-flex align-items-center gap-2 min-w-0" id="pubMobileMenuLabel">
         <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandName) ?>" class="pub-brand-crest" style="width:38px;height:38px;">
         <div class="min-w-0">
-          <div class="fw-bold text-white lh-1"><?= View::e($brandName) ?></div>
+          <div class="fw-bold text-dark lh-1"><?= View::e($brandName) ?></div>
           <small class="text-muted d-block text-truncate"><?= View::e($brandSubtitle) ?></small>
         </div>
       </div>
@@ -261,16 +261,16 @@ $impactPages = ['impact'];
   <!-- Structured 4-Column Institutional Footer -->
   <footer class="pub-footer pt-4 pb-3 mt-auto no-print">
     <div class="container">
-      <div class="row g-4 pb-3 border-bottom border-white border-opacity-10">
+      <div class="row g-4 pb-3 border-bottom">
         <div class="col-lg-4">
           <div class="d-flex align-items-center gap-3 mb-3">
             <img src="<?= View::e($app->url($logoPath)) ?>" alt="<?= View::e($brandName) ?> Logo" class="pub-brand-crest">
             <div>
-              <div class="fw-bold text-white fs-5 lh-1 mb-1"><?= View::e($brandName) ?></div>
-              <small class="text-light opacity-75 d-block" style="font-size: 0.78rem; line-height: 1.3;"><?= View::e($brandSubtitle) ?></small>
+              <div class="fw-bold fs-5 lh-1 mb-1" style="color: #252525;"><?= View::e($brandName) ?></div>
+              <small class="text-muted d-block" style="font-size: 0.78rem; line-height: 1.3;"><?= View::e($brandSubtitle) ?></small>
             </div>
           </div>
-          <p class="small text-light opacity-75 mb-3" style="max-width: 340px;">
+          <p class="small text-muted mb-3" style="max-width: 340px;">
             <?= View::e($footerAbout) ?>
           </p>
           <div class="d-flex gap-2">
@@ -307,7 +307,7 @@ $impactPages = ['impact'];
           <ul class="list-unstyled small d-grid gap-2">
             <li><a href="mailto:<?= View::e($contactEmail) ?>"><i class="bi bi-envelope me-1"></i><?= View::e($contactEmail) ?></a></li>
             <li><a href="tel:<?= View::e(preg_replace('/\s+/', '', $contactPhone)) ?>"><i class="bi bi-telephone me-1"></i><?= View::e($contactPhone) ?></a></li>
-            <li class="text-light opacity-75"><i class="bi bi-geo-alt me-1"></i><?= View::e($regOffice) ?></li>
+            <li class="text-muted"><i class="bi bi-geo-alt me-1" style="color: #A85E18;"></i><?= View::e($regOffice) ?></li>
             <li class="pt-1"><a href="<?= View::e($app->url('index.php?page=impact' . $langSuffix . '#sec-donate')) ?>" class="pub-footer-accent fw-semibold"><?= $isHi ? 'सहयोग / दान करें' : 'Support / Donate Now' ?></a></li>
             <li><a href="<?= View::e($app->url($currentUser ? 'portal.php' : 'login.php')) ?>"><?= $isHi ? 'पोर्टल लॉगिन' : 'Portal Login' ?></a></li>
           </ul>

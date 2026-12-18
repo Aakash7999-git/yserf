@@ -140,26 +140,26 @@ foreach ($galleryPosts as $gp) {
       </div>
 
       <div class="col-lg-4 hero-fade-3">
-        <div class="pub-card p-3 p-md-4" style="background: rgba(12, 18, 32, 0.86); border-color: rgba(22, 199, 189, 0.35);">
-          <div class="small fw-bold text-uppercase mb-2" style="color: #16C7BD; font-size: 0.7rem; letter-spacing: 0.05em;">
+        <div class="pub-card p-3 p-md-4" style="background: rgba(255, 255, 255, 0.96); border: 1px solid #EBD1B0;">
+          <div class="small fw-bold text-uppercase mb-2" style="color: #A85E18; font-size: 0.7rem; letter-spacing: 0.05em;">
             <?= $isHi ? 'सत्यापित प्रभाव सारांश' : 'Verified Platform Snapshot' ?>
           </div>
           <div class="d-grid gap-2 small">
-            <div class="d-flex justify-content-between align-items-center py-1 border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
+            <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
               <span class="text-muted"><?= $isHi ? 'कुल लाभान्वित नागरिक' : 'NGO Beneficiaries Reached' ?></span>
-              <strong class="text-white fs-6"><?= number_format($totalReached) ?>+</strong>
+              <strong class="fs-6" style="color: #252525;"><?= number_format($totalReached) ?>+</strong>
             </div>
-            <div class="d-flex justify-content-between align-items-center py-1 border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
+            <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
               <span class="text-muted"><?= $isHi ? 'सक्रिय सामाजिक प्रकल्प' : 'Active Grassroots Projects' ?></span>
-              <strong class="text-white"><?= count($ngoProjects) ?> <?= $isHi ? 'सक्रिय' : 'Active' ?></strong>
+              <strong style="color: #252525;"><?= count($ngoProjects) ?> <?= $isHi ? 'सक्रिय' : 'Active' ?></strong>
             </div>
-            <div class="d-flex justify-content-between align-items-center py-1 border-bottom" style="border-color: rgba(255,255,255,0.12) !important;">
+            <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
               <span class="text-muted"><?= $isHi ? 'सत्यापित योगदान राशि' : 'Verified Contributions' ?></span>
-              <strong style="color: #16C7BD;">₹<?= number_format((float) ($stats['donations'] ?? $totalCampaignRaised)) ?></strong>
+              <strong style="color: #0F6A62;">₹<?= number_format((float) ($stats['donations'] ?? $totalCampaignRaised)) ?></strong>
             </div>
             <div class="d-flex justify-content-between align-items-center py-1">
               <span class="text-muted"><?= $isHi ? 'जारी क्यूआर प्रमाणपत्र/रसीद' : 'Public QR Registry Records' ?></span>
-              <strong class="text-white"><?= (int) ($stats['documents'] ?? count($recentDocs)) ?> <?= $isHi ? 'अभिलेख' : 'Issued' ?></strong>
+              <strong style="color: #252525;"><?= (int) ($stats['documents'] ?? count($recentDocs)) ?> <?= $isHi ? 'अभिलेख' : 'Issued' ?></strong>
             </div>
           </div>
         </div>
@@ -220,26 +220,26 @@ foreach ($galleryPosts as $gp) {
     <div class="row g-3">
       <?php
       $glanceCards = [
-          ['val' => $totalReached, 'prefix' => '', 'suffix' => '+', 'accent' => 'linear-gradient(90deg, #4C8DFF, #16C7BD)', 'icon' => 'bi-people-fill', 'icolor' => '#16C7BD', 'label' => $isHi ? 'कुल लाभान्वित नागरिक' : 'Community Beneficiaries Reached', 'desc' => $isHi ? 'सक्रिय अभियानों का लक्ष्य: ' . number_format($totalTarget) . " ({$overallReachPct}% पूर्ण)" : 'Target across active drives: ' . number_format($totalTarget) . " ({$overallReachPct}% achieved)"],
-          ['val' => count($ngoProjects), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #7457E8, #4C8DFF)', 'icon' => 'bi-globe-central-south-asia', 'icolor' => '#4C8DFF', 'label' => $isHi ? 'सक्रिय समाज कल्याण प्रकल्प' : 'Active Grassroots NGO Projects', 'desc' => $isHi ? 'कानपुर नगर की ग्राम पंचायतों व क्षेत्रों में संचालित' : 'Operating across Kanpur Nagar Panchayats & clusters'],
-          ['val' => (int) ($stats['courses'] ?? 73), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #16C7BD, #34D399)', 'icon' => 'bi-mortarboard-fill', 'icolor' => '#34D399', 'label' => $isHi ? 'शैक्षणिक एवं कौशल पाठ्यक्रम' : 'Education & Skill Courses', 'desc' => $isHi ? (int) ($stats['departments'] ?? 13) . ' शैक्षणिक विभागों के अंतर्गत संचालित' : 'Delivered across ' . (int) ($stats['departments'] ?? 13) . ' academic departments'],
-          ['val' => (int) ($stats['documents'] ?? count($recentDocs)), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #F0AD54, #A78BFA)', 'icon' => 'bi-patch-check-fill', 'icolor' => '#F0AD54', 'label' => $isHi ? 'सत्यापित क्यूआर अभिलेख' : 'Issued QR Verifiable Records', 'desc' => $isHi ? 'प्रमाणपत्र, पहचान पत्र एवं 80G दान रसीदें' : 'Certificates, IDs & 80G donation receipts'],
+          ['val' => $totalReached, 'prefix' => '', 'suffix' => '+', 'accent' => 'linear-gradient(90deg, #D98A35, #B96A1B)', 'icon' => 'bi-people-fill', 'icolor' => '#A85E18', 'ibg' => '#FBF3E9', 'label' => $isHi ? 'कुल लाभान्वित नागरिक' : 'Community Beneficiaries Reached', 'desc' => $isHi ? 'सक्रिय अभियानों का लक्ष्य: ' . number_format($totalTarget) . " ({$overallReachPct}% पूर्ण)" : 'Target across active drives: ' . number_format($totalTarget) . " ({$overallReachPct}% achieved)"],
+          ['val' => count($ngoProjects), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #0D9488, #0F766E)', 'icon' => 'bi-globe-central-south-asia', 'icolor' => '#0F6A62', 'ibg' => '#E5F3F0', 'label' => $isHi ? 'सक्रिय समाज कल्याण प्रकल्प' : 'Active Grassroots NGO Projects', 'desc' => $isHi ? 'कानपुर नगर की ग्राम पंचायतों व क्षेत्रों में संचालित' : 'Operating across Kanpur Nagar Panchayats & clusters'],
+          ['val' => (int) ($stats['courses'] ?? 73), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #2563EB, #1D4ED8)', 'icon' => 'bi-mortarboard-fill', 'icolor' => '#1D4E89', 'ibg' => '#EAF3FC', 'label' => $isHi ? 'शैक्षणिक एवं कौशल पाठ्यक्रम' : 'Education & Skill Courses', 'desc' => $isHi ? (int) ($stats['departments'] ?? 13) . ' शैक्षणिक विभागों के अंतर्गत संचालित' : 'Delivered across ' . (int) ($stats['departments'] ?? 13) . ' academic departments'],
+          ['val' => (int) ($stats['documents'] ?? count($recentDocs)), 'prefix' => '', 'suffix' => '', 'accent' => 'linear-gradient(90deg, #6D4AE3, #D98A35)', 'icon' => 'bi-patch-check-fill', 'icolor' => '#53359B', 'ibg' => '#F0ECFA', 'label' => $isHi ? 'सत्यापित क्यूआर अभिलेख' : 'Issued QR Verifiable Records', 'desc' => $isHi ? 'प्रमाणपत्र, पहचान पत्र एवं 80G दान रसीदें' : 'Certificates, IDs & 80G donation receipts'],
       ];
       foreach ($glanceCards as $gc): ?>
         <div class="col-sm-6 col-lg-3 reveal">
           <div class="pub-impact-stat-card h-100" style="--stat-accent: <?= View::e($gc['accent']) ?>;">
             <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="pub-icon-tile" style="width: 38px; height: 38px; border-color: <?= View::e($gc['icolor']) ?>55; color: <?= View::e($gc['icolor']) ?>;">
+              <span class="pub-icon-tile" style="width: 38px; height: 38px; background: <?= View::e($gc['ibg']) ?>; border-color: <?= View::e($gc['icolor']) ?>33; color: <?= View::e($gc['icolor']) ?>;">
                 <i class="bi <?= View::e($gc['icon']) ?>" aria-hidden="true"></i>
               </span>
-              <span class="badge rounded-pill" style="background: rgba(255,255,255,0.07); color: #D0D7E4; font-size: 0.66rem;"><?= $isHi ? 'सत्यापित' : 'LIVE DB' ?></span>
+              <span class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0; font-size: 0.66rem;"><?= $isHi ? 'सत्यापित' : 'LIVE DB' ?></span>
             </div>
-            <div class="fs-3 fw-bolder text-white lh-1 mb-1">
+            <div class="fs-3 fw-bolder lh-1 mb-1" style="color: #252525;">
               <span class="impact-counter" data-countup="<?= (int) $gc['val'] ?>" data-prefix="<?= View::e($gc['prefix']) ?>" data-suffix="<?= View::e($gc['suffix']) ?>">
                 <?= View::e($gc['prefix'] . number_format($gc['val']) . $gc['suffix']) ?>
               </span>
             </div>
-            <div class="small fw-bold text-white mb-1"><?= View::e($gc['label']) ?></div>
+            <div class="small fw-bold mb-1" style="color: #252525;"><?= View::e($gc['label']) ?></div>
             <div class="text-muted" style="font-size: 0.74rem; line-height: 1.4;"><?= View::e($gc['desc']) ?></div>
           </div>
         </div>
@@ -269,7 +269,7 @@ foreach ($galleryPosts as $gp) {
     <!-- Compact Project Cards (Zero content loss from ngo.php + Project Details trigger) -->
     <div class="row g-4 mb-4">
       <?php
-      $projColors = ['#4C8DFF', '#16C7BD', '#34D399'];
+      $projColors = ['#D98A35', '#0D9488', '#2563EB'];
       foreach ($ngoProjects as $idx => $proj):
         $pct = $proj['beneficiaries_target'] > 0 ? min(100, round(($proj['beneficiaries_reached'] / $proj['beneficiaries_target']) * 100)) : 0;
         $pCol = $projColors[$idx % count($projColors)];
@@ -301,17 +301,17 @@ foreach ($galleryPosts as $gp) {
             <div class="p-3 p-md-4 flex-grow-1 d-flex flex-column">
               <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                 <span class="small fw-bold" style="color: <?= View::e($pCol) ?>;"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i><?= View::e($projLoc) ?></span>
-                <span class="badge font-monospace" style="background: rgba(255,255,255,0.08); color: #D0D7E4; font-size: 0.68rem;"><?= View::e($proj['code']) ?></span>
+                <span class="badge font-monospace" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0; font-size: 0.68rem;"><?= View::e($proj['code']) ?></span>
               </div>
-              <h3 class="h5 fw-bold mb-2" style="color: #FFFFFF; font-family: var(--pub-font-heading);"><?= View::e($projTitle) ?></h3>
+              <h3 class="h5 fw-bold mb-2" style="color: #252525; font-family: var(--pub-font-heading);"><?= View::e($projTitle) ?></h3>
               <p class="small text-muted flex-grow-1 mb-3" style="line-height: 1.55;"><?= View::e($projDesc) ?></p>
 
               <div class="mb-3">
-                <div class="small fw-semibold mb-1 d-flex justify-content-between" style="color: #D0D7E4;">
+                <div class="small fw-semibold mb-1 d-flex justify-content-between" style="color: #414141;">
                   <span><?= $isHi ? 'लाभान्वित नागरिक' : 'Beneficiaries Reached' ?></span>
                   <span><?= (int) $proj['beneficiaries_reached'] ?> / <?= (int) $proj['beneficiaries_target'] ?> (<?= $pct ?>%)</span>
                 </div>
-                <div class="progress" style="height: 8px; background: rgba(255,255,255,0.09);">
+                <div class="progress" style="height: 8px; background: #ECE6DC;">
                   <div class="progress-bar pub-impact-progress-bar" data-animate-progress="<?= $pct ?>%" style="width: 0%; background: <?= View::e($pCol) ?>;" role="progressbar" aria-valuenow="<?= $pct ?>" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
               </div>
@@ -335,7 +335,7 @@ foreach ($galleryPosts as $gp) {
       <div class="col-lg-6 reveal">
         <div class="pub-analytics-card h-100">
           <div class="pub-kicker mb-1" style="font-size: 0.7rem;"><?= $isHi ? 'डेटा विश्लेषण एवं बजट पारदर्शिता' : 'Measurable Beneficiary & Utilization Outcomes' ?></div>
-          <h3 class="h6 fw-bold text-white mb-3"><?= $isHi ? 'प्रकल्प-वार लाभार्थी एवं बजट उपयोग' : 'Verified Reach vs. Target & Budget Utilisation' ?></h3>
+          <h3 class="h6 fw-bold mb-3" style="color: #252525;"><?= $isHi ? 'प्रकल्प-वार लाभार्थी एवं बजट उपयोग' : 'Verified Reach vs. Target & Budget Utilisation' ?></h3>
 
           <div class="d-grid gap-3">
             <?php foreach ($ngoProjects as $idx => $proj):
@@ -345,12 +345,12 @@ foreach ($galleryPosts as $gp) {
               $pTitle = Translator::bi($proj['title_en'], $proj['title_hi']);
               $pLoc = ($isHi && isset($hiLocMap[(string) $proj['location']])) ? $hiLocMap[(string) $proj['location']] : (string) $proj['location'];
             ?>
-              <div class="p-3 rounded border" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12) !important;">
+              <div class="p-3 rounded border" style="background: #FFFFFF; border-color: #EAE2D7 !important;">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1 small">
-                  <strong class="text-white"><?= View::e($pTitle) ?></strong>
+                  <strong style="color: #252525;"><?= View::e($pTitle) ?></strong>
                   <span style="color: <?= View::e($col) ?>;" class="fw-bold flex-shrink-0"><?= $pct ?>% <?= $isHi ? 'पहुँच' : 'Reach' ?></span>
                 </div>
-                <div class="progress mb-2" style="height: 6px; background: rgba(255,255,255,0.08);">
+                <div class="progress mb-2" style="height: 6px; background: #ECE6DC;">
                   <div class="progress-bar pub-impact-progress-bar" data-animate-progress="<?= $pct ?>%" style="width: 0%; background: <?= View::e($col) ?>;"></div>
                 </div>
                 <div class="d-flex flex-wrap justify-content-between gap-2 text-muted" style="font-size: 0.72rem;">
@@ -366,25 +366,25 @@ foreach ($galleryPosts as $gp) {
       <div class="col-lg-6 reveal">
         <div class="pub-analytics-card h-100">
           <div class="pub-kicker mb-1" style="font-size: 0.7rem;"><?= $isHi ? 'सामुदायिक परिवर्तन एवं उपलब्धियाँ' : 'Community Transformation & Milestones' ?></div>
-          <h3 class="h6 fw-bold text-white mb-3"><?= $isHi ? 'जमीनी उपलब्धियाँ एवं क्षेत्रीय रिपोर्ट' : 'Active Field Milestones & Verified Field Reports' ?></h3>
+          <h3 class="h6 fw-bold mb-3" style="color: #252525;"><?= $isHi ? 'जमीनी उपलब्धियाँ एवं क्षेत्रीय रिपोर्ट' : 'Active Field Milestones & Verified Field Reports' ?></h3>
 
           <div class="pub-impact-timeline">
             <?php foreach ($ngoProjects as $proj): ?>
               <div class="pub-impact-timeline-item">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                  <span class="badge rounded-pill" style="background: rgba(22,199,189,0.16); color: #16C7BD; font-size: 0.68rem;">
+                  <span class="badge rounded-pill" style="background: #E5F3F0; color: #0F6A62; border: 1px solid #B8E0D8; font-size: 0.68rem;">
                     <?= View::e($proj['start_date'] ?: '2026') ?> &bull; <?= View::e($proj['code']) ?>
                   </span>
-                  <span class="small fw-semibold text-white"><?= (int) $proj['beneficiaries_reached'] ?> <?= $isHi ? 'लाभार्थी' : 'Reached' ?></span>
+                  <span class="small fw-semibold" style="color: #252525;"><?= (int) $proj['beneficiaries_reached'] ?> <?= $isHi ? 'लाभार्थी' : 'Reached' ?></span>
                 </div>
-                <div class="fw-bold small text-white mb-1"><?= View::e(Translator::bi($proj['title_en'], $proj['title_hi'])) ?></div>
+                <div class="fw-bold small mb-1" style="color: #252525;"><?= View::e(Translator::bi($proj['title_en'], $proj['title_hi'])) ?></div>
                 <div class="small text-muted" style="font-size: 0.76rem;"><?= View::e(Translator::bi((string) $proj['description_en'], $proj['description_hi'] ?? null)) ?></div>
               </div>
             <?php endforeach; ?>
             <?php foreach (array_slice($newsPosts, 0, 1) as $np): ?>
               <div class="pub-impact-timeline-item">
-                <span class="badge rounded-pill mb-1" style="background: rgba(76,141,255,0.18); color: #A9C8FF; font-size: 0.68rem;"><?= $isHi ? 'प्रकाशित रिपोर्ट' : 'Published Report' ?></span>
-                <div class="fw-bold small text-white mb-1"><?= View::e(Translator::bi($np['title_en'], $np['title_hi'])) ?></div>
+                <span class="badge rounded-pill mb-1" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0; font-size: 0.68rem;"><?= $isHi ? 'प्रकाशित रिपोर्ट' : 'Published Report' ?></span>
+                <div class="fw-bold small mb-1" style="color: #252525;"><?= View::e(Translator::bi($np['title_en'], $np['title_hi'])) ?></div>
                 <div class="small text-muted" style="font-size: 0.76rem;"><?= View::e(Translator::bi($np['summary_en'], $np['summary_hi'])) ?></div>
               </div>
             <?php endforeach; ?>
@@ -401,10 +401,10 @@ foreach ($galleryPosts as $gp) {
     <div class="modal-content">
       <div class="modal-header border-bottom">
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <span id="ipModalCode" class="badge font-monospace" style="background: rgba(76,141,255,0.2); color: #A9C8FF; border: 1px solid rgba(76,141,255,0.4);"></span>
-          <span id="ipModalLocation" class="badge rounded-pill" style="background: rgba(22,199,189,0.18); color: #16C7BD;"></span>
+          <span id="ipModalCode" class="badge font-monospace" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"></span>
+          <span id="ipModalLocation" class="badge rounded-pill" style="background: #E5F3F0; color: #0F6A62; border: 1px solid #B8E0D8;"></span>
         </div>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="<?= $isHi ? 'बंद करें' : 'Close' ?>"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= $isHi ? 'बंद करें' : 'Close' ?>"></button>
       </div>
       <div class="modal-body p-4">
         <div class="row g-4 align-items-start">
@@ -412,24 +412,24 @@ foreach ($galleryPosts as $gp) {
             <div class="rounded overflow-hidden border mb-3" style="aspect-ratio: 16 / 10;">
               <img id="ipModalImg" src="" alt="<?= $isHi ? 'प्रकल्प चित्र' : 'Project Photo' ?>" class="w-100 h-100 object-fit-cover">
             </div>
-            <div class="pub-modal-tile p-3 small d-grid gap-2" style="color: #D0D7E4;">
-              <div><strong class="text-white"><?= $isHi ? 'प्रारंभ तिथि:' : 'Start Date:' ?></strong> <span id="ipModalStart"></span></div>
-              <div><strong class="text-white"><?= $isHi ? 'स्थिति:' : 'Status:' ?></strong> <span id="ipModalStatus" class="text-uppercase"></span></div>
-              <div><strong class="text-white"><?= $isHi ? 'स्वीकृत बजट:' : 'Budget Allocated:' ?></strong> <span id="ipModalBudget"></span></div>
-              <div><strong class="text-white"><?= $isHi ? 'व्यय राशि:' : 'Amount Spent:' ?></strong> <span id="ipModalSpent"></span></div>
+            <div class="pub-modal-tile p-3 small d-grid gap-2" style="color: #414141;">
+              <div><strong style="color: #252525;"><?= $isHi ? 'प्रारंभ तिथि:' : 'Start Date:' ?></strong> <span id="ipModalStart"></span></div>
+              <div><strong style="color: #252525;"><?= $isHi ? 'स्थिति:' : 'Status:' ?></strong> <span id="ipModalStatus" class="text-uppercase"></span></div>
+              <div><strong style="color: #252525;"><?= $isHi ? 'स्वीकृत बजट:' : 'Budget Allocated:' ?></strong> <span id="ipModalBudget"></span></div>
+              <div><strong style="color: #252525;"><?= $isHi ? 'व्यय राशि:' : 'Amount Spent:' ?></strong> <span id="ipModalSpent"></span></div>
             </div>
           </div>
           <div class="col-md-7">
-            <h3 id="ipModalTitle" class="h4 fw-bold text-white mb-2" style="font-family: var(--pub-font-heading);"></h3>
-            <p id="ipModalDesc" class="small mb-3" style="color: #D0D7E4; line-height: 1.65;"></p>
+            <h3 id="ipModalTitle" class="h4 fw-bold mb-2" style="color: #252525; font-family: var(--pub-font-heading);"></h3>
+            <p id="ipModalDesc" class="small mb-3" style="color: #414141; line-height: 1.65;"></p>
             <div class="pub-modal-tile p-3">
-              <div class="small fw-bold text-uppercase mb-2" style="color: #16C7BD;"><?= $isHi ? 'लाभार्थी पहुँच एवं प्रगति' : 'Measurable Beneficiary Progress' ?></div>
-              <div class="d-flex justify-content-between small text-white fw-semibold mb-1">
+              <div class="small fw-bold text-uppercase mb-2" style="color: #0F6A62;"><?= $isHi ? 'लाभार्थी पहुँच एवं प्रगति' : 'Measurable Beneficiary Progress' ?></div>
+              <div class="d-flex justify-content-between small fw-semibold mb-1" style="color: #252525;">
                 <span><?= $isHi ? 'लक्ष्य बनाम उपलब्धि' : 'Reached vs Target' ?></span>
                 <span id="ipModalReachText"></span>
               </div>
-              <div class="progress" style="height: 9px; background: rgba(255,255,255,0.08);">
-                <div id="ipModalReachBar" class="progress-bar" style="width: 0%; background: linear-gradient(90deg, #4C8DFF, #16C7BD);"></div>
+              <div class="progress" style="height: 9px; background: #ECE6DC;">
+                <div id="ipModalReachBar" class="progress-bar" style="width: 0%; background: linear-gradient(90deg, #D98A35, #0D9488);"></div>
               </div>
             </div>
           </div>
@@ -555,10 +555,10 @@ foreach ($galleryPosts as $gp) {
               <p class="small text-muted flex-grow-1 mb-3"><?= View::e($cmpDesc) ?></p>
               <div class="mb-3">
                 <div class="d-flex justify-content-between small fw-bold mb-1">
-                  <span style="color: #16C7BD;">₹<?= number_format($raised) ?> <?= $isHi ? 'एकत्रित' : 'raised' ?></span>
+                  <span style="color: #0F6A62;">₹<?= number_format($raised) ?> <?= $isHi ? 'एकत्रित' : 'raised' ?></span>
                   <span class="text-muted"><?= $isHi ? 'लक्ष्य: ₹' : 'Target: ₹' ?><?= number_format($goal) ?></span>
                 </div>
-                <div class="progress" style="height:7px; background: rgba(255,255,255,0.09);">
+                <div class="progress" style="height:7px; background: #ECE6DC;">
                   <div class="progress-bar pub-progress-fill pub-impact-progress-bar" data-animate-progress="<?= $pct ?>%" style="width: 0%;"></div>
                 </div>
               </div>
@@ -654,7 +654,7 @@ foreach ($galleryPosts as $gp) {
                 : 'Every contribution is recorded in the YSERF central ledger under the selected campaign head and assigned a unique server-generated receipt serial verifiable through our public QR registry.' ?>
           </p>
           <div class="p-3 rounded bg-light border small">
-            <div class="fw-bold text-white mb-1"><?= $isHi ? 'कर रसीद एवं वैधानिक विवरण' : 'Tax Receipt &amp; Statutory Information' ?></div>
+            <div class="fw-bold mb-1" style="color: #252525;"><?= $isHi ? 'कर रसीद एवं वैधानिक विवरण' : 'Tax Receipt &amp; Statutory Information' ?></div>
             <div class="text-muted">
               <?php if ($isHi):
                 $statHi = stripos((string) $statutoryStatus, 'TBC') !== false
@@ -730,14 +730,14 @@ foreach ($galleryPosts as $gp) {
     <div class="row g-3 mb-4">
       <?php
       $verifySteps = [
-          ['num' => '1', 'color' => '#4C8DFF', 'title' => $isHi ? 'क्रमांक दर्ज करें या स्कैन करें' : 'Enter or Scan Serial', 'desc' => $isHi ? 'अपने प्रमाणपत्र या रसीद पर मुद्रित क्रमांक लिखें अथवा क्यूआर कोड स्कैन करें।' : 'Type the printed YSERF ID/Certificate/Receipt code or scan its QR link.'],
-          ['num' => '2', 'color' => '#16C7BD', 'title' => $isHi ? 'तत्काल अभिलेख मिलान' : 'Live Registry Lookup', 'desc' => $isHi ? 'आधिकारिक डेटाबेस में दर्ज सक्रिय अभिलेखों से तुरंत मिलान किया जाता है।' : 'Query matches directly against official issued records in MySQL.'],
-          ['num' => '3', 'color' => '#34D399', 'title' => $isHi ? 'प्रामाणिकता की पुष्टि' : 'Instant Authenticity Proof', 'desc' => $isHi ? 'धारक का नाम, दस्तावेज़ प्रकार, जारी होने की तिथि और वैधता स्थिति देखें।' : 'Displays holder name, document type, issue timestamp, and active status.'],
+          ['num' => '1', 'color' => '#D98A35', 'title' => $isHi ? 'क्रमांक दर्ज करें या स्कैन करें' : 'Enter or Scan Serial', 'desc' => $isHi ? 'अपने प्रमाणपत्र या रसीद पर मुद्रित क्रमांक लिखें अथवा क्यूआर कोड स्कैन करें।' : 'Type the printed YSERF ID/Certificate/Receipt code or scan its QR link.'],
+          ['num' => '2', 'color' => '#0D9488', 'title' => $isHi ? 'तत्काल अभिलेख मिलान' : 'Live Registry Lookup', 'desc' => $isHi ? 'आधिकारिक डेटाबेस में दर्ज सक्रिय अभिलेखों से तुरंत मिलान किया जाता है।' : 'Query matches directly against official issued records in MySQL.'],
+          ['num' => '3', 'color' => '#2E7D32', 'title' => $isHi ? 'प्रामाणिकता की पुष्टि' : 'Instant Authenticity Proof', 'desc' => $isHi ? 'धारक का नाम, दस्तावेज़ प्रकार, जारी होने की तिथि और वैधता स्थिति देखें।' : 'Displays holder name, document type, issue timestamp, and active status.'],
       ];
       foreach ($verifySteps as $vs): ?>
         <div class="col-md-4 reveal">
           <div class="pub-process-card d-flex align-items-start gap-3" style="border-top-color: <?= $vs['color'] ?>;">
-            <span class="pub-step-pill" style="background: <?= $vs['color'] ?>; color: #080D19;"><?= $vs['num'] ?></span>
+            <span class="pub-step-pill" style="background: <?= $vs['color'] ?>; color: #FFFFFF;"><?= $vs['num'] ?></span>
             <div>
               <h3 class="h6 fw-bold mb-1" style="color: var(--pub-navy);"><?= View::e($vs['title']) ?></h3>
               <p class="small text-muted mb-0"><?= View::e($vs['desc']) ?></p>
@@ -798,9 +798,9 @@ foreach ($galleryPosts as $gp) {
               ?>
               <dl class="row small mb-0">
                 <dt class="col-sm-4 text-muted"><?= $isHi ? 'दस्तावेज़ प्रकार' : 'Document Type' ?></dt>
-                <dd class="col-sm-8 fw-bold text-white"><?= View::e($resDocType) ?></dd>
+                <dd class="col-sm-8 fw-bold" style="color: #252525;"><?= View::e($resDocType) ?></dd>
                 <dt class="col-sm-4 text-muted"><?= $isHi ? 'धारक का नाम' : 'Holder Name' ?></dt>
-                <dd class="col-sm-8 fw-bold text-white"><?= View::e($verifyResult['holder_name']) ?></dd>
+                <dd class="col-sm-8 fw-bold" style="color: #252525;"><?= View::e($verifyResult['holder_name']) ?></dd>
                 <dt class="col-sm-4 text-muted"><?= $isHi ? 'जारी तिथि' : 'Issued At' ?></dt>
                 <dd class="col-sm-8"><?= View::e($verifyResult['issued_at']) ?></dd>
                 <?php if (!$isValid && !empty($verifyResult['revoked_reason'])): ?>
@@ -839,9 +839,9 @@ foreach ($galleryPosts as $gp) {
                   ? $hiDocTypeListMap[(string) $doc['document_type']]
                   : (string) $doc['document_type'];
             ?>
-              <a href="<?= View::e($app->url('index.php?page=impact&serial=' . urlencode($doc['serial_number']) . $langSuffix . '#sec-verify')) ?>" class="p-3 rounded border bg-light text-decoration-none text-white d-flex justify-content-between align-items-center">
+              <a href="<?= View::e($app->url('index.php?page=impact&serial=' . urlencode($doc['serial_number']) . $langSuffix . '#sec-verify')) ?>" class="p-3 rounded border bg-light text-decoration-none d-flex justify-content-between align-items-center" style="color: #252525;">
                 <div>
-                  <div class="font-monospace fw-bold small" style="color: #A9C8FF;"><?= View::e($doc['serial_number']) ?></div>
+                  <div class="font-monospace fw-bold small" style="color: #A85E18;"><?= View::e($doc['serial_number']) ?></div>
                   <div class="small text-muted"><?= View::e($doc['holder_name']) ?> &bull; <?= View::e($listDocType) ?></div>
                 </div>
                 <span class="badge bg-success-subtle text-success"><?= $isHi && $doc['status'] === 'issued' ? 'जारी' : View::e($doc['status']) ?></span>
@@ -904,7 +904,7 @@ foreach ($galleryPosts as $gp) {
       <h2 class="pub-h2 mb-4" style="font-size:1.5rem;"><?= $isHi ? 'अक्सर पूछे जाने वाले प्रश्न एवं सत्यापन संसाधन' : 'Frequently Asked Questions &amp; Verification Resources' ?></h2>
       <div class="row g-4 small">
         <div class="col-md-4">
-          <h3 class="h6 fw-bold text-white"><?= $isHi ? 'मैं अपनी दान रसीद का सत्यापन कैसे करूँ?' : 'How do I verify my donation receipt?' ?></h3>
+          <h3 class="h6 fw-bold" style="color: #252525;"><?= $isHi ? 'मैं अपनी दान रसीद का सत्यापन कैसे करूँ?' : 'How do I verify my donation receipt?' ?></h3>
           <p class="text-muted mb-0">
             <?php if ($isHi): ?>
               प्रत्येक योगदान के लिए एक विशिष्ट <code>YSERF-DON-*</code> क्रमांक जारी होता है, जिसे ऊपर दिए गए <a href="#sec-verify">क्यूआर सत्यापन अनुभाग</a> में कभी भी जाँचा जा सकता है।
@@ -914,7 +914,7 @@ foreach ($galleryPosts as $gp) {
           </p>
         </div>
         <div class="col-md-4">
-          <h3 class="h6 fw-bold text-white"><?= $isHi ? 'क्या संस्थाएँ सीएसआर (CSR) के अंतर्गत सहयोग कर सकती हैं?' : 'Can organisations contribute under CSR?' ?></h3>
+          <h3 class="h6 fw-bold" style="color: #252525;"><?= $isHi ? 'क्या संस्थाएँ सीएसआर (CSR) के अंतर्गत सहयोग कर सकती हैं?' : 'Can organisations contribute under CSR?' ?></h3>
           <p class="text-muted mb-0">
             <?= $isHi
                 ? 'जी हाँ। भुगतान माध्यम में "सीएसआर अनुदान" चुनें अथवा औपचारिक समझौता-पत्र (MoU) व परियोजना रिपोर्ट हेतु हमारे पंजीकृत कार्यालय से संपर्क करें।'
@@ -922,7 +922,7 @@ foreach ($galleryPosts as $gp) {
           </p>
         </div>
         <div class="col-md-4">
-          <h3 class="h6 fw-bold text-white"><?= $isHi ? 'मैं अपने पिछले दान का विवरण कहाँ देख सकता हूँ?' : 'Where can I view my donation history?' ?></h3>
+          <h3 class="h6 fw-bold" style="color: #252525;"><?= $isHi ? 'मैं अपने पिछले दान का विवरण कहाँ देख सकता हूँ?' : 'Where can I view my donation history?' ?></h3>
           <p class="text-muted mb-0">
             <?php if ($isHi): ?>
               पंजीकृत दानकर्ता <a href="<?= View::e($app->url('login.php?portal=donor')) ?>">दानकर्ता पोर्टल</a> में लॉगिन कर अपनी रसीदें और अभियान अद्यतन देख सकते हैं।
