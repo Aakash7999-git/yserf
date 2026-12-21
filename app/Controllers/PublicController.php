@@ -129,6 +129,27 @@ final class PublicController
              WHERE status = "published"
              ORDER BY COALESCE(published_at, submitted_at) DESC, id DESC'
         )->fetchAll();
+        $researchHi = [
+            'RES-2026-001' => [
+                'title_hi' => 'सामुदायिक संस्थानों में उपस्थिति पारदर्शिता एवं शिक्षण निरंतरता का मूल्यांकन',
+                'abstract_hi' => 'सामुदायिक प्रशिक्षण केंद्रों में संरचित उपस्थिति ट्रैकिंग और डिजिटल प्रमाणपत्रों का अनुभवजन्य मूल्यांकन।',
+            ],
+            'RES-2026-002' => [
+                'title_hi' => 'कम-बैंडविड्थ क्षेत्रों के लिए क्यूआर-सत्यापित अकादमिक प्रमाणपत्र प्रणाली',
+                'abstract_hi' => 'ऑफ़लाइन-सक्षम, सर्वर-सत्यापित क्यूआर शैक्षणिक प्रमाणपत्रों के लिए विश्वसनीय तकनीकी ढांचा।',
+            ],
+            'RES-2026-003' => [
+                'title_hi' => 'सीएसआर निधि उपयोग एवं मापनीय सामाजिक प्रतिफल ढांचा',
+                'abstract_hi' => '80G और सीएसआर जनकल्याण व्यय के लिए पारदर्शी शासन एवं सामाजिक प्रभाव मापन अध्ययन।',
+            ],
+        ];
+        foreach ($research as &$rp) {
+            $ref = (string) ($rp['submission_ref'] ?? '');
+            $rp['title_hi'] = $researchHi[$ref]['title_hi'] ?? $rp['title'];
+            $rp['abstract_hi'] = $researchHi[$ref]['abstract_hi'] ?? $rp['abstract'];
+            $rp['category_hi'] = Translator::labelBi((string) ($rp['category'] ?? ''));
+        }
+        unset($rp);
         $events = $pdo->query('SELECT * FROM events ORDER BY event_date ASC')->fetchAll();
         $homepageProjects = [];
         $upcomingEvents = [];
@@ -159,6 +180,7 @@ final class PublicController
         $announcements = CmsRepository::publicPosts($pdo, 'announcement', 5);
 
         $institutionItems = self::institutionalPillarsData();
+        $institutionItemsHi = self::institutionalPillarsDataHi();
 
         $verifyResult = null;
         $verifySerial = strtoupper(Security::cleanText((string) $request->query('serial', ''), 80));
@@ -173,23 +195,33 @@ final class PublicController
             'home' => Translator::isHindi()
                 ? 'युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन'
                 : 'Yuva Shakti — Education, Research & Social Welfare Foundation',
-            'about' => 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
-            'works' => 'Our Works — 13 Departments, 5 Institutions & Open Research | Yuva Shakti',
-            'programs' => 'Programs, 73 Courses, Admissions, FDPs & Fellowships — Yuva Shakti',
+            'about' => Translator::isHindi()
+                ? 'हमारे बारे में — युवा शक्ति शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन'
+                : 'About Yuva Shakti — Education, Research & Social Welfare Foundation',
+            'works' => Translator::isHindi()
+                ? 'हमारे कार्य — 13 विभाग, 5 संस्थान एवं मुक्त अनुसंधान | युवा शक्ति'
+                : 'Our Works — 13 Departments, 5 Institutions & Open Research | Yuva Shakti',
+            'programs' => Translator::isHindi()
+                ? 'कार्यक्रम, 73 पाठ्यक्रम, प्रवेश, एफडीपी एवं फ़ेलोशिप — युवा शक्ति'
+                : 'Programs, 73 Courses, Admissions, FDPs & Fellowships — Yuva Shakti',
             'impact' => Translator::isHindi()
                 ? 'सामाजिक प्रभाव, सेवा प्रकल्प, दान एवं क्यूआर सत्यापन — युवा शक्ति'
                 : 'Impact, NGO Initiatives, Donations & QR Verification — Yuva Shakti',
             'gallery' => Translator::isHindi()
                 ? 'समाचार, घोषणाएँ एवं चित्र गैलरी — युवा शक्ति'
                 : 'News, Announcements & Gallery — YSERF',
-            'contact' => 'Contact Us — YSERF',
-            'policies' => 'Policies, Legal & Statutory Registry — YSERF',
+            'contact' => Translator::isHindi()
+                ? 'संपर्क करें — युवा शक्ति फाउंडेशन'
+                : 'Contact Us — YSERF',
+            'policies' => Translator::isHindi()
+                ? 'नीतियाँ, विधिक एवं वैधानिक अभिलेख — युवा शक्ति'
+                : 'Policies, Legal & Statutory Registry — YSERF',
         ];
 
-        $seoTitle = Translator::isHindi() && in_array($page, ['home', 'impact', 'gallery'], true)
-            ? $defaultTitles[$page]
+        $seoTitle = Translator::isHindi()
+            ? ($defaultTitles[$page] ?? $defaultTitles['home'])
             : ($pageRecord['seo_title'] ?? ($defaultTitles[$page] ?? $defaultTitles['home']));
-        $seoDesc = Translator::isHindi() && in_array($page, ['home', 'impact', 'gallery'], true)
+        $seoDesc = Translator::isHindi()
             ? 'युवा शक्ति — शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन: गुणवत्तापूर्ण शिक्षा, कौशल विकास, मुक्त शोध एवं पारदर्शी समाज कल्याण मंच।'
             : ($pageRecord['seo_description'] ?? 'YSERF: Integrated Institutional Platform for Education, Research, Skill Development & Social Welfare.');
 
@@ -209,6 +241,7 @@ final class PublicController
             'departments' => $departments,
             'institutions' => $institutions,
             'institutionItems' => $institutionItems,
+            'institutionItemsHi' => $institutionItemsHi,
             'courses' => $courses,
             'programs' => $programs,
             'promotions' => $activePromotions,
@@ -269,6 +302,45 @@ final class PublicController
             'culture' => [
                 'Indian Culture', 'Indian Knowledge Systems', 'Sanskrit', 'Moral Education',
                 'Yoga', 'Meditation', 'Bhajan', 'Kirtan', 'Spiritual Discourses',
+            ],
+        ];
+    }
+
+    public static function institutionalPillarsDataHi(): array
+    {
+        return [
+            'media' => [
+                'युवा शक्ति टाइम्स (अंग्रेज़ी समाचार पत्र)', 'युवा शक्ति समाचार (हिन्दी समाचार पत्र)', 'युवा शक्ति डिजिटल',
+                'युवा शक्ति शिक्षा नेटवर्क', 'युवा शक्ति अनुसंधान प्रभाग', 'युवा शक्ति वेब टीवी', 'युवा शक्ति पॉडकास्ट',
+                'युवा शक्ति मासिक पत्रिका', 'युवा शक्ति शोध जर्नल', 'आधिकारिक वेबसाइट पोर्टल', 'मोबाइल अनुप्रयोग (Apps)',
+                'सोशल मीडिया मंच', 'शैक्षणिक वीडियो श्रृंखला', 'वृत्तचित्र (Documentary) निर्माण', 'डिजिटल ज्ञान पुस्तकालय',
+                'मुद्रण एवं प्रकाशन प्रभाग', 'शैक्षणिक वेब टीवी', 'ऑनलाइन रेडियो प्रसारण', 'शैक्षिक पॉडकास्ट नेटवर्क', 'डिजिटल ज्ञान पोर्टल',
+            ],
+            'chapter54' => [
+                'अनुसंधान संस्थान', 'शोध प्रयोगशालाएँ', 'अनुसंधान पीठ (Research Chairs)', 'नवाचार केंद्र',
+                'इन्क्यूबेशन केंद्र', 'स्टार्टअप प्रोत्साहन केंद्र', 'नीति विचार मंच (Think Tanks)', 'उत्कृष्टता केंद्र (CoE)',
+                'पेटेंट सुविधा केंद्र', 'तकनीकी हस्तांतरण केंद्र', 'कृत्रिम बुद्धिमत्ता (AI) प्रयोगशालाएँ',
+                'रोबोटिक्स प्रयोगशालाएँ', 'डेटा साइंस केंद्र', 'साइबर सुरक्षा केंद्र', 'डिजिटल नवाचार प्रयोगशालाएँ',
+                'लोक नीति अनुसंधान केंद्र', 'सामाजिक अनुसंधान संस्थान', 'कृषि अनुसंधान केंद्र',
+                'पर्यावरण अनुसंधान केंद्र', 'स्वास्थ्य अनुसंधान केंद्र',
+            ],
+            'agriculture' => [
+                'किसान प्रशिक्षण केंद्र', 'कृषि विस्तार केंद्र', 'जैविक खेती प्रशिक्षण केंद्र',
+                'डेयरी विकास केंद्र', 'बकरी पालन प्रशिक्षण केंद्र', 'मुर्गी पालन विकास केंद्र',
+                'मत्स्य पालन विकास केंद्र', 'सामुदायिक बीज बैंक', 'मृदा परीक्षण प्रयोगशालाएँ',
+                'जल संरक्षण केंद्र', 'ग्रामीण प्रौद्योगिकी केंद्र', 'ग्रामीण उद्यमिता केंद्र',
+                'ग्राम संसाधन केंद्र', 'स्मार्ट ग्राम विकास केंद्र',
+            ],
+            'honours' => [
+                'राष्ट्रीय पुरस्कार', 'अंतर्राष्ट्रीय पुरस्कार', 'उत्कृष्टता पुरस्कार', 'अनुसंधान पुरस्कार',
+                'नवाचार पुरस्कार', 'शिक्षक सम्मान', 'विद्यार्थी पुरस्कार', 'युवा पुरस्कार',
+                'महिला नेतृत्व पुरस्कार', 'समाज सेवा पुरस्कार', 'पर्यावरण पुरस्कार', 'अनुसंधान फ़ेलोशिप',
+                'मेधा छात्रवृत्तियाँ', 'सहभागिता प्रमाणपत्र', 'योग्यता प्रमाणपत्र',
+                'प्रशंसा प्रमाणपत्र', 'व्यावसायिक विकास प्रमाणपत्र',
+            ],
+            'culture' => [
+                'भारतीय संस्कृति संरक्षण', 'भारतीय ज्ञान प्रणाली (IKS)', 'संस्कृत भाषा एवं साहित्य', 'नैतिक एवं मूल्य शिक्षा',
+                'योग प्रशिक्षण', 'ध्यान एवं मानसिक शांति केंद्र', 'भजन संध्या', 'कीर्तन मंडल', 'आध्यात्मिक एवं सांस्कृतिक प्रवचन',
             ],
         ];
     }

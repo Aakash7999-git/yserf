@@ -708,10 +708,14 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
         <article class="pub-card p-4 h-100" id="statutory">
           <div class="d-flex align-items-center gap-2 mb-2">
             <i class="bi bi-file-earmark-check fs-5" style="color: var(--pub-saffron-deep);" aria-hidden="true"></i>
-            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;">1. Statutory Registration Status (TBC)</h3>
+            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;"><?= $isHi ? '1. वैधानिक पंजीकरण स्थिति (TBC)' : '1. Statutory Registration Status (TBC)' ?></h3>
           </div>
           <p class="small text-muted mb-0">
-            Yuva Shakti Education, Research &amp; Social Welfare Foundation (YSERF, ESTD. 2026) maintains strict accuracy in statutory representations. Registration numbers (Trust Deed, 12AB, 80G, CSR-1, NITI Aayog Darpan) are marked <strong>TBC</strong> until verified documents are published by the Board of Trustees.
+            <?php if ($isHi): ?>
+              युवा शक्ति शिक्षा, अनुसंधान एवं समाज कल्याण फाउंडेशन (YSERF, स्थापना 2026) वैधानिक विवरणों में पूर्ण पारदर्शिता बनाए रखता है। न्यास विलेख, 12AB, 80G, CSR-1 और नीति आयोग दर्पण पंजीकरण संख्याएँ न्यासी मंडल द्वारा सत्यापित अभिलेख प्रकाशित होने तक <strong>पुष्टि की प्रतीक्षा (TBC)</strong> के रूप में प्रदर्शित हैं।
+            <?php else: ?>
+              Yuva Shakti Education, Research &amp; Social Welfare Foundation (YSERF, ESTD. 2026) maintains strict accuracy in statutory representations. Registration numbers (Trust Deed, 12AB, 80G, CSR-1, NITI Aayog Darpan) are marked <strong>TBC</strong> until verified documents are published by the Board of Trustees.
+            <?php endif; ?>
           </p>
         </article>
       </div>
@@ -720,10 +724,14 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
         <article class="pub-card p-4 h-100" id="terms">
           <div class="d-flex align-items-center gap-2 mb-2">
             <i class="bi bi-award fs-5" style="color: var(--pub-saffron-deep);" aria-hidden="true"></i>
-            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;">2. Academic Credential &amp; Terms Policy</h3>
+            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;"><?= $isHi ? '2. शैक्षणिक प्रमाणपत्र एवं नियम नीति' : '2. Academic Credential &amp; Terms Policy' ?></h3>
           </div>
           <p class="small text-muted mb-0">
-            The foundation issues institutional training, skill, research, seminar, FDP, and award certificates carrying server-allocated serial numbers verifiable via our QR registry. University degrees or statutory government diplomas are strictly disabled unless explicitly authorised by law.
+            <?php if ($isHi): ?>
+              फाउंडेशन प्रशिक्षण, कौशल विकास, अनुसंधान, संगोष्ठी, एफडीपी और पुरस्कार प्रमाणपत्र सर्वर-आवंटित क्रमांकों के साथ जारी करता है, जिन्हें हमारे क्यूआर पोर्टल पर सत्यापित किया जा सकता है। विधि द्वारा स्पष्ट रूप से अधिकृत हुए बिना विश्वविद्यालय डिग्री या वैधानिक डिप्लोमा जारी नहीं किए जाते।
+            <?php else: ?>
+              The foundation issues institutional training, skill, research, seminar, FDP, and award certificates carrying server-allocated serial numbers verifiable via our QR registry. University degrees or statutory government diplomas are strictly disabled unless explicitly authorised by law.
+            <?php endif; ?>
           </p>
         </article>
       </div>
@@ -732,10 +740,14 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
         <article class="pub-card p-4 h-100" id="privacy">
           <div class="d-flex align-items-center gap-2 mb-2">
             <i class="bi bi-shield-lock fs-5" style="color: var(--pub-saffron-deep);" aria-hidden="true"></i>
-            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;">3. Privacy, Child &amp; Beneficiary Data Protection</h3>
+            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;"><?= $isHi ? '3. गोपनीयता, बाल एवं लाभार्थी डेटा सुरक्षा' : '3. Privacy, Child &amp; Beneficiary Data Protection' ?></h3>
           </div>
           <p class="small text-muted mb-0">
-            Student, child, donor, researcher, and beneficiary records are stored privately with strict role-based server access control. Identifiable photographs of students or beneficiaries are never published publicly without documented consent.
+            <?php if ($isHi): ?>
+              विद्यार्थियों, बच्चों, दाताओं, शोधकर्ताओं और लाभार्थियों के अभिलेख सख्त भूमिका-आधारित सर्वर पहुँच नियंत्रण के साथ सुरक्षित रखे जाते हैं। किसी भी विद्यार्थी या लाभार्थी की पहचान योग्य तस्वीरें बिना लिखित सहमति के सार्वजनिक नहीं की जातीं।
+            <?php else: ?>
+              Student, child, donor, researcher, and beneficiary records are stored privately with strict role-based server access control. Identifiable photographs of students or beneficiaries are never published publicly without documented consent.
+            <?php endif; ?>
           </p>
         </article>
       </div>
@@ -744,10 +756,14 @@ $audioRelPath = 'assets/audio/' . rawurlencode('anthemsong.mpeg');
         <article class="pub-card p-4 h-100" id="disclaimer">
           <div class="d-flex align-items-center gap-2 mb-2">
             <i class="bi bi-receipt fs-5" style="color: var(--pub-saffron-deep);" aria-hidden="true"></i>
-            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;">4. Donation, Refund &amp; Legal Disclaimer</h3>
+            <h3 class="pub-h3 mb-0" style="font-size: 1.05rem;"><?= $isHi ? '4. दान, धनवापसी एवं विधिक अस्वीकरण' : '4. Donation, Refund &amp; Legal Disclaimer' ?></h3>
           </div>
           <p class="small text-muted mb-0">
-            All contributions receive an official foundation receipt serial verifiable online. Refund or reconciliation requests are processed exclusively by authorised Accounts and Trustee approvers with audit logging. Tax-exemption claims apply only where statutory 80G registration is active and verified.
+            <?php if ($isHi): ?>
+              सभी योगदानों के लिए ऑनलाइन सत्यापन योग्य आधिकारिक रसीद क्रमांक जारी किया जाता है। धनवापसी या लेखा समाधान अनुरोध केवल अधिकृत लेखा और न्यासी अनुमोदकों द्वारा ऑडिट लॉग के साथ संसाधित किए जाते हैं। कर-छूट के दावे केवल सक्रिय एवं सत्यापित 80G पंजीकरण होने पर ही लागू होते हैं।
+            <?php else: ?>
+              All contributions receive an official foundation receipt serial verifiable online. Refund or reconciliation requests are processed exclusively by authorised Accounts and Trustee approvers with audit logging. Tax-exemption claims apply only where statutory 80G registration is active and verified.
+            <?php endif; ?>
           </p>
         </article>
       </div>

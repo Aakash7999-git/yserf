@@ -6,6 +6,7 @@ namespace Yserf\Services;
 
 use PDO;
 use RuntimeException;
+use Yserf\Core\Translator;
 
 /**
  * Single server-side source of truth for dynamic Course, Certification,
@@ -253,7 +254,7 @@ final class PricingService
      */
     public static function programCatalog(PDO $pdo, bool $publishedOnly = true): array
     {
-        $sql = 'SELECT p.*, d.name_en AS dept_name_en
+        $sql = 'SELECT p.*, d.name_en AS dept_name_en, d.name_hi AS dept_name_hi
                 FROM programs p
                 LEFT JOIN departments d ON d.id = p.department_id';
         if ($publishedOnly) {
@@ -306,14 +307,21 @@ final class PricingService
                     'title_en' => $ic['title_en'],
                     'title_hi' => $ic['title_hi'] ?: $ic['title_en'],
                     'category_en' => (string) ($ic['category_en'] ?? ''),
+                    'category_hi' => (string) (($ic['category_hi'] ?? '') ?: ($ic['category_en'] ?? '')),
                     'description_en' => (string) ($ic['description_en'] ?? ''),
+                    'description_hi' => (string) (($ic['description_hi'] ?? '') ?: ($ic['description_en'] ?? '')),
                     'eligibility' => (string) ($ic['eligibility'] ?? ''),
+                    'eligibility_hi' => Translator::labelBi((string) ($ic['eligibility'] ?? '')),
                     'mode' => (string) ($ic['mode'] ?? 'Hybrid / Classroom'),
+                    'mode_hi' => Translator::labelBi((string) ($ic['mode'] ?? 'Hybrid / Classroom')),
                     'certificate_type' => (string) ($ic['certificate_type'] ?? 'YSERF QR Certificate'),
+                    'certificate_type_hi' => Translator::labelBi((string) ($ic['certificate_type'] ?? 'YSERF QR Certificate')),
                     'faculty_name' => (string) ($ic['faculty_name'] ?? 'YSERF Faculty'),
                     'duration' => $ic['duration'],
+                    'duration_hi' => Translator::labelBi((string) ($ic['duration'] ?? '')),
                     'duration_hours' => $pr['duration_hours'],
                     'skill_level' => $pr['skill_level'],
+                    'skill_level_hi' => Translator::labelBi((string) ($pr['skill_level'] ?? '')),
                     'course_fee' => $pr['current_tuition'],
                     'is_free' => $pr['is_free'],
                 ];
@@ -438,8 +446,11 @@ final class PricingService
                 'program_id' => (int) $program['id'],
                 'item_code' => $program['code'],
                 'item_title' => $program['title_en'],
+                'item_title_hi' => $program['title_hi'] ?: $program['title_en'],
                 'skill_level' => $program['skill_level'],
+                'skill_level_hi' => Translator::labelBi((string) ($program['skill_level'] ?? '')),
                 'duration' => $program['duration_label'],
+                'duration_hi' => Translator::labelBi((string) ($program['duration_label'] ?? '')),
                 'is_free' => ($finalPayable <= 0.0),
                 'base_tuition' => $prData['combined_original'],
                 'auto_promo_discount' => $prData['savings_amount'],
@@ -523,9 +534,13 @@ final class PricingService
             'program_id' => null,
             'item_code' => $course['code'],
             'item_title' => $course['title_en'],
+            'item_title_hi' => $course['title_hi'] ?: $course['title_en'],
             'category_en' => $course['category_en'],
+            'category_hi' => $course['category_hi'] ?: $course['category_en'],
             'skill_level' => $p['skill_level'],
+            'skill_level_hi' => Translator::labelBi((string) ($p['skill_level'] ?? '')),
             'duration' => $course['duration'],
+            'duration_hi' => Translator::labelBi((string) ($course['duration'] ?? '')),
             'duration_hours' => $p['duration_hours'],
             'is_free' => ($finalPayable <= 0.0),
             'base_tuition' => $p['original_tuition'],

@@ -246,7 +246,7 @@
   font-size: 0.68rem;
   color: #686868;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.32;
   margin-top: 1px;
   white-space: nowrap;
   overflow: hidden;
@@ -284,6 +284,17 @@
   cursor: pointer;
 }
 
+@media (min-width: 1200px) and (max-width: 1360px) {
+  .pub-nav-link {
+    padding: 0.42rem 0.54rem;
+    font-size: 0.83rem;
+  }
+
+  .pub-brand-sub {
+    max-width: 220px;
+  }
+}
+
 .pub-nav-link:hover,
 .pub-nav-link:focus-visible {
   color: #A85E18;
@@ -301,6 +312,7 @@
   top: calc(100% + 8px);
   left: 0;
   min-width: 248px;
+  max-width: calc(100vw - 2rem);
   background: #FFFFFF;
   border: 1px solid #EAE2D7;
   border-top: 2.5px solid #D98A35;
@@ -317,6 +329,7 @@
 }
 
 @media (min-width: 1200px) {
+
   .pub-nav-item:hover>.pub-dropdown-menu,
   .pub-nav-item:focus-within>.pub-dropdown-menu,
   .pub-nav-item.open>.pub-dropdown-menu {

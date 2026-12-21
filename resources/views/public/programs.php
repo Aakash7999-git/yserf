@@ -27,14 +27,14 @@ $initialProgramId = $preselectedProgramId > 0 ? $preselectedProgramId : (!empty(
 $initialCourseOption = ($preselectedOption === 'course_with_cert') ? 'course_with_cert' : 'course_only';
 
 $catStyles = [
-    'Computer & IT Courses'                  => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-pc-display',       'pillar' => $isHi ? 'शिक्षा एवं डिजिटल साक्षरता' : 'Education & Digital Literacy',    'summary' => 'Foundational computing, office suites, GST accounting, and digital productivity tracks.'],
-    'Programming & Technology'               => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-code-slash',       'pillar' => $isHi ? 'तकनीकी एवं सॉफ्टवेयर नवाचार' : 'Technology & Engineering Labs',    'summary' => 'Structured software engineering, web technologies, data science, AI, and security labs.'],
-    'Digital Skills & Graphic Design'        => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-palette2',         'pillar' => $isHi ? 'मीडिया एवं रचनात्मक कौशल' : 'Creative & Digital Outreach',      'summary' => 'Visual communication, DTP, multimedia editing, UI web design, and digital outreach tools.'],
-    'Education & Teaching Courses'           => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-mortarboard',      'pillar' => $isHi ? 'शैक्षणिक एवं संकाय विकास' : 'Education & Academic Development', 'summary' => 'Classroom pedagogy, bilingual communication, foundational STEM, and ed-tech readiness.'],
-    'Professional & Office Management'       => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-briefcase',        'pillar' => $isHi ? 'व्यावसायिक एवं प्रशासनिक दक्षता' : 'Career & Institutional Governance', 'summary' => 'Institutional administration, computerized accounting, HR coordination, and office operations.'],
-    'Research & Academic Programs'           => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-journal-richtext', 'pillar' => $isHi ? 'शोध, प्रकाशन एवं नवाचार' : 'Research & Innovation',            'summary' => 'Research methodology, academic writing, SPSS analytics, IPR, and publication ethics.'],
-    'Skill Development & Vocational Courses' => ['color' => '#A85E18', 'bg' => '#FBF3E9', 'icon' => 'bi-tools',            'pillar' => $isHi ? 'कौशल विकास एवं आजीविका' : 'Skill Development & Women Empowerment', 'summary' => 'Hands-on vocational trades, tailoring, electronics servicing, handicrafts, and self-employment.'],
-    'Social Welfare & Community Development' => ['color' => '#1F5B27', 'bg' => '#EAF3E8', 'icon' => 'bi-heart-pulse',      'pillar' => $isHi ? 'समाज कल्याण एवं ग्रामीण स्वास्थ्य' : 'Community Welfare, Health & Environment', 'summary' => 'Community leadership, SHG mobilization, financial literacy, public hygiene, and NGO administration.'],
+    'Computer & IT Courses'                  => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-pc-display',       'pillar' => $isHi ? 'शिक्षा एवं डिजिटल साक्षरता' : 'Education & Digital Literacy',    'summary' => $isHi ? 'बुनियादी कंप्यूटर, एमएस ऑफ़िस, जीएसटी लेखांकन और डिजिटल उत्पादकता प्रशिक्षण।' : 'Foundational computing, office suites, GST accounting, and digital productivity tracks.'],
+    'Programming & Technology'               => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-code-slash',       'pillar' => $isHi ? 'तकनीकी एवं सॉफ्टवेयर नवाचार' : 'Technology & Engineering Labs',    'summary' => $isHi ? 'संरचित सॉफ़्टवेयर इंजीनियरिंग, वेब तकनीक, डेटा साइंस, एआई एवं साइबर सुरक्षा लैब्स।' : 'Structured software engineering, web technologies, data science, AI, and security labs.'],
+    'Digital Skills & Graphic Design'        => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-palette2',         'pillar' => $isHi ? 'मीडिया एवं रचनात्मक कौशल' : 'Creative & Digital Outreach',      'summary' => $isHi ? 'ग्राफ़िक डिज़ाइन, डीटीपी, वीडियो संपादन, वेबसाइट डिज़ाइन और डिजिटल संचार उपकरण।' : 'Visual communication, DTP, multimedia editing, UI web design, and digital outreach tools.'],
+    'Education & Teaching Courses'           => ['color' => '#1D4E89', 'bg' => '#EAF3FC', 'icon' => 'bi-mortarboard',      'pillar' => $isHi ? 'शैक्षणिक एवं संकाय विकास' : 'Education & Academic Development', 'summary' => $isHi ? 'कक्षा शिक्षण पद्धति, द्विभाषी संवाद, प्राथमिक गणित-विज्ञान और एड-टेक दक्षता।' : 'Classroom pedagogy, bilingual communication, foundational STEM, and ed-tech readiness.'],
+    'Professional & Office Management'       => ['color' => '#53359B', 'bg' => '#F0ECFA', 'icon' => 'bi-briefcase',        'pillar' => $isHi ? 'व्यावसायिक एवं प्रशासनिक दक्षता' : 'Career & Institutional Governance', 'summary' => $isHi ? 'संस्थागत प्रशासन, कंप्यूटरीकृत लेखांकन, मानव संसाधन समन्वय और कार्यालय संचालन।' : 'Institutional administration, computerized accounting, HR coordination, and office operations.'],
+    'Research & Academic Programs'           => ['color' => '#0F6A62', 'bg' => '#E5F3F0', 'icon' => 'bi-journal-richtext', 'pillar' => $isHi ? 'शोध, प्रकाशन एवं नवाचार' : 'Research & Innovation',            'summary' => $isHi ? 'अनुसंधान पद्धति, शैक्षणिक लेखन, SPSS सांख्यिकीय विश्लेषण, आईपीआर और प्रकाशन नैतिकता।' : 'Research methodology, academic writing, SPSS analytics, IPR, and publication ethics.'],
+    'Skill Development & Vocational Courses' => ['color' => '#A85E18', 'bg' => '#FBF3E9', 'icon' => 'bi-tools',            'pillar' => $isHi ? 'कौशल विकास एवं आजीविका' : 'Skill Development & Women Empowerment', 'summary' => $isHi ? 'व्यावहारिक व्यवसायिक प्रशिक्षण — सिलाई, इलेक्ट्रॉनिक्स मरम्मत, हस्तशिल्प एवं स्वरोज़गार।' : 'Hands-on vocational trades, tailoring, electronics servicing, handicrafts, and self-employment.'],
+    'Social Welfare & Community Development' => ['color' => '#1F5B27', 'bg' => '#EAF3E8', 'icon' => 'bi-heart-pulse',      'pillar' => $isHi ? 'समाज कल्याण एवं ग्रामीण स्वास्थ्य' : 'Community Welfare, Health & Environment', 'summary' => $isHi ? 'सामुदायिक नेतृत्व, एसएचजी संगठन, वित्तीय साक्षरता, जन-स्वास्थ्य और एनजीओ प्रबंधन।' : 'Community leadership, SHG mobilization, financial literacy, public hygiene, and NGO administration.'],
 ];
 
 $categories = [];
@@ -49,7 +49,7 @@ foreach ($courses as $c) {
         $catExamples[$en] = [];
     }
     if (count($catExamples[$en]) < 3) {
-        $catExamples[$en][] = (string) $c['title_en'];
+        $catExamples[$en][] = Translator::bi((string) $c['title_en'], $c['title_hi'] ?? null);
     }
     if (!empty($c['pricing']['is_free'])) {
         $freeCourseCount++;
@@ -58,7 +58,9 @@ foreach ($courses as $c) {
 $maxCatCount = !empty($catCounts) ? max($catCounts) : 1;
 
 View::partial('public/_page_hero', [
-    'eyebrow' => count($programs) . ' Programs &bull; ' . count($courses) . ' Courses &bull; FDPs, Admissions &amp; Fellowships',
+    'eyebrow' => $isHi
+        ? count($programs) . ' कार्यक्रम &bull; ' . count($courses) . ' पाठ्यक्रम &bull; एफडीपी, प्रवेश एवं फ़ेलोशिप'
+        : count($programs) . ' Programs &bull; ' . count($courses) . ' Courses &bull; FDPs, Admissions &amp; Fellowships',
     'title' => $isHi ? 'एकीकृत कार्यक्रम, पाठ्यक्रम, प्रवेश एवं सम्मान' : 'Institutional Programs, Courses, Admissions & Fellowships',
     'subtitle' => $isHi
         ? 'युवा शक्ति फाउंडेशन के सभी करियर कार्यक्रम, 73 पाठ्यक्रम, ऑनलाइन शुल्क व प्रवेश प्रक्रिया, संकाय विकास आयोजन (FDP) और न्यास पुरस्कार एक ही सुव्यवस्थित पृष्ठ पर।'
@@ -187,8 +189,8 @@ View::partial('public/_page_hero', [
               <div class="col-sm-6">
                 <button type="button" class="pub-course-cat-bar" data-jump-course-cat="<?= View::e($en) ?>">
                   <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                    <span class="small fw-bold text-truncate d-inline-flex align-items-center gap-1" style="color: #252525;">
-                      <i class="bi <?= View::e($st['icon']) ?>" style="color: <?= View::e($st['color']) ?>;" aria-hidden="true"></i>
+                    <span class="small fw-bold d-inline-flex align-items-start gap-1" style="color: #252525; line-height: 1.35;">
+                      <i class="bi <?= View::e($st['icon']) ?> mt-1 flex-shrink-0" style="color: <?= View::e($st['color']) ?>;" aria-hidden="true"></i>
                       <span><?= View::e($isHi ? $hi : $en) ?></span>
                     </span>
                     <span class="badge rounded-pill flex-shrink-0" style="background: <?= View::e($st['bg']) ?>; color: <?= View::e($st['color']) ?>; font-size: 0.72rem;">
@@ -226,7 +228,7 @@ View::partial('public/_page_hero', [
         <div class="d-flex flex-wrap gap-1">
           <?php foreach (array_slice($promotions, 0, 3) as $pm): ?>
             <span class="pub-price-disc-pill">
-              <i class="bi bi-tag-fill me-1" aria-hidden="true"></i><?= View::e($pm['code']) ?>: <?= View::e($pm['title_en']) ?>
+              <i class="bi bi-tag-fill me-1" aria-hidden="true"></i><?= View::e($pm['code']) ?>: <?= View::e(Translator::bi((string) $pm['title_en'], $pm['title_hi'] ?? null)) ?>
             </span>
           <?php endforeach; ?>
         </div>
@@ -241,15 +243,20 @@ View::partial('public/_page_hero', [
         $enrollProgUrl = $app->url('index.php?page=programs&program_id=' . (int) $prog['id'] . '&option=program_bundle' . $langSuffix . '#sec-admissions');
         $titleText = Translator::bi($prog['title_en'], $prog['title_hi']);
         $descText = Translator::bi($prog['description_en'], $prog['description_hi']);
+        $deptDisplay = Translator::bi($prog['dept_name_en'] ?: 'YSERF Academic Wing', $prog['dept_name_hi'] ?? null);
+        $lvlDisplay = Translator::labelBi($prog['skill_level'] ?: 'Intermediate');
+        $durDisplay = Translator::labelBi((string) $prog['duration_label']);
         $eligList = [];
         $modeList = [];
         $primaryCategory = '';
         foreach ($prog['included_courses'] as $inc) {
-            if (!empty($inc['eligibility']) && !in_array($inc['eligibility'], $eligList, true)) {
-                $eligList[] = $inc['eligibility'];
+            $incElig = $isHi ? ($inc['eligibility_hi'] ?? $inc['eligibility']) : ($inc['eligibility'] ?? '');
+            $incMode = $isHi ? ($inc['mode_hi'] ?? $inc['mode']) : ($inc['mode'] ?? '');
+            if ($incElig !== '' && !in_array($incElig, $eligList, true)) {
+                $eligList[] = $incElig;
             }
-            if (!empty($inc['mode']) && !in_array($inc['mode'], $modeList, true)) {
-                $modeList[] = $inc['mode'];
+            if ($incMode !== '' && !in_array($incMode, $modeList, true)) {
+                $modeList[] = $incMode;
             }
             if ($primaryCategory === '' && !empty($inc['category_en'])) {
                 $primaryCategory = $inc['category_en'];
@@ -260,9 +267,10 @@ View::partial('public/_page_hero', [
             'code' => $prog['code'],
             'title' => $titleText,
             'description' => $descText,
-            'dept_name' => $prog['dept_name_en'] ?: 'YSERF Academic Wing',
-            'skill_level' => $prog['skill_level'] ?: 'Intermediate',
-            'duration_label' => $prog['duration_label'],
+            'dept_name' => $deptDisplay,
+            'skill_level' => $lvlDisplay,
+            'skill_slug' => $lvlSlug,
+            'duration_label' => $durDisplay,
             'img' => $imgUrl,
             'enroll_url' => $enrollProgUrl,
             'primary_category' => $primaryCategory,
@@ -279,16 +287,16 @@ View::partial('public/_page_hero', [
                    data-program-json="<?= View::e((string) json_encode($progPayload, JSON_UNESCAPED_UNICODE)) ?>"
                    style="border-top: 3px solid var(--pub-blue);">
             <div class="pub-course-card-media">
-              <img src="<?= View::e($imgUrl) ?>" alt="<?= View::e($prog['title_en']) ?>" loading="lazy">
-              <span class="pub-course-mode-badge"><?= $pp['course_count'] ?> Courses</span>
+              <img src="<?= View::e($imgUrl) ?>" alt="<?= View::e($titleText) ?>" loading="lazy">
+              <span class="pub-course-mode-badge"><?= $pp['course_count'] ?> <?= $isHi ? 'कोर्स' : 'Courses' ?></span>
               <span class="pub-course-code-badge"><?= View::e($prog['code']) ?></span>
             </div>
             <div class="card-body-compact d-flex flex-column flex-grow-1">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
                 <span class="pub-level-pill is-<?= View::e($lvlSlug) ?>">
-                  <i class="bi bi-bar-chart-fill" aria-hidden="true"></i><?= View::e($prog['skill_level']) ?>
+                  <i class="bi bi-bar-chart-fill" aria-hidden="true"></i><?= View::e($lvlDisplay) ?>
                 </span>
-                <span class="small fw-semibold text-muted" style="font-size: 0.72rem;"><i class="bi bi-clock me-1" aria-hidden="true"></i><?= View::e($prog['duration_label']) ?></span>
+                <span class="small fw-semibold text-muted" style="font-size: 0.72rem;"><i class="bi bi-clock me-1" aria-hidden="true"></i><?= View::e($durDisplay) ?></span>
               </div>
 
               <h3 class="pub-program-card-title mb-1">
@@ -301,16 +309,16 @@ View::partial('public/_page_hero', [
               <!-- Compact Key Highlights Strip (Full module breakdown inside Modal) -->
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-2 py-1 rounded border mb-2" style="background: #FAFAF8; border-color: #EAE2D7 !important; font-size: 0.71rem;">
                 <span style="color: #0F6A62; font-weight: 600;">
-                  <i class="bi bi-journal-check me-1" aria-hidden="true"></i><?= $pp['course_count'] ?> <?= $isHi ? 'मॉड्यूल' : 'Modules' ?> &bull; <?= (int) $pp['total_hours'] ?>h
+                  <i class="bi bi-journal-check me-1" aria-hidden="true"></i><?= $pp['course_count'] ?> <?= $isHi ? 'मॉड्यूल' : 'Modules' ?> &bull; <?= (int) $pp['total_hours'] ?><?= $isHi ? ' घंटे' : 'h' ?>
                 </span>
-                <span class="text-muted text-truncate" style="max-width: 130px;"><?= View::e($prog['dept_name_en'] ?: 'YSERF Wing') ?></span>
+                <span class="text-muted"><?= View::e($deptDisplay) ?></span>
               </div>
 
               <div class="pt-2 border-top">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                   <div>
                     <?php if ($pp['is_free']): ?>
-                      <span class="pub-price-free"><i class="bi bi-gift-fill" aria-hidden="true"></i>FREE</span>
+                      <span class="pub-price-free"><i class="bi bi-gift-fill" aria-hidden="true"></i><?= $isHi ? 'निःशुल्क' : 'FREE' ?></span>
                     <?php else: ?>
                       <?php if ($pp['savings_amount'] > 0): ?>
                         <div class="pub-price-old"><?= View::e($pp['display_combined']) ?></div>
@@ -318,14 +326,14 @@ View::partial('public/_page_hero', [
                       <div class="fw-bolder fs-6 lh-1" style="color: #252525;"><?= View::e($pp['display_price']) ?></div>
                     <?php endif; ?>
                   </div>
-                  <div class="text-end">
+                  <div class="text-sm-end">
                     <?php if ($pp['savings_pct'] > 0 && !$pp['is_free']): ?>
-                      <span class="pub-price-disc-pill">Save <?= (int) $pp['savings_pct'] ?>%</span>
+                      <span class="pub-price-disc-pill"><?= $isHi ? (int) $pp['savings_pct'] . '% बचत' : 'Save ' . (int) $pp['savings_pct'] . '%' ?></span>
                     <?php endif; ?>
                     <div class="mt-1">
                       <span class="pub-cert-chip <?= $pp['cert_included'] ? 'is-included' : 'is-optional' ?>" style="font-size: 0.65rem; padding: 0.12rem 0.4rem;">
                         <i class="bi <?= $pp['cert_included'] ? 'bi-patch-check-fill' : 'bi-award' ?>" aria-hidden="true"></i>
-                        <?= $pp['cert_included'] ? 'Cert Included' : 'Cert +₹' . number_format((float) $pp['cert_fee']) ?>
+                        <?= $pp['cert_included'] ? ($isHi ? 'प्रमाणपत्र शामिल' : 'Cert Included') : (($isHi ? 'प्रमाणपत्र +₹' : 'Cert +₹') . number_format((float) $pp['cert_fee'])) ?>
                       </span>
                     </div>
                   </div>
@@ -380,10 +388,10 @@ View::partial('public/_page_hero', [
                 <i class="bi bi-card-checklist me-1" aria-hidden="true"></i><?= $isHi ? 'प्रमुख विवरण एवं पात्रता' : 'Eligibility, Mode & Structure' ?>
               </div>
               <div class="d-grid gap-2 small" style="color: #414141;">
-                <div><strong style="color: #252525;">Duration &amp; Study Hours:</strong> <span id="pmModalDuration"></span></div>
-                <div><strong style="color: #252525;">Target Beneficiaries / Eligibility:</strong> <span id="pmModalElig"></span></div>
-                <div><strong style="color: #252525;">Training Mode:</strong> <span id="pmModalModes"></span></div>
-                <div><strong style="color: #252525;">Certification Credential:</strong> <span id="pmModalCertSummary"></span></div>
+                <div><strong style="color: #252525;"><?= $isHi ? 'अवधि एवं अध्ययन घंटे:' : 'Duration &amp; Study Hours:' ?></strong> <span id="pmModalDuration"></span></div>
+                <div><strong style="color: #252525;"><?= $isHi ? 'पात्रता / लक्षित शिक्षार्थी:' : 'Target Beneficiaries / Eligibility:' ?></strong> <span id="pmModalElig"></span></div>
+                <div><strong style="color: #252525;"><?= $isHi ? 'प्रशिक्षण माध्यम:' : 'Training Mode:' ?></strong> <span id="pmModalModes"></span></div>
+                <div><strong style="color: #252525;"><?= $isHi ? 'प्रमाणन विवरण:' : 'Certification Credential:' ?></strong> <span id="pmModalCertSummary"></span></div>
               </div>
             </div>
 
@@ -572,8 +580,8 @@ View::partial('public/_page_hero', [
 
     <div class="row g-3 align-items-center mb-3">
       <div class="col-lg-8">
-        <div class="d-flex flex-wrap gap-2" id="courseCategoryTabs" role="tablist" aria-label="Course Categories">
-          <button type="button" class="btn-pub-navy btn-sm course-cat-btn" data-cat="ALL">All (<?= count($courses) ?>)</button>
+        <div class="d-flex flex-wrap gap-2" id="courseCategoryTabs" role="tablist" aria-label="<?= $isHi ? 'पाठ्यक्रम श्रेणियाँ' : 'Course Categories' ?>">
+          <button type="button" class="btn-pub-navy btn-sm course-cat-btn" data-cat="ALL"><?= $isHi ? 'सभी' : 'All' ?> (<?= count($courses) ?>)</button>
           <?php foreach ($categories as $en => $hi): ?>
             <button type="button" class="btn btn-sm btn-outline-secondary course-cat-btn" data-cat="<?= View::e($en) ?>">
               <?= View::e($isHi ? $hi : $en) ?> (<?= $catCounts[$en] ?? 0 ?>)
@@ -584,7 +592,7 @@ View::partial('public/_page_hero', [
       <div class="col-lg-4">
         <div class="input-group">
           <span class="input-group-text border-end-0" style="background: #FFFFFF; border-color: #DCD4C8;"><i class="bi bi-search" style="color: #A85E18;"></i></span>
-          <input type="search" id="courseSearchInput" class="form-control border-start-0" style="border-color: #DCD4C8;" placeholder="<?= $isHi ? 'Python, Tally, SPSS, सिलाई खोजें...' : 'Search Python, Tally, SPSS, Tailoring...' ?>" aria-label="Search courses">
+          <input type="search" id="courseSearchInput" class="form-control border-start-0" style="border-color: #DCD4C8;" placeholder="<?= $isHi ? 'Python, Tally, SPSS, सिलाई खोजें...' : 'Search Python, Tally, SPSS, Tailoring...' ?>" aria-label="<?= $isHi ? 'पाठ्यक्रम खोजें' : 'Search courses' ?>">
         </div>
       </div>
     </div>
@@ -595,11 +603,11 @@ View::partial('public/_page_hero', [
         <?= $isHi ? 'स्तर / शुल्क:' : 'Filter by Level:' ?>
       </span>
       <button type="button" class="btn btn-sm btn-primary course-lvl-btn active" data-lvl="ALL"><?= $isHi ? 'सभी स्तर' : 'All Levels' ?></button>
-      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Beginner">Beginner</button>
-      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Intermediate">Intermediate</button>
-      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Advanced">Advanced</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Beginner"><?= $isHi ? 'प्रारंभिक' : 'Beginner' ?></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Intermediate"><?= $isHi ? 'मध्यम' : 'Intermediate' ?></button>
+      <button type="button" class="btn btn-sm btn-outline-secondary course-lvl-btn" data-lvl="Advanced"><?= $isHi ? 'उन्नत' : 'Advanced' ?></button>
       <button type="button" class="btn btn-sm btn-outline-success course-lvl-btn" data-lvl="FREE">
-        <i class="bi bi-gift-fill me-1" aria-hidden="true"></i>FREE Courses (<?= $freeCourseCount ?>)
+        <i class="bi bi-gift-fill me-1" aria-hidden="true"></i><?= $isHi ? 'निःशुल्क पाठ्यक्रम' : 'FREE Courses' ?> (<?= $freeCourseCount ?>)
       </button>
     </div>
 
@@ -608,16 +616,23 @@ View::partial('public/_page_hero', [
       <?php foreach ($courses as $course):
         $cEn = (string) $course['category_en'];
         $cLabel = $isHi ? ($course['category_hi'] ?: $cEn) : $cEn;
-        $st = $catStyles[$cEn] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)', 'icon' => 'bi-book', 'summary' => 'Structured YSERF certificate training programme.'];
+        $st = $catStyles[$cEn] ?? ['color' => '#4C8DFF', 'bg' => 'rgba(76, 141, 255, 0.16)', 'icon' => 'bi-book', 'summary' => ''];
         $imgRel = $course['image_path'] ?: 'assets/images/courses/it-classroom.webp';
         $imgUrl = $app->url($imgRel);
-        $faculty = $course['faculty_name'] ?: 'YSERF Faculty';
-        $mode = $course['mode'] ?: 'Hybrid / Classroom';
-        $cert = $course['certificate_type'] ?: 'YSERF QR Certificate';
+        $faculty = $isHi ? 'वाईएसईआरएफ संकाय (YSERF Faculty)' : ($course['faculty_name'] ?: 'YSERF Faculty');
+        $modeEn = $course['mode'] ?: 'Hybrid / Classroom';
+        $modeDisplay = Translator::labelBi($modeEn);
+        $certEn = $course['certificate_type'] ?: 'YSERF QR Certificate';
+        $certDisplay = Translator::labelBi($certEn);
         $pr = $course['pricing'];
         $lvlSlug = strtolower($pr['skill_level']);
-        $overviewText = trim((string) ($course['description_en'] ?: $st['summary']));
-        $searchBlob = strtolower($course['code'] . ' ' . $course['title_en'] . ' ' . $cEn . ' ' . $faculty . ' ' . $overviewText . ' ' . ($course['pricing_notes'] ?? ''));
+        $lvlDisplay = Translator::labelBi($pr['skill_level']);
+        $titleDisplay = Translator::bi((string) $course['title_en'], $course['title_hi'] ?? null);
+        $durDisplay = Translator::labelBi((string) $course['duration']);
+        $eligDisplay = Translator::labelBi((string) ($course['eligibility'] ?? ''));
+        $rawDesc = Translator::bi((string) ($course['description_en'] ?? ''), $course['description_hi'] ?? null);
+        $overviewText = trim($rawDesc) !== '' ? trim($rawDesc) : (string) $st['summary'];
+        $searchBlob = strtolower($course['code'] . ' ' . $course['title_en'] . ' ' . ($course['title_hi'] ?? '') . ' ' . $cEn . ' ' . $cLabel . ' ' . ($course['faculty_name'] ?? '') . ' ' . $overviewText . ' ' . ($course['pricing_notes'] ?? ''));
 
         $defaultOption = ($pr['certification_mode'] === 'included') ? 'course_with_cert' : 'course_only';
         $applyCourseOnlyUrl = $app->url('index.php?page=programs&course_id=' . (int) $course['id'] . '&option=course_only' . $langSuffix . '#sec-admissions');
@@ -628,9 +643,9 @@ View::partial('public/_page_hero', [
         } elseif ($pr['certification_mode'] === 'paid_optional') {
             $certStatusText = $isHi ? 'प्रमाणपत्र वैकल्पिक (+₹' . number_format($pr['cert_total_fee']) . ')' : 'Optional Cert +₹' . number_format($pr['cert_total_fee']);
         } elseif ($pr['certification_mode'] === 'premium_only') {
-            $certStatusText = 'Premium Eval +₹' . number_format($pr['cert_total_fee']);
+            $certStatusText = $isHi ? 'प्रीमियम मूल्यांकन (+₹' . number_format($pr['cert_total_fee']) . ')' : 'Premium Eval +₹' . number_format($pr['cert_total_fee']);
         } else {
-            $certStatusText = 'Participation Record';
+            $certStatusText = $isHi ? 'सहभागिता अभिलेख' : 'Participation Record';
         }
       ?>
         <div class="col-md-6 col-lg-4 d-flex course-item"
@@ -640,8 +655,8 @@ View::partial('public/_page_hero', [
              data-search="<?= View::e($searchBlob) ?>">
           <article class="pub-course-card w-100 d-flex flex-column" style="border-top: 3px solid <?= View::e($st['color']) ?>;">
             <div class="pub-course-card-media">
-              <img src="<?= View::e($imgUrl) ?>" alt="<?= View::e($course['title_en']) ?>" loading="lazy">
-              <span class="pub-course-mode-badge"><?= View::e($mode) ?></span>
+              <img src="<?= View::e($imgUrl) ?>" alt="<?= View::e($titleDisplay) ?>" loading="lazy">
+              <span class="pub-course-mode-badge"><?= View::e($modeDisplay) ?></span>
               <span class="pub-course-code-badge"><?= View::e($course['code']) ?></span>
             </div>
 
@@ -651,29 +666,29 @@ View::partial('public/_page_hero', [
                   <i class="bi <?= View::e($st['icon']) ?>" aria-hidden="true"></i>
                   <span><?= View::e($cLabel) ?></span>
                 </span>
-                <span class="pub-level-pill is-<?= View::e($lvlSlug) ?>"><?= View::e($pr['skill_level']) ?></span>
+                <span class="pub-level-pill is-<?= View::e($lvlSlug) ?>"><?= View::e($lvlDisplay) ?></span>
               </div>
 
               <h3 class="h6 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);">
-                <?= View::e($course['title_en']) ?>
+                <?= View::e($titleDisplay) ?>
               </h3>
 
-              <p class="small mb-2" style="color: #414141; font-size: 0.78rem; line-height: 1.45;">
+              <p class="small mb-2" style="color: #414141; font-size: 0.78rem; line-height: 1.48;">
                 <?= View::e($overviewText) ?>
               </p>
 
               <div class="d-grid gap-1 mb-2" style="font-size: 0.78rem;">
                 <div class="pub-course-meta-row">
                   <i class="bi bi-clock" style="color: <?= View::e($st['color']) ?>;" aria-hidden="true"></i>
-                  <span><strong><?= $isHi ? 'अवधि:' : 'Duration:' ?></strong> <?= View::e($course['duration']) ?> (<?= (int) $pr['duration_hours'] ?> hrs)</span>
+                  <span><strong><?= $isHi ? 'अवधि:' : 'Duration:' ?></strong> <?= View::e($durDisplay) ?> (<?= (int) $pr['duration_hours'] ?> <?= $isHi ? 'घंटे' : 'hrs' ?>)</span>
                 </div>
                 <div class="pub-course-meta-row">
                   <i class="bi bi-mortarboard" style="color: <?= View::e($st['color']) ?>;" aria-hidden="true"></i>
-                  <span><strong><?= $isHi ? 'पात्रता:' : 'Eligibility:' ?></strong> <?= View::e($course['eligibility']) ?></span>
+                  <span><strong><?= $isHi ? 'पात्रता:' : 'Eligibility:' ?></strong> <?= View::e($eligDisplay) ?></span>
                 </div>
                 <div class="pub-course-meta-row">
                   <i class="bi bi-patch-check" style="color: #0F6A62;" aria-hidden="true"></i>
-                  <span><strong><?= $isHi ? 'प्रमाणन:' : 'Certification:' ?></strong> <?= View::e($cert) ?></span>
+                  <span><strong><?= $isHi ? 'प्रमाणन:' : 'Certification:' ?></strong> <?= View::e($certDisplay) ?></span>
                 </div>
               </div>
 
@@ -684,19 +699,19 @@ View::partial('public/_page_hero', [
                       <?= $isHi ? 'नामांकन शुल्क' : 'Course Enrollment' ?>
                     </div>
                     <?php if ($pr['is_free']): ?>
-                      <div class="mt-1"><span class="pub-price-free"><i class="bi bi-gift-fill" aria-hidden="true"></i>FREE</span></div>
+                      <div class="mt-1"><span class="pub-price-free"><i class="bi bi-gift-fill" aria-hidden="true"></i><?= $isHi ? 'निःशुल्क' : 'FREE' ?></span></div>
                     <?php else: ?>
                       <div class="d-flex align-items-baseline gap-2 flex-wrap">
                         <span class="fw-bolder fs-6 lh-1" style="color: #252525;"><?= View::e($pr['display_price']) ?></span>
                         <?php if ($pr['discount_pct'] > 0): ?>
                           <span class="pub-price-old"><?= View::e($pr['display_original']) ?></span>
-                          <span class="pub-price-disc-pill"><?= (int) $pr['discount_pct'] ?>% OFF</span>
+                          <span class="pub-price-disc-pill"><?= (int) $pr['discount_pct'] ?>% <?= $isHi ? 'छूट' : 'OFF' ?></span>
                         <?php endif; ?>
                       </div>
                     <?php endif; ?>
                   </div>
 
-                  <div class="text-end">
+                  <div class="text-sm-end">
                     <span class="pub-cert-chip <?= $pr['certification_mode'] === 'included' ? 'is-included' : 'is-optional' ?>">
                       <i class="bi <?= $pr['certification_mode'] === 'included' ? 'bi-check-circle-fill' : 'bi-award' ?>" aria-hidden="true"></i>
                       <span><?= View::e($certStatusText) ?></span>
@@ -714,19 +729,19 @@ View::partial('public/_page_hero', [
                           class="btn-pub-outline btn-sm flex-grow-1 justify-content-center course-detail-btn"
                           data-course-id="<?= (int) $course['id'] ?>"
                           data-course-code="<?= View::e($course['code']) ?>"
-                          data-course-title="<?= View::e($course['title_en']) ?>"
+                          data-course-title="<?= View::e($titleDisplay) ?>"
                           data-course-cat="<?= View::e($cLabel) ?>"
                           data-course-cat-color="<?= View::e($st['color']) ?>"
                           data-course-cat-bg="<?= View::e($st['bg']) ?>"
                           data-course-img="<?= View::e($imgUrl) ?>"
                           data-course-overview="<?= View::e($overviewText) ?>"
-                          data-course-duration="<?= View::e($course['duration'] . ' (' . $pr['duration_hours'] . ' hrs)') ?>"
-                          data-course-level="<?= View::e($pr['skill_level']) ?>"
-                          data-course-elig="<?= View::e($course['eligibility']) ?>"
-                          data-course-mode="<?= View::e($mode) ?>"
+                          data-course-duration="<?= View::e($durDisplay . ' (' . $pr['duration_hours'] . ($isHi ? ' घंटे' : ' hrs') . ')') ?>"
+                          data-course-level="<?= View::e($lvlDisplay) ?>"
+                          data-course-elig="<?= View::e($eligDisplay) ?>"
+                          data-course-mode="<?= View::e($modeDisplay) ?>"
                           data-course-faculty="<?= View::e($faculty) ?>"
-                          data-course-cert="<?= View::e($cert) ?>"
-                          data-course-notes="<?= View::e((string) ($course['pricing_notes'] ?? '')) ?>"
+                          data-course-cert="<?= View::e($certDisplay) ?>"
+                          data-course-notes="<?= View::e($isHi ? '' : (string) ($course['pricing_notes'] ?? '')) ?>"
                           data-pricing-json="<?= View::e((string) json_encode($pr, JSON_UNESCAPED_UNICODE)) ?>"
                           data-apply-only-url="<?= View::e($applyCourseOnlyUrl) ?>"
                           data-apply-cert-url="<?= View::e($applyCourseCertUrl) ?>">
@@ -775,9 +790,9 @@ View::partial('public/_page_hero', [
               <img id="cdModalImg" src="" alt="Course Preview" class="w-100 h-100" style="object-fit: cover;">
             </div>
             <div class="d-grid gap-2 small">
-              <div class="p-2 rounded border bg-light"><strong>Duration:</strong> <span id="cdModalDuration"></span></div>
-              <div class="p-2 rounded border bg-light"><strong>Eligibility:</strong> <span id="cdModalElig"></span></div>
-              <div class="p-2 rounded border bg-light"><strong>Mode &amp; Faculty:</strong> <span id="cdModalMode"></span> &bull; <span id="cdModalFaculty"></span></div>
+              <div class="p-2 rounded border bg-light"><strong><?= $isHi ? 'अवधि:' : 'Duration:' ?></strong> <span id="cdModalDuration"></span></div>
+              <div class="p-2 rounded border bg-light"><strong><?= $isHi ? 'पात्रता:' : 'Eligibility:' ?></strong> <span id="cdModalElig"></span></div>
+              <div class="p-2 rounded border bg-light"><strong><?= $isHi ? 'माध्यम एवं संकाय:' : 'Mode &amp; Faculty:' ?></strong> <span id="cdModalMode"></span> &bull; <span id="cdModalFaculty"></span></div>
             </div>
           </div>
 
@@ -835,48 +850,55 @@ View::partial('public/_page_hero', [
               <h3 class="h5 fw-bold mb-1" style="color:var(--pub-navy); font-family: var(--pub-font-heading);">
                 <?= $isHi ? 'प्रवेश आवेदन एवं पैकेज चयन' : 'Admission & Fee Selection Form' ?>
               </h3>
-              <p class="small text-muted mb-0">All pricing, certification charges, and discounts are validated live by the YSERF server.</p>
+              <p class="small text-muted mb-0">
+                <?= $isHi ? 'सभी शुल्क, प्रमाणन प्रभार और छूट YSERF सर्वर द्वारा लाइव सत्यापित किए जाते हैं।' : 'All pricing, certification charges, and discounts are validated live by the YSERF server.' ?>
+              </p>
             </div>
           </div>
 
           <form id="publicAdmissionForm" class="row g-3">
             <div class="col-12">
-              <label class="form-label small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;">1. Enrollment Track Type *</label>
-              <div class="btn-group w-100" role="group" aria-label="Enrollment Track Type">
+              <label class="form-label small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;">
+                <?= $isHi ? '1. नामांकन विकल्प चुनें *' : '1. Enrollment Track Type *' ?>
+              </label>
+              <div class="btn-group w-100" role="group" aria-label="<?= $isHi ? 'नामांकन विकल्प' : 'Enrollment Track Type' ?>">
                 <input type="radio" class="btn-check" name="enrollMode" id="modeCourseRadio" value="course" <?= $initialMode === 'course' ? 'checked' : '' ?>>
                 <label class="btn btn-outline-primary fw-semibold" for="modeCourseRadio">
-                  <i class="bi bi-book me-1" aria-hidden="true"></i>Individual Course (<?= count($courses) ?>)
+                  <i class="bi bi-book me-1" aria-hidden="true"></i><?= $isHi ? 'एकल पाठ्यक्रम' : 'Individual Course' ?> (<?= count($courses) ?>)
                 </label>
 
                 <input type="radio" class="btn-check" name="enrollMode" id="modeProgramRadio" value="program" <?= $initialMode === 'program' ? 'checked' : '' ?> <?= empty($programs) ? 'disabled' : '' ?>>
                 <label class="btn btn-outline-primary fw-semibold" for="modeProgramRadio">
-                  <i class="bi bi-layers me-1" aria-hidden="true"></i>Program Bundle (<?= count($programs) ?>)
+                  <i class="bi bi-layers me-1" aria-hidden="true"></i><?= $isHi ? 'कार्यक्रम बंडल' : 'Program Bundle' ?> (<?= count($programs) ?>)
                 </label>
               </div>
             </div>
 
             <div class="col-12 <?= $initialMode === 'program' ? 'd-none' : '' ?>" id="admCourseGroup">
-              <label for="adm-course" class="form-label small fw-bold">Select Course *</label>
+              <label for="adm-course" class="form-label small fw-bold"><?= $isHi ? 'पाठ्यक्रम चुनें *' : 'Select Course *' ?></label>
               <select id="adm-course" class="form-select">
                 <?php foreach ($courses as $c):
                   $cp = $c['pricing'];
-                  $priceTag = $cp['is_free'] ? 'FREE' : PricingService::formatInr((float) $cp['course_only_total']);
+                  $priceTag = $cp['is_free'] ? ($isHi ? 'निःशुल्क' : 'FREE') : PricingService::formatInr((float) $cp['course_only_total']);
+                  $cTitleOpt = Translator::bi((string) $c['title_en'], $c['title_hi'] ?? null);
+                  $cLvlOpt = Translator::labelBi((string) $cp['skill_level']);
+                  $cDurOpt = Translator::labelBi((string) $c['duration']);
                 ?>
                   <option value="<?= (int) $c['id'] ?>" <?= (int) $c['id'] === $initialCourseId ? 'selected' : '' ?>>
-                    <?= View::e($c['code'] . ' — ' . $c['title_en'] . ' (' . $cp['skill_level'] . ' • ' . $c['duration'] . ' • ' . $priceTag . ')') ?>
+                    <?= View::e($c['code'] . ' — ' . $cTitleOpt . ' (' . $cLvlOpt . ' • ' . $cDurOpt . ' • ' . $priceTag . ')') ?>
                   </option>
                 <?php endforeach; ?>
               </select>
 
               <div class="mt-3 p-3 rounded border bg-light" id="admCertOptionWrap">
-                <div class="small fw-bold mb-2" style="color: #252525;">Certification Package Option</div>
+                <div class="small fw-bold mb-2" style="color: #252525;"><?= $isHi ? 'प्रमाणन पैकेज विकल्प' : 'Certification Package Option' ?></div>
                 <div class="row g-2">
                   <div class="col-sm-6">
                     <div class="form-check p-2 border rounded bg-white h-100">
                       <input class="form-check-input ms-1 me-2" type="radio" name="admCourseOption" id="optCourseOnly" value="course_only" <?= $initialCourseOption === 'course_only' ? 'checked' : '' ?>>
                       <label class="form-check-label small fw-semibold" for="optCourseOnly">
-                        Course Enrollment Only
-                        <div class="text-muted fw-normal" style="font-size: 0.74rem;">Tuition + registration only</div>
+                        <?= $isHi ? 'केवल पाठ्यक्रम नामांकन' : 'Course Enrollment Only' ?>
+                        <div class="text-muted fw-normal" style="font-size: 0.74rem;"><?= $isHi ? 'केवल शिक्षण एवं पंजीकरण शुल्क' : 'Tuition + registration only' ?></div>
                       </label>
                     </div>
                   </div>
@@ -884,8 +906,8 @@ View::partial('public/_page_hero', [
                     <div class="form-check p-2 border rounded bg-white h-100">
                       <input class="form-check-input ms-1 me-2" type="radio" name="admCourseOption" id="optCourseCert" value="course_with_cert" <?= $initialCourseOption === 'course_with_cert' ? 'checked' : '' ?>>
                       <label class="form-check-label small fw-semibold" for="optCourseCert">
-                        Course + YSERF Certification
-                        <div class="text-muted fw-normal" style="font-size: 0.74rem;" id="optCourseCertHint">Includes Exam, Issuance &amp; Practical</div>
+                        <?= $isHi ? 'पाठ्यक्रम + YSERF प्रमाणपत्र' : 'Course + YSERF Certification' ?>
+                        <div class="text-muted fw-normal" style="font-size: 0.74rem;" id="optCourseCertHint"><?= $isHi ? 'परीक्षा, प्रमाणपत्र जारी एवं प्रैक्टिकल शामिल' : 'Includes Exam, Issuance &amp; Practical' ?></div>
                       </label>
                     </div>
                   </div>
@@ -894,30 +916,32 @@ View::partial('public/_page_hero', [
             </div>
 
             <div class="col-12 <?= $initialMode === 'course' ? 'd-none' : '' ?>" id="admProgramGroup">
-              <label for="adm-program" class="form-label small fw-bold">Select Multi-Course Institutional Program *</label>
+              <label for="adm-program" class="form-label small fw-bold"><?= $isHi ? 'बहु-पाठ्यक्रम संस्थागत कार्यक्रम चुनें *' : 'Select Multi-Course Institutional Program *' ?></label>
               <select id="adm-program" class="form-select">
                 <?php foreach ($programs as $pg):
                   $pp = $pg['pricing'];
+                  $pgTitleOpt = Translator::bi((string) $pg['title_en'], $pg['title_hi'] ?? null);
+                  $pgDisp = $pp['is_free'] ? ($isHi ? 'निःशुल्क' : 'FREE') : $pp['display_price'];
                 ?>
                   <option value="<?= (int) $pg['id'] ?>" <?= (int) $pg['id'] === $initialProgramId ? 'selected' : '' ?>>
-                    <?= View::e($pg['code'] . ' — ' . $pg['title_en'] . ' (' . $pp['course_count'] . ' Courses • ' . $pp['display_price'] . ')') ?>
+                    <?= View::e($pg['code'] . ' — ' . $pgTitleOpt . ' (' . $pp['course_count'] . ($isHi ? ' कोर्स • ' : ' Courses • ') . $pgDisp . ')') ?>
                   </option>
                 <?php endforeach; ?>
               </select>
             </div>
 
             <div class="col-12">
-              <label for="adm-promo" class="form-label small fw-bold">Scholarship / Promotional Code (Optional)</label>
+              <label for="adm-promo" class="form-label small fw-bold"><?= $isHi ? 'छात्रवृत्ति / प्रचार कोड (वैकल्पिक)' : 'Scholarship / Promotional Code (Optional)' ?></label>
               <div class="input-group">
-                <input type="text" id="adm-promo" class="form-control text-uppercase" placeholder="e.g. MERIT20, SHAKTI25, RESEARCH15">
-                <button type="button" id="admApplyPromoBtn" class="btn btn-outline-primary fw-semibold">Apply</button>
+                <input type="text" id="adm-promo" class="form-control text-uppercase" placeholder="<?= $isHi ? 'उदा. MERIT20, SHAKTI25, RESEARCH15' : 'e.g. MERIT20, SHAKTI25, RESEARCH15' ?>">
+                <button type="button" id="admApplyPromoBtn" class="btn btn-outline-primary fw-semibold"><?= $isHi ? 'लागू करें' : 'Apply' ?></button>
               </div>
               <div id="adm-promo-status" class="small mt-1"></div>
               <?php if (!empty($promotions)): ?>
                 <div class="d-flex flex-wrap gap-1 mt-2">
                   <?php foreach ($promotions as $pm): ?>
                     <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 adm-promo-chip" data-code="<?= View::e($pm['code']) ?>" style="font-size: 0.72rem;">
-                      Use <?= View::e($pm['code']) ?>
+                      <?= $isHi ? 'लागू करें:' : 'Use' ?> <?= View::e($pm['code']) ?>
                     </button>
                   <?php endforeach; ?>
                 </div>
@@ -925,42 +949,44 @@ View::partial('public/_page_hero', [
             </div>
 
             <div class="col-12 pt-2 border-top">
-              <div class="small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;">2. Applicant Particulars</div>
+              <div class="small fw-bold text-uppercase" style="color: #0B7A70; letter-spacing: 0.04em;"><?= $isHi ? '2. आवेदक का विवरण' : '2. Applicant Particulars' ?></div>
             </div>
 
             <div class="col-md-6">
-              <label for="adm-name" class="form-label small fw-bold">Applicant Full Name *</label>
-              <input type="text" id="adm-name" class="form-control" required placeholder="e.g. Ananya Verma">
+              <label for="adm-name" class="form-label small fw-bold"><?= $isHi ? 'आवेदक का पूरा नाम *' : 'Applicant Full Name *' ?></label>
+              <input type="text" id="adm-name" class="form-control" required placeholder="<?= $isHi ? 'उदा. अनन्या वर्मा' : 'e.g. Ananya Verma' ?>">
             </div>
             <div class="col-md-6">
-              <label for="adm-dob" class="form-label small fw-bold">Date of Birth *</label>
+              <label for="adm-dob" class="form-label small fw-bold"><?= $isHi ? 'जन्म तिथि *' : 'Date of Birth *' ?></label>
               <input type="date" id="adm-dob" class="form-control" required>
             </div>
             <div class="col-md-6">
-              <label for="adm-guardian" class="form-label small fw-bold">Father's / Guardian's Name *</label>
-              <input type="text" id="adm-guardian" class="form-control" required placeholder="e.g. Rajeshwar Verma">
+              <label for="adm-guardian" class="form-label small fw-bold"><?= $isHi ? 'पिता / अभिभावक का नाम *' : "Father's / Guardian's Name *" ?></label>
+              <input type="text" id="adm-guardian" class="form-control" required placeholder="<?= $isHi ? 'उदा. राजेश्वर वर्मा' : 'e.g. Rajeshwar Verma' ?>">
             </div>
             <div class="col-md-6">
-              <label for="adm-mother" class="form-label small fw-bold">Mother's Name</label>
-              <input type="text" id="adm-mother" class="form-control" placeholder="e.g. Sunita Verma">
+              <label for="adm-mother" class="form-label small fw-bold"><?= $isHi ? 'माता का नाम' : "Mother's Name" ?></label>
+              <input type="text" id="adm-mother" class="form-control" placeholder="<?= $isHi ? 'उदा. सुनीता वर्मा' : 'e.g. Sunita Verma' ?>">
             </div>
             <div class="col-md-6">
-              <label for="adm-email" class="form-label small fw-bold">Email Address *</label>
+              <label for="adm-email" class="form-label small fw-bold"><?= $isHi ? 'ईमेल पता *' : 'Email Address *' ?></label>
               <input type="email" id="adm-email" class="form-control" required placeholder="applicant@example.org">
             </div>
             <div class="col-md-6">
-              <label for="adm-phone" class="form-label small fw-bold">Mobile Number *</label>
+              <label for="adm-phone" class="form-label small fw-bold"><?= $isHi ? 'मोबाइल नंबर *' : 'Mobile Number *' ?></label>
               <input type="tel" id="adm-phone" class="form-control" required placeholder="+91 98390 11223">
             </div>
             <div class="col-12">
-              <label for="adm-address" class="form-label small fw-bold">Residential Address</label>
-              <input type="text" id="adm-address" class="form-control" placeholder="House No., Locality, District, State, PIN">
+              <label for="adm-address" class="form-label small fw-bold"><?= $isHi ? 'आवासीय पता' : 'Residential Address' ?></label>
+              <input type="text" id="adm-address" class="form-control" placeholder="<?= $isHi ? 'मकान नं., मोहल्ला/ग्राम, जिला, राज्य, पिन कोड' : 'House No., Locality, District, State, PIN' ?>">
             </div>
             <div class="col-12">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="adm-consent" required>
                 <label class="form-check-label small text-muted" for="adm-consent">
-                  I confirm that all submitted information is accurate and consent to YSERF processing this admission and fee summary under institutional privacy guidelines.
+                  <?= $isHi
+                      ? 'मैं पुष्टि करता/करती हूँ कि प्रस्तुत सभी विवरण सत्य हैं और संस्थागत गोपनीयता नीति के अंतर्गत प्रवेश एवं शुल्क प्रक्रिया की सहमति देता/देती हूँ।'
+                      : 'I confirm that all submitted information is accurate and consent to YSERF processing this admission and fee summary under institutional privacy guidelines.' ?>
                 </label>
               </div>
             </div>
@@ -969,11 +995,11 @@ View::partial('public/_page_hero', [
               <div id="adm-pay-actions" class="mt-2 d-none">
                 <button type="button" id="admRazorpayBtn" class="btn-pub-gold">
                   <i class="bi bi-credit-card-2-front-fill" aria-hidden="true"></i>
-                  <span id="admRazorpayBtnText">Proceed to Secure Online Payment</span>
+                  <span id="admRazorpayBtnText"><?= $isHi ? 'सुरक्षित ऑनलाइन भुगतान पर जाएँ' : 'Proceed to Secure Online Payment' ?></span>
                 </button>
               </div>
               <button type="submit" id="admSubmitBtn" class="btn-pub-navy mt-1">
-                <i class="bi bi-send-check" aria-hidden="true"></i><span>Submit Admission Application &amp; Lock Fee</span>
+                <i class="bi bi-send-check" aria-hidden="true"></i><span><?= $isHi ? 'प्रवेश आवेदन जमा करें एवं शुल्क लॉक करें' : 'Submit Admission Application &amp; Lock Fee' ?></span>
               </button>
             </div>
           </form>
@@ -983,45 +1009,59 @@ View::partial('public/_page_hero', [
       <div class="col-lg-5 d-grid gap-3">
         <div class="pub-card p-4" style="border-top: 4px solid #D98A35;" id="admQuoteCard">
           <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-            <span class="pub-kicker mb-0">Live Checkout Breakdown</span>
-            <span class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;" id="quoteOptionBadge">Course</span>
+            <span class="pub-kicker mb-0"><?= $isHi ? 'लाइव शुल्क विवरण' : 'Live Checkout Breakdown' ?></span>
+            <span class="badge rounded-pill" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;" id="quoteOptionBadge"><?= $isHi ? 'कोर्स' : 'Course' ?></span>
           </div>
-          <h3 class="h5 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);" id="quoteItemTitle">Loading fee breakdown...</h3>
+          <h3 class="h5 fw-bold mb-1" style="color: #252525; font-family: var(--pub-font-heading);" id="quoteItemTitle"><?= $isHi ? 'शुल्क विवरण लोड हो रहा है...' : 'Loading fee breakdown...' ?></h3>
           <div class="small text-muted mb-3" id="quoteItemMeta"></div>
 
           <div id="quoteRowsContainer" class="mb-3"></div>
 
           <div id="quoteIncludedCoursesWrap" class="mb-3 p-2 rounded bg-light border d-none">
-            <div class="small fw-bold mb-1" style="color: #0F6A62;">Courses Included in Program:</div>
+            <div class="small fw-bold mb-1" style="color: #0F6A62;"><?= $isHi ? 'कार्यक्रम में शामिल पाठ्यक्रम:' : 'Courses Included in Program:' ?></div>
             <ul id="quoteIncludedCoursesList" class="list-unstyled small mb-0 d-grid gap-1"></ul>
           </div>
 
           <div class="p-3 rounded border d-flex justify-content-between align-items-center" style="background: #FBF3E9; border-color: #EBD1B0 !important;">
             <div>
-              <div class="small fw-bold text-uppercase" style="color: #A85E18; font-size: 0.72rem; letter-spacing: 0.04em;">Total Payable Amount</div>
-              <div class="small text-muted" style="font-size: 0.72rem;">Server-verified INR total</div>
+              <div class="small fw-bold text-uppercase" style="color: #A85E18; font-size: 0.72rem; letter-spacing: 0.04em;"><?= $isHi ? 'कुल देय राशि' : 'Total Payable Amount' ?></div>
+              <div class="small text-muted" style="font-size: 0.72rem;"><?= $isHi ? 'सर्वर-सत्यापित कुल शुल्क (INR)' : 'Server-verified INR total' ?></div>
             </div>
             <div class="fs-3 fw-bolder lh-1" style="color: #252525;" id="quoteFinalAmount">₹0</div>
           </div>
         </div>
 
         <div class="pub-card p-3 p-md-4">
-          <h4 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><i class="bi bi-list-check me-2" style="color:#D98A35;"></i>7-Step Academic &amp; Credential Lifecycle</h4>
+          <h4 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><i class="bi bi-list-check me-2" style="color:#D98A35;"></i><?= $isHi ? 'प्रवेश से प्रमाणपत्र तक 7-चरणीय प्रक्रिया' : '7-Step Academic &amp; Credential Lifecycle' ?></h4>
           <ol class="small text-muted d-grid gap-1 ps-3 mb-0">
-            <li><strong>Application &amp; Locked Fee:</strong> Fee &amp; scholarship snapshot saved immutably.</li>
-            <li><strong>Coordinator Verification:</strong> Admission Coordinator verifies eligibility and records.</li>
-            <li><strong>Registration &amp; Enrolment:</strong> Unique Registration &amp; Enrolment numbers assigned.</li>
-            <li><strong>Student ID Card:</strong> QR-verified ID card issued in the Document Studio.</li>
-            <li><strong>Attendance &amp; Assessments:</strong> Faculty records attendance and marks.</li>
-            <li><strong>Marksheet Generation:</strong> Verified marksheet published to Student Portal.</li>
-            <li><strong>Course Certificate:</strong> Final QR-verifiable YSERF completion certificate issued.</li>
+            <?php if ($isHi): ?>
+              <li><strong>आवेदन एवं लॉक शुल्क:</strong> शुल्क व छात्रवृत्ति छूट स्थायी रूप से दर्ज होती है।</li>
+              <li><strong>समन्वयक सत्यापन:</strong> प्रवेश समन्वयक पात्रता और अभिलेखों की जाँच करते हैं।</li>
+              <li><strong>पंजीकरण एवं नामांकन:</strong> विशिष्ट पंजीकरण एवं नामांकन संख्या आवंटित होती है।</li>
+              <li><strong>विद्यार्थी पहचान पत्र:</strong> डॉक्यूमेंट स्टूडियो से क्यूआर-सत्यापित आईडी कार्ड जारी होता है।</li>
+              <li><strong>उपस्थिति एवं मूल्यांकन:</strong> संकाय द्वारा उपस्थिति और अंक दर्ज किए जाते हैं।</li>
+              <li><strong>अंकपत्र प्रकाशन:</strong> सत्यापित अंकपत्र विद्यार्थी पोर्टल पर उपलब्ध होता है।</li>
+              <li><strong>पाठ्यक्रम प्रमाणपत्र:</strong> अंतिम क्यूआर-सत्यापित पूर्णता प्रमाणपत्र जारी किया जाता है।</li>
+            <?php else: ?>
+              <li><strong>Application &amp; Locked Fee:</strong> Fee &amp; scholarship snapshot saved immutably.</li>
+              <li><strong>Coordinator Verification:</strong> Admission Coordinator verifies eligibility and records.</li>
+              <li><strong>Registration &amp; Enrolment:</strong> Unique Registration &amp; Enrolment numbers assigned.</li>
+              <li><strong>Student ID Card:</strong> QR-verified ID card issued in the Document Studio.</li>
+              <li><strong>Attendance &amp; Assessments:</strong> Faculty records attendance and marks.</li>
+              <li><strong>Marksheet Generation:</strong> Verified marksheet published to Student Portal.</li>
+              <li><strong>Course Certificate:</strong> Final QR-verifiable YSERF completion certificate issued.</li>
+            <?php endif; ?>
           </ol>
         </div>
 
         <div class="pub-card p-3 p-md-4" style="background: #FBF3E9; border-color: #EBD1B0; border-top: 3px solid #D98A35;">
-          <h4 class="h6 fw-bold mb-1" style="color:#A85E18;">Already Enrolled?</h4>
-          <p class="small text-muted mb-3">Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.</p>
-          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-navy btn-sm">Open Student Portal Login</a>
+          <h4 class="h6 fw-bold mb-1" style="color:#A85E18;"><?= $isHi ? 'पहले से नामांकित हैं?' : 'Already Enrolled?' ?></h4>
+          <p class="small text-muted mb-3">
+            <?= $isHi
+                ? 'अपने आवेदन की स्थिति, उपस्थिति, अंकपत्र और शुल्क रसीदें देखने के लिए विद्यार्थी पोर्टल में लॉगिन करें।'
+                : 'Sign in to the Student Portal to check your application status, attendance, marksheets, and fee receipts.' ?>
+          </p>
+          <a href="<?= View::e($app->url('login.php?portal=student')) ?>" class="btn-pub-navy btn-sm"><?= $isHi ? 'विद्यार्थी पोर्टल लॉगिन' : 'Open Student Portal Login' ?></a>
         </div>
       </div>
     </div>
@@ -1035,7 +1075,9 @@ View::partial('public/_page_hero', [
       <div>
         <span class="pub-kicker"><?= $isHi ? 'कार्यशालाएँ एवं संकाय विकास आयोजन' : 'Academic & Community Gatherings' ?></span>
         <h2 class="pub-h2 mb-1"><?= $isHi ? 'एफडीपी, कार्यशालाएँ, संगोष्ठी एवं सम्मेलन' : 'FDPs, Workshops, Seminars & Conferences' ?></h2>
-        <p class="small text-muted mb-0">Register online for upcoming faculty development programs, symposia, and skill workshops.</p>
+        <p class="small text-muted mb-0">
+          <?= $isHi ? 'आगामी संकाय विकास कार्यक्रमों (FDP), संगोष्ठियों और कौशल कार्यशालाओं के लिए ऑनलाइन पंजीकरण करें।' : 'Register online for upcoming faculty development programs, symposia, and skill workshops.' ?>
+        </p>
       </div>
       <span class="small fw-semibold" style="color: #0F6A62;"><?= count($events) ?> <?= $isHi ? 'सक्रिय कार्यक्रम' : 'Scheduled Events' ?></span>
     </div>
@@ -1046,18 +1088,21 @@ View::partial('public/_page_hero', [
           <div id="event-<?= (int) $evt['id'] ?>" class="pub-card overflow-hidden">
             <div class="row g-0">
               <div class="col-md-5">
-                <img src="<?= View::e($app->url($evt['image_path'] ?: 'assets/images/events/conference-fdp.webp')) ?>" alt="<?= View::e($evt['title_en']) ?>" class="pub-event-card-img" loading="lazy">
+                <img src="<?= View::e($app->url($evt['image_path'] ?: 'assets/images/events/conference-fdp.webp')) ?>" alt="<?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?>" class="pub-event-card-img" loading="lazy">
               </div>
               <div class="col-md-7 p-3 p-md-4 d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge text-uppercase" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"><?= View::e($evt['event_type']) ?></span>
-                  <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> seats left</span>
+                  <span class="badge text-uppercase" style="background: #FBF3E9; color: #A85E18; border: 1px solid #EBD1B0;"><?= View::e(Translator::labelBi((string) $evt['event_type'])) ?></span>
+                  <span class="badge bg-success-subtle text-success"><?= (int) $evt['seats_available'] ?> <?= $isHi ? 'सीटें शेष' : 'seats left' ?></span>
                 </div>
                 <h3 class="h6 fw-bold mb-2" style="color:var(--pub-navy);"><?= View::e(Translator::bi($evt['title_en'], $evt['title_hi'])) ?></h3>
+                <?php if (!empty($evt['description_en']) || !empty($evt['description_hi'])): ?>
+                  <p class="small text-muted mb-2"><?= View::e(Translator::bi((string) ($evt['description_en'] ?? ''), $evt['description_hi'] ?? null)) ?></p>
+                <?php endif; ?>
                 <div class="small text-muted d-grid gap-1 mb-2">
-                  <div><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><?= View::e($evt['schedule_text']) ?></div>
+                  <div><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><?= View::e($isHi ? str_replace('Hybrid Mode', 'हाइब्रिड मोड', str_replace('Call for Papers Open', 'शोध पत्र आमंत्रित', str_replace('Abstract Submission Open', 'सारांश प्रस्तुति खुली', (string) $evt['schedule_text']))) : $evt['schedule_text']) ?></div>
                   <div><i class="bi bi-geo-alt me-1" aria-hidden="true"></i><?= View::e($evt['venue']) ?></div>
-                  <div><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Coordinator: <?= View::e($evt['coordinator_name']) ?></div>
+                  <div><i class="bi bi-person-badge me-1" aria-hidden="true"></i><?= $isHi ? 'समन्वयक:' : 'Coordinator:' ?> <?= View::e($evt['coordinator_name']) ?></div>
                 </div>
                 <div class="mt-auto pt-1">
                   <button type="button" class="pub-link-arrow small bg-transparent border-0 p-0" data-pick-event="<?= (int) $evt['id'] ?>">
@@ -1072,39 +1117,39 @@ View::partial('public/_page_hero', [
 
       <div class="col-lg-5">
         <div class="pub-card p-4">
-          <h3 class="h5 fw-bold mb-1" style="color:var(--pub-navy);">Event / FDP Registration</h3>
-          <p class="small text-muted mb-3">Reserve your seat and link your participation record.</p>
+          <h3 class="h5 fw-bold mb-1" style="color:var(--pub-navy);"><?= $isHi ? 'आयोजन / एफडीपी पंजीकरण' : 'Event / FDP Registration' ?></h3>
+          <p class="small text-muted mb-3"><?= $isHi ? 'अपना स्थान सुरक्षित करें और सहभागिता अभिलेख जोड़ें।' : 'Reserve your seat and link your participation record.' ?></p>
           <form id="publicEventRegForm" class="d-grid gap-3">
             <div>
-              <label for="evt-select" class="form-label small fw-bold">Select Program *</label>
+              <label for="evt-select" class="form-label small fw-bold"><?= $isHi ? 'कार्यक्रम चुनें *' : 'Select Program *' ?></label>
               <select id="evt-select" class="form-select" required>
                 <?php foreach ($events as $evt): ?>
-                  <option value="<?= (int) $evt['id'] ?>"><?= View::e(strtoupper($evt['event_type']) . ': ' . $evt['title_en']) ?></option>
+                  <option value="<?= (int) $evt['id'] ?>"><?= View::e(Translator::labelBi((string) $evt['event_type']) . ': ' . Translator::bi($evt['title_en'], $evt['title_hi'])) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
             <div>
-              <label for="evt-name" class="form-label small fw-bold">Participant Name *</label>
-              <input type="text" id="evt-name" class="form-control" required placeholder="e.g. Dr. Raghavendra Mishra">
+              <label for="evt-name" class="form-label small fw-bold"><?= $isHi ? 'प्रतिभागी का नाम *' : 'Participant Name *' ?></label>
+              <input type="text" id="evt-name" class="form-control" required placeholder="<?= $isHi ? 'उदा. डॉ. राघवेन्द्र मिश्रा' : 'e.g. Dr. Raghavendra Mishra' ?>">
             </div>
             <div>
-              <label for="evt-email" class="form-label small fw-bold">Email Address *</label>
+              <label for="evt-email" class="form-label small fw-bold"><?= $isHi ? 'ईमेल पता *' : 'Email Address *' ?></label>
               <input type="email" id="evt-email" class="form-control" required placeholder="participant@example.org">
             </div>
             <div>
-              <label for="evt-phone" class="form-label small fw-bold">Phone Number</label>
+              <label for="evt-phone" class="form-label small fw-bold"><?= $isHi ? 'फ़ोन नंबर' : 'Phone Number' ?></label>
               <input type="tel" id="evt-phone" class="form-control" placeholder="+91 98390 12345">
             </div>
             <div>
-              <label for="evt-role" class="form-label small fw-bold">Participation Role</label>
+              <label for="evt-role" class="form-label small fw-bold"><?= $isHi ? 'सहभागिता भूमिका' : 'Participation Role' ?></label>
               <select id="evt-role" class="form-select">
-                <option value="Delegate / Participant">Delegate / Participant</option>
-                <option value="Paper Presenter">Paper Presenter</option>
-                <option value="Faculty Trainee">Faculty Trainee</option>
+                <option value="Delegate / Participant"><?= $isHi ? 'प्रतिनिधि / प्रतिभागी' : 'Delegate / Participant' ?></option>
+                <option value="Paper Presenter"><?= $isHi ? 'शोध पत्र प्रस्तोता' : 'Paper Presenter' ?></option>
+                <option value="Faculty Trainee"><?= $isHi ? 'संकाय प्रशिक्षु' : 'Faculty Trainee' ?></option>
               </select>
             </div>
             <div id="evt-feedback" class="alert d-none mb-0" role="alert"></div>
-            <button type="submit" class="btn-pub-navy">Register Now</button>
+            <button type="submit" class="btn-pub-navy"><?= $isHi ? 'अभी पंजीकरण करें' : 'Register Now' ?></button>
           </form>
         </div>
       </div>
@@ -1116,49 +1161,53 @@ View::partial('public/_page_hero', [
 <section class="pub-section border-bottom" id="sec-awards">
   <div class="container">
     <div class="mb-3">
-      <span class="pub-kicker"><?= count($awardCategories) ?> Authorised Categories</span>
+      <span class="pub-kicker"><?= count($awardCategories) ?> <?= $isHi ? 'अधिकृत सम्मान श्रेणियाँ' : 'Authorised Categories' ?></span>
       <h2 class="pub-h2 mb-1"><?= $isHi ? 'पुरस्कार, फ़ेलोशिप एवं सम्मान' : 'Awards, Fellowships & Recognitions' ?></h2>
-      <p class="small text-muted mb-0">Honouring excellence in education, research, innovation, youth leadership, and social service.</p>
+      <p class="small text-muted mb-0">
+        <?= $isHi ? 'शिक्षा, अनुसंधान, नवाचार, युवा नेतृत्व और समाज सेवा में उत्कृष्ट योगदान का सम्मान।' : 'Honouring excellence in education, research, innovation, youth leadership, and social service.' ?>
+      </p>
     </div>
 
     <div class="row g-4">
       <div class="col-lg-5">
         <div class="pub-card p-4">
           <div class="rounded overflow-hidden mb-3 border" style="aspect-ratio: 16 / 9; max-height: 210px;">
-            <img src="<?= View::e($app->asset('images/awards/awards-ceremony.webp')) ?>" alt="YSERF Awards Ceremony" class="w-100 h-100 object-fit-cover" loading="lazy">
+            <img src="<?= View::e($app->asset('images/awards/awards-ceremony.webp')) ?>" alt="<?= $isHi ? 'युवा शक्ति सम्मान समारोह' : 'YSERF Awards Ceremony' ?>" class="w-100 h-100 object-fit-cover" loading="lazy">
           </div>
-          <h3 class="h5 fw-bold mb-1" style="color:var(--pub-navy);">Submit Award / Fellowship Nomination</h3>
-          <p class="small text-muted mb-3">Nominations are evaluated by the Jury Committee and recorded in the central registry.</p>
+          <h3 class="h5 fw-bold mb-1" style="color:var(--pub-navy);"><?= $isHi ? 'पुरस्कार / फ़ेलोशिप नामांकन जमा करें' : 'Submit Award / Fellowship Nomination' ?></h3>
+          <p class="small text-muted mb-3">
+            <?= $isHi ? 'प्राप्त नामांकनों का मूल्यांकन निर्णायक समिति द्वारा कर केंद्रीय अभिलेख में दर्ज किया जाता है।' : 'Nominations are evaluated by the Jury Committee and recorded in the central registry.' ?>
+          </p>
           <form id="publicAwardForm" class="d-grid gap-3">
             <div>
-              <label for="awd-nominee" class="form-label small fw-bold">Nominee Name *</label>
-              <input type="text" id="awd-nominee" class="form-control" required placeholder="e.g. Dr. Arvind Chaturvedi">
+              <label for="awd-nominee" class="form-label small fw-bold"><?= $isHi ? 'नामित व्यक्ति का नाम *' : 'Nominee Name *' ?></label>
+              <input type="text" id="awd-nominee" class="form-control" required placeholder="<?= $isHi ? 'उदा. डॉ. अरविन्द चतुर्वेदी' : 'e.g. Dr. Arvind Chaturvedi' ?>">
             </div>
             <div>
-              <label for="awd-email" class="form-label small fw-bold">Contact Email *</label>
+              <label for="awd-email" class="form-label small fw-bold"><?= $isHi ? 'संपर्क ईमेल *' : 'Contact Email *' ?></label>
               <input type="email" id="awd-email" class="form-control" required placeholder="nominee@example.org">
             </div>
             <div>
-              <label for="awd-cat" class="form-label small fw-bold">Award Category (<?= count($awardCategories) ?>) *</label>
+              <label for="awd-cat" class="form-label small fw-bold"><?= $isHi ? 'पुरस्कार श्रेणी' : 'Award Category' ?> (<?= count($awardCategories) ?>) *</label>
               <select id="awd-cat" class="form-select" required>
                 <?php foreach ($awardCategories as $cat): ?>
-                  <option value="<?= (int) $cat['id'] ?>"><?= View::e($cat['group_name'] . ' — ' . Translator::bi($cat['title_en'], $cat['title_hi'])) ?></option>
+                  <option value="<?= (int) $cat['id'] ?>"><?= View::e(Translator::labelBi((string) $cat['group_name']) . ' — ' . Translator::bi($cat['title_en'], $cat['title_hi'])) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
             <div>
-              <label for="awd-citation" class="form-label small fw-bold">Citation / Achievements *</label>
-              <textarea id="awd-citation" rows="3" class="form-control" required placeholder="Key contributions in education, research, or social welfare..."></textarea>
+              <label for="awd-citation" class="form-label small fw-bold"><?= $isHi ? 'प्रशस्ति एवं उपलब्धियाँ *' : 'Citation / Achievements *' ?></label>
+              <textarea id="awd-citation" rows="3" class="form-control" required placeholder="<?= $isHi ? 'शिक्षा, अनुसंधान या समाज कल्याण में प्रमुख योगदान का विवरण...' : 'Key contributions in education, research, or social welfare...' ?>"></textarea>
             </div>
             <div id="awd-feedback" class="alert d-none mb-0" role="alert"></div>
-            <button type="submit" class="btn-pub-navy">Submit Nomination</button>
+            <button type="submit" class="btn-pub-navy"><?= $isHi ? 'नामांकन जमा करें' : 'Submit Nomination' ?></button>
           </form>
         </div>
       </div>
 
       <div class="col-lg-7 d-grid gap-4 align-content-start">
         <div class="pub-card p-4">
-          <h3 class="h5 fw-bold mb-3" style="color:var(--pub-navy);">Recent Awardees &amp; Verified Honours</h3>
+          <h3 class="h5 fw-bold mb-3" style="color:var(--pub-navy);"><?= $isHi ? 'हाल के सम्मानित व्यक्तित्व एवं सत्यापित सम्मान' : 'Recent Awardees &amp; Verified Honours' ?></h3>
           <div class="d-grid gap-3">
             <?php foreach ($awardees as $awd): ?>
               <div class="p-3 rounded border bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1178,7 +1227,7 @@ View::partial('public/_page_hero', [
         </div>
 
         <div class="pub-card p-4">
-          <h3 class="h6 fw-bold mb-3" style="color:var(--pub-navy);">All <?= count($awardCategories) ?> Authorised Trust Deed Award &amp; Honour Categories</h3>
+          <h3 class="h6 fw-bold mb-3" style="color:var(--pub-navy);"><?= $isHi ? 'सभी ' . count($awardCategories) . ' अधिकृत न्यास पुरस्कार एवं सम्मान श्रेणियाँ' : 'All ' . count($awardCategories) . ' Authorised Trust Deed Award &amp; Honour Categories' ?></h3>
           <div class="row g-2">
             <?php foreach ($awardCategories as $cat): ?>
               <div class="col-sm-6">
@@ -1243,13 +1292,15 @@ View::partial('public/_page_hero', [
     });
 
     // 2. Course Directory Filtering & Price Breakdown Modal
+    const IS_HI = <?= json_encode($isHi) ?>;
+    const T = (en, hi) => (IS_HI ? hi : en);
     let activeCat = 'ALL';
     let activeLvl = 'ALL';
     let modalCourseContext = { id: 0, onlyUrl: '#', certUrl: '#' };
 
     const formatInr = (val, freeLabel = false) => {
       const n = Math.max(0, Number(val) || 0);
-      if (freeLabel && n <= 0) return 'FREE';
+      if (freeLabel && n <= 0) return T('FREE', 'निःशुल्क');
       return '₹' + Math.round(n).toLocaleString('en-IN');
     };
 
@@ -1347,42 +1398,50 @@ View::partial('public/_page_hero', [
       document.getElementById('pmModalDept').textContent = payload.dept_name || 'YSERF';
       const lvlEl = document.getElementById('pmModalLevel');
       if (lvlEl) {
-        lvlEl.textContent = payload.skill_level || 'Intermediate';
-        lvlEl.className = 'pub-level-pill is-' + String(payload.skill_level || 'intermediate').toLowerCase();
+        lvlEl.textContent = payload.skill_level || T('Intermediate', 'मध्यम');
+        lvlEl.className = 'pub-level-pill is-' + String(payload.skill_slug || payload.skill_level || 'intermediate').toLowerCase();
       }
-      document.getElementById('pmModalDurationBadge').textContent = (payload.duration_label || '') + ' • ' + (pr.total_hours || 0) + ' hrs';
+      document.getElementById('pmModalDurationBadge').textContent = (payload.duration_label || '') + ' • ' + (pr.total_hours || 0) + (IS_HI ? ' घंटे' : ' hrs');
       document.getElementById('pmModalTitle').textContent = payload.title || '';
       document.getElementById('pmModalDesc').textContent = payload.description || '';
 
       const pmImg = document.getElementById('pmModalImg');
       if (pmImg) {
         pmImg.src = payload.img || '';
-        pmImg.alt = payload.title || 'Program Overview';
+        pmImg.alt = payload.title || T('Program Overview', 'कार्यक्रम विवरण');
       }
 
-      document.getElementById('pmModalDuration').textContent = `${payload.duration_label || ''} (${pr.total_hours || 0} Total Study Hours across ${pr.course_count || 0} modules)`;
+      document.getElementById('pmModalDuration').textContent = IS_HI
+        ? `${payload.duration_label || ''} (${pr.total_hours || 0} कुल अध्ययन घंटे, ${pr.course_count || 0} मॉड्यूल)`
+        : `${payload.duration_label || ''} (${pr.total_hours || 0} Total Study Hours across ${pr.course_count || 0} modules)`;
       document.getElementById('pmModalElig').textContent = (payload.eligibilities && payload.eligibilities.length)
         ? payload.eligibilities.join(' / ')
-        : 'Open to eligible learners under YSERF guidelines';
+        : T('Open to eligible learners under YSERF guidelines', 'YSERF मानदंडों के अंतर्गत पात्र शिक्षार्थियों हेतु खुला');
       document.getElementById('pmModalModes').textContent = (payload.modes && payload.modes.length)
         ? payload.modes.join(' • ')
-        : 'Hybrid / Classroom & Practical Labs';
+        : T('Hybrid / Classroom & Practical Labs', 'हाइब्रिड / कक्षा शिक्षण एवं प्रयोगात्मक लैब');
       document.getElementById('pmModalCertSummary').textContent = pr.cert_included
-        ? 'Official YSERF QR Verified Certificate Included in Program Fee'
-        : `Optional YSERF Verified Certification Package (+${formatInr(pr.cert_fee)})`;
+        ? T('Official YSERF QR Verified Certificate Included in Program Fee', 'कार्यक्रम शुल्क में आधिकारिक YSERF क्यूआर सत्यापित प्रमाणपत्र शामिल है')
+        : T(`Optional YSERF Verified Certification Package (+${formatInr(pr.cert_fee)})`, `वैकल्पिक YSERF सत्यापित प्रमाणन पैकेज (+${formatInr(pr.cert_fee)})`);
 
       // Outcomes derived strictly from real program metadata
       const outUl = document.getElementById('pmOutcomesList');
       if (outUl) {
         outUl.textContent = '';
         const outcomes = [
-          `Structured mastery across ${pr.course_count || 0} integrated modules (${pr.total_hours || 0} hours of theory & guided practice) in ${payload.dept_name || 'the Foundation'}.`,
+          IS_HI
+            ? `${payload.dept_name || 'फाउंडेशन'} के अंतर्गत ${pr.course_count || 0} एकीकृत मॉड्यूल (${pr.total_hours || 0} घंटे सिद्धांत एवं व्यावहारिक अभ्यास) का सुव्यवस्थित अध्ययन।`
+            : `Structured mastery across ${pr.course_count || 0} integrated modules (${pr.total_hours || 0} hours of theory & guided practice) in ${payload.dept_name || 'the Foundation'}.`,
           pr.savings_pct > 0 && !pr.is_free
-            ? `Bundle tuition savings of ${pr.savings_pct}% (${formatInr(pr.savings_amount)} saved vs. individual enrollment).`
-            : (pr.is_free ? 'Zero-fee social impact pathway accessible to rural and community participants.' : 'Transparent institutional tuition with faculty evaluation.'),
+            ? (IS_HI
+                ? `एकल पाठ्यक्रम नामांकन की तुलना में ${pr.savings_pct}% बंडल शुल्क बचत (${formatInr(pr.savings_amount)} की सीधी बचत)।`
+                : `Bundle tuition savings of ${pr.savings_pct}% (${formatInr(pr.savings_amount)} saved vs. individual enrollment).`)
+            : (pr.is_free
+                ? T('Zero-fee social impact pathway accessible to rural and community participants.', 'ग्रामीण एवं सामुदायिक प्रतिभागियों हेतु पूर्णतः निःशुल्क सामाजिक प्रभाव कार्यक्रम।')
+                : T('Transparent institutional tuition with faculty evaluation.', 'संकाय मूल्यांकन के साथ पारदर्शी संस्थागत शुल्क व्यवस्था।')),
           pr.cert_included
-            ? 'Includes verified YSERF QR Certificate & mark records on public registry upon completion.'
-            : 'Includes option to upgrade to QR-verified certification assessment upon module completion.'
+            ? T('Includes verified YSERF QR Certificate & mark records on public registry upon completion.', 'पूर्णता पर सार्वजनिक रजिस्ट्री में सत्यापन योग्य YSERF क्यूआर प्रमाणपत्र एवं अंक अभिलेख शामिल।')
+            : T('Includes option to upgrade to QR-verified certification assessment upon module completion.', 'मॉड्यूल पूर्ण होने पर क्यूआर-सत्यापित प्रमाणन मूल्यांकन जोड़ने का विकल्प उपलब्ध।')
         ];
         outcomes.forEach((line) => {
           const li = document.createElement('li');
@@ -1395,13 +1454,13 @@ View::partial('public/_page_hero', [
       const bd = document.getElementById('pmBreakdownRows');
       if (bd) {
         bd.textContent = '';
-        addModalRow(bd, `Individual Courses Value (${pr.course_count || 0})`, pr.is_free ? 'FREE' : formatInr(pr.combined_original));
+        addModalRow(bd, IS_HI ? `एकल पाठ्यक्रम कुल मूल्य (${pr.course_count || 0})` : `Individual Courses Value (${pr.course_count || 0})`, pr.is_free ? T('FREE', 'निःशुल्क') : formatInr(pr.combined_original));
         if (pr.savings_amount > 0 && !pr.is_free) {
-          addModalRow(bd, `Program Bundle Discount (${pr.savings_pct}%)`, '-' + formatInr(pr.savings_amount), false, 'text-success fw-semibold');
+          addModalRow(bd, IS_HI ? `कार्यक्रम बंडल छूट (${pr.savings_pct}%)` : `Program Bundle Discount (${pr.savings_pct}%)`, '-' + formatInr(pr.savings_amount), false, 'text-success fw-semibold');
         }
-        addModalRow(bd, 'Program Tuition', pr.is_free ? 'FREE' : formatInr(pr.program_tuition));
-        addModalRow(bd, 'Certification Package', pr.cert_included ? 'Included (₹0 extra)' : formatInr(pr.cert_fee), false, pr.cert_included ? 'text-success' : '');
-        addModalRow(bd, 'Total Payable Program Fee', pr.is_free ? 'FREE' : formatInr(pr.final_price), true, 'text-dark');
+        addModalRow(bd, T('Program Tuition', 'कार्यक्रम शिक्षण शुल्क'), pr.is_free ? T('FREE', 'निःशुल्क') : formatInr(pr.program_tuition));
+        addModalRow(bd, T('Certification Package', 'प्रमाणन पैकेज'), pr.cert_included ? T('Included (₹0 extra)', 'शामिल (₹0 अतिरिक्त)') : formatInr(pr.cert_fee), false, pr.cert_included ? 'text-success' : '');
+        addModalRow(bd, T('Total Payable Program Fee', 'कुल देय कार्यक्रम शुल्क'), pr.is_free ? T('FREE', 'निःशुल्क') : formatInr(pr.final_price), true, 'text-dark');
       }
 
       const pmPromo = document.getElementById('pmEligiblePromos');
@@ -1409,7 +1468,7 @@ View::partial('public/_page_hero', [
         const promos = pr.eligible_promos || [];
         if (promos.length > 0 && !pr.is_free) {
           pmPromo.classList.remove('d-none');
-          pmPromo.textContent = 'Eligible Scholarships: ' + promos.map((x) => x.code).join(', ');
+          pmPromo.textContent = T('Eligible Scholarships: ', 'पात्र छात्रवृत्ति कोड: ') + promos.map((x) => x.code).join(', ');
         } else {
           pmPromo.classList.add('d-none');
           pmPromo.textContent = '';
@@ -1418,7 +1477,7 @@ View::partial('public/_page_hero', [
 
       // Included Modules & Activities
       const modCountEl = document.getElementById('pmModulesBadge');
-      if (modCountEl) modCountEl.textContent = `${(payload.included_courses || []).length} Included Modules`;
+      if (modCountEl) modCountEl.textContent = IS_HI ? `${(payload.included_courses || []).length} शामिल मॉड्यूल` : `${(payload.included_courses || []).length} Included Modules`;
       const modBox = document.getElementById('pmModulesList');
       if (modBox) {
         modBox.textContent = '';
@@ -1433,26 +1492,33 @@ View::partial('public/_page_hero', [
           const titleWrap = document.createElement('div');
           titleWrap.className = 'fw-bold small';
           titleWrap.style.color = '#252525';
-          titleWrap.textContent = `${idx + 1}. ${m.code} — ${m.title_en}`;
+          const mTitle = IS_HI ? (m.title_hi || m.title_en) : m.title_en;
+          titleWrap.textContent = `${idx + 1}. ${m.code} — ${mTitle}`;
           const feeTag = document.createElement('span');
           feeTag.className = 'badge rounded-pill flex-shrink-0';
           feeTag.style.background = m.is_free ? '#EAF3E8' : '#FBF3E9';
           feeTag.style.color = m.is_free ? '#1F5B27' : '#A85E18';
-          feeTag.textContent = m.is_free ? 'FREE' : formatInr(m.course_fee);
+          feeTag.textContent = m.is_free ? T('FREE', 'निःशुल्क') : formatInr(m.course_fee);
           top.append(titleWrap, feeTag);
 
           const meta = document.createElement('div');
           meta.className = 'small text-muted';
           meta.style.fontSize = '0.73rem';
-          meta.textContent = `${m.duration || ''} (${m.duration_hours || 0}h) • ${m.mode || ''} • Elig: ${m.eligibility || ''}`;
+          const mDur = IS_HI ? (m.duration_hi || m.duration || '') : (m.duration || '');
+          const mMode = IS_HI ? (m.mode_hi || m.mode || '') : (m.mode || '');
+          const mElig = IS_HI ? (m.eligibility_hi || m.eligibility || '') : (m.eligibility || '');
+          meta.textContent = IS_HI
+            ? `${mDur} (${m.duration_hours || 0} घंटे) • ${mMode} • पात्रता: ${mElig}`
+            : `${mDur} (${m.duration_hours || 0}h) • ${mMode} • Elig: ${mElig}`;
 
           item.append(top, meta);
-          if (m.description_en) {
+          const mDesc = IS_HI ? (m.description_hi || m.description_en) : m.description_en;
+          if (mDesc) {
             const desc = document.createElement('div');
             desc.className = 'small mt-1';
             desc.style.color = '#414141';
             desc.style.fontSize = '0.75rem';
-            desc.textContent = m.description_en;
+            desc.textContent = mDesc;
             item.appendChild(desc);
           }
           modBox.appendChild(item);
@@ -1529,19 +1595,19 @@ View::partial('public/_page_hero', [
         const bdBox = document.getElementById('cdBreakdownRows');
         if (bdBox) {
           bdBox.textContent = '';
-          addModalRow(bdBox, 'Course Tuition Fee', pr.is_free ? 'FREE' : formatInr(pr.original_tuition), false, pr.is_free ? 'text-success fw-bold' : '');
-          if (pr.enrollment_fee > 0) addModalRow(bdBox, 'One-Time Registration Fee', formatInr(pr.enrollment_fee));
-          if (pr.auto_discount > 0) addModalRow(bdBox, `Active Offer (${pr.auto_promo_code})`, '-' + formatInr(pr.auto_discount), false, 'text-success fw-semibold');
-          addModalRow(bdBox, 'Course Enrollment Total', pr.is_free ? 'FREE' : formatInr(pr.course_only_total), true, 'text-primary');
+          addModalRow(bdBox, T('Course Tuition Fee', 'पाठ्यक्रम शिक्षण शुल्क'), pr.is_free ? T('FREE', 'निःशुल्क') : formatInr(pr.original_tuition), false, pr.is_free ? 'text-success fw-bold' : '');
+          if (pr.enrollment_fee > 0) addModalRow(bdBox, T('One-Time Registration Fee', 'एकमुश्त पंजीकरण शुल्क'), formatInr(pr.enrollment_fee));
+          if (pr.auto_discount > 0) addModalRow(bdBox, IS_HI ? `सक्रिय छूट (${pr.auto_promo_code})` : `Active Offer (${pr.auto_promo_code})`, '-' + formatInr(pr.auto_discount), false, 'text-success fw-semibold');
+          addModalRow(bdBox, T('Course Enrollment Total', 'कुल पाठ्यक्रम नामांकन शुल्क'), pr.is_free ? T('FREE', 'निःशुल्क') : formatInr(pr.course_only_total), true, 'text-primary');
 
           if (pr.certification_mode === 'included') {
-            addModalRow(bdBox, 'YSERF QR Certification', 'Included in Course Fee (₹0 extra)', true, 'text-success');
+            addModalRow(bdBox, T('YSERF QR Certification', 'YSERF क्यूआर प्रमाणन'), T('Included in Course Fee (₹0 extra)', 'कोर्स शुल्क में शामिल (₹0 अतिरिक्त)'), true, 'text-success');
           } else if (pr.certification_mode === 'paid_optional' || pr.certification_mode === 'premium_only') {
-            if (pr.cert_exam_fee > 0) addModalRow(bdBox, 'Certification Examination Fee', formatInr(pr.cert_exam_fee));
-            if (pr.cert_issuance_fee > 0) addModalRow(bdBox, 'Certificate Issuance & Verification', formatInr(pr.cert_issuance_fee));
-            if (pr.practical_assessment_fee > 0) addModalRow(bdBox, 'Practical Assessment Fee', formatInr(pr.practical_assessment_fee));
-            if (pr.package_savings > 0) addModalRow(bdBox, `Package Bundle Savings (${pr.package_discount_pct}%)`, '-' + formatInr(pr.package_savings), false, 'text-success fw-semibold');
-            addModalRow(bdBox, 'Course + Certification Package', formatInr(pr.package_total_fee), true, 'text-dark');
+            if (pr.cert_exam_fee > 0) addModalRow(bdBox, T('Certification Examination Fee', 'प्रमाणन परीक्षा शुल्क'), formatInr(pr.cert_exam_fee));
+            if (pr.cert_issuance_fee > 0) addModalRow(bdBox, T('Certificate Issuance & Verification', 'प्रमाणपत्र निर्गमन एवं सत्यापन'), formatInr(pr.cert_issuance_fee));
+            if (pr.practical_assessment_fee > 0) addModalRow(bdBox, T('Practical Assessment Fee', 'प्रयोगात्मक मूल्यांकन शुल्क'), formatInr(pr.practical_assessment_fee));
+            if (pr.package_savings > 0) addModalRow(bdBox, IS_HI ? `पैकेज बंडल बचत (${pr.package_discount_pct}%)` : `Package Bundle Savings (${pr.package_discount_pct}%)`, '-' + formatInr(pr.package_savings), false, 'text-success fw-semibold');
+            addModalRow(bdBox, T('Course + Certification Package', 'पाठ्यक्रम + प्रमाणपत्र पैकेज'), formatInr(pr.package_total_fee), true, 'text-dark');
           }
         }
 
@@ -1550,7 +1616,7 @@ View::partial('public/_page_hero', [
           const promos = pr.eligible_promos || [];
           if (promos.length > 0 && !pr.is_free) {
             promoEl.classList.remove('d-none');
-            promoEl.textContent = 'Eligible Scholarship Codes at Checkout: ' + promos.map((p) => p.code).join(', ');
+            promoEl.textContent = T('Eligible Scholarship Codes at Checkout: ', 'प्रवेश पर पात्र छात्रवृत्ति कोड: ') + promos.map((p) => p.code).join(', ');
           } else {
             promoEl.classList.add('d-none');
             promoEl.textContent = '';
@@ -1571,20 +1637,20 @@ View::partial('public/_page_hero', [
             applyCertBtn.classList.remove('d-none');
             applyCertBtn.href = modalCourseContext.certUrl;
             applyCertBtn.setAttribute('data-course-id', String(modalCourseContext.id));
-            if (applyCertLabel) applyCertLabel.textContent = pr.is_free ? 'Enroll FREE (Cert Included)' : `Enroll Now (${formatInr(pr.course_only_total)} • Cert Included)`;
+            if (applyCertLabel) applyCertLabel.textContent = pr.is_free ? T('Enroll FREE (Cert Included)', 'निःशुल्क नामांकन (प्रमाणपत्र सहित)') : (IS_HI ? `नामांकन करें (${formatInr(pr.course_only_total)} • प्रमाणपत्र सहित)` : `Enroll Now (${formatInr(pr.course_only_total)} • Cert Included)`);
           }
         } else {
           if (applyOnlyBtn) {
             applyOnlyBtn.classList.remove('d-none');
             applyOnlyBtn.href = modalCourseContext.onlyUrl;
             applyOnlyBtn.setAttribute('data-course-id', String(modalCourseContext.id));
-            if (applyOnlyLabel) applyOnlyLabel.textContent = pr.is_free ? 'Enroll FREE (Course Only)' : `Enroll Course Only (${formatInr(pr.course_only_total)})`;
+            if (applyOnlyLabel) applyOnlyLabel.textContent = pr.is_free ? T('Enroll FREE (Course Only)', 'निःशुल्क नामांकन (केवल कोर्स)') : (IS_HI ? `केवल कोर्स में नामांकन (${formatInr(pr.course_only_total)})` : `Enroll Course Only (${formatInr(pr.course_only_total)})`);
           }
           if (applyCertBtn && pr.cert_total_fee > 0) {
             applyCertBtn.classList.remove('d-none');
             applyCertBtn.href = modalCourseContext.certUrl;
             applyCertBtn.setAttribute('data-course-id', String(modalCourseContext.id));
-            if (applyCertLabel) applyCertLabel.textContent = `Enroll + Cert Package (${formatInr(pr.package_total_fee)})`;
+            if (applyCertLabel) applyCertLabel.textContent = IS_HI ? `प्रमाणपत्र पैकेज सहित (${formatInr(pr.package_total_fee)})` : `Enroll + Cert Package (${formatInr(pr.package_total_fee)})`;
           } else if (applyCertBtn) {
             applyCertBtn.classList.add('d-none');
           }
@@ -1635,23 +1701,26 @@ View::partial('public/_page_hero', [
 
     const renderQuote = (q) => {
       latestQuote = q;
-      document.getElementById('quoteItemTitle').textContent = q.item_title || '';
-      document.getElementById('quoteItemMeta').textContent = `${q.item_code || ''} • ${q.skill_level || ''} • ${q.duration || ''}`;
+      const qTitle = IS_HI ? (q.item_title_hi || q.item_title || '') : (q.item_title || '');
+      const qLvl = IS_HI ? (q.skill_level_hi || q.skill_level || '') : (q.skill_level || '');
+      const qDur = IS_HI ? (q.duration_hi || q.duration || '') : (q.duration || '');
+      document.getElementById('quoteItemTitle').textContent = qTitle;
+      document.getElementById('quoteItemMeta').textContent = `${q.item_code || ''} • ${qLvl} • ${qDur}`;
       document.getElementById('quoteOptionBadge').textContent =
-        q.option === 'program_bundle' ? 'Program Bundle' : (q.option === 'course_with_cert' ? 'Course + Cert' : 'Course Only');
+        q.option === 'program_bundle' ? T('Program Bundle', 'कार्यक्रम बंडल') : (q.option === 'course_with_cert' ? T('Course + Cert', 'कोर्स + प्रमाणपत्र') : T('Course Only', 'केवल कोर्स'));
 
       const rowsBox = document.getElementById('quoteRowsContainer');
       rowsBox.textContent = '';
 
       if (q.option === 'program_bundle') {
-        addQuoteRow(rowsBox, 'Combined Individual Course Value', formatInr(q.base_tuition));
-        if (q.bundle_savings > 0) addQuoteRow(rowsBox, 'Program Bundle Savings', '-' + formatInr(q.bundle_savings), 'text-success');
-        addQuoteRow(rowsBox, 'Program Tuition', q.is_free ? 'FREE' : formatInr(q.course_tuition), q.is_free ? 'text-success' : '');
-        addQuoteRow(rowsBox, 'Program Certification', q.cert_mode === 'included' ? 'Included (₹0 extra)' : formatInr(q.cert_fee), 'text-success');
+        addQuoteRow(rowsBox, T('Combined Individual Course Value', 'एकल पाठ्यक्रमों का कुल मूल्य'), formatInr(q.base_tuition));
+        if (q.bundle_savings > 0) addQuoteRow(rowsBox, T('Program Bundle Savings', 'कार्यक्रम बंडल बचत'), '-' + formatInr(q.bundle_savings), 'text-success');
+        addQuoteRow(rowsBox, T('Program Tuition', 'कार्यक्रम शिक्षण शुल्क'), q.is_free ? T('FREE', 'निःशुल्क') : formatInr(q.course_tuition), q.is_free ? 'text-success' : '');
+        addQuoteRow(rowsBox, T('Program Certification', 'कार्यक्रम प्रमाणन'), q.cert_mode === 'included' ? T('Included (₹0 extra)', 'शामिल (₹0 अतिरिक्त)') : formatInr(q.cert_fee), 'text-success');
       } else {
-        addQuoteRow(rowsBox, 'Course Base Tuition', q.base_tuition <= 0 ? 'FREE' : formatInr(q.base_tuition), q.base_tuition <= 0 ? 'text-success' : '');
-        if (q.enrollment_fee > 0) addQuoteRow(rowsBox, 'Registration / Enrollment Fee', formatInr(q.enrollment_fee));
-        if (q.auto_promo_discount > 0) addQuoteRow(rowsBox, `Active Offer (${q.auto_promo_code})`, '-' + formatInr(q.auto_promo_discount), 'text-success');
+        addQuoteRow(rowsBox, T('Course Base Tuition', 'मूल पाठ्यक्रम शिक्षण शुल्क'), q.base_tuition <= 0 ? T('FREE', 'निःशुल्क') : formatInr(q.base_tuition), q.base_tuition <= 0 ? 'text-success' : '');
+        if (q.enrollment_fee > 0) addQuoteRow(rowsBox, T('Registration / Enrollment Fee', 'पंजीकरण / नामांकन शुल्क'), formatInr(q.enrollment_fee));
+        if (q.auto_promo_discount > 0) addQuoteRow(rowsBox, IS_HI ? `सक्रिय छूट (${q.auto_promo_code})` : `Active Offer (${q.auto_promo_code})`, '-' + formatInr(q.auto_promo_discount), 'text-success');
 
         const optCert = document.getElementById('optCourseCert');
         const optOnly = document.getElementById('optCourseOnly');
@@ -1659,24 +1728,24 @@ View::partial('public/_page_hero', [
         if (q.cert_mode === 'included') {
           if (optCert) optCert.checked = true;
           if (optOnly) optOnly.disabled = true;
-          if (certHint) certHint.textContent = 'Already included in course fee (₹0 extra)';
-          addQuoteRow(rowsBox, 'YSERF QR Certification', 'Included (₹0 extra — No Double Charge)', 'text-success');
+          if (certHint) certHint.textContent = T('Already included in course fee (₹0 extra)', 'कोर्स शुल्क में पहले से शामिल (₹0 अतिरिक्त)');
+          addQuoteRow(rowsBox, T('YSERF QR Certification', 'YSERF क्यूआर प्रमाणन'), T('Included (₹0 extra — No Double Charge)', 'शामिल (₹0 अतिरिक्त)'), 'text-success');
         } else {
           if (optOnly) optOnly.disabled = false;
-          if (certHint) certHint.textContent = 'Exam + Issuance + Practical Certificate';
+          if (certHint) certHint.textContent = T('Exam + Issuance + Practical Certificate', 'परीक्षा + प्रमाणपत्र निर्गमन + प्रयोगात्मक मूल्यांकन');
           if (q.cert_selected) {
-            if (q.cert_exam_fee > 0) addQuoteRow(rowsBox, 'Certification Exam Fee', formatInr(q.cert_exam_fee));
-            if (q.cert_issuance_fee > 0) addQuoteRow(rowsBox, 'Certificate Issuance Fee', formatInr(q.cert_issuance_fee));
-            if (q.practical_fee > 0) addQuoteRow(rowsBox, 'Practical Assessment Fee', formatInr(q.practical_fee));
-            if (q.package_savings > 0) addQuoteRow(rowsBox, `Package Discount (${q.package_discount_pct}%)`, '-' + formatInr(q.package_savings), 'text-success');
+            if (q.cert_exam_fee > 0) addQuoteRow(rowsBox, T('Certification Exam Fee', 'प्रमाणन परीक्षा शुल्क'), formatInr(q.cert_exam_fee));
+            if (q.cert_issuance_fee > 0) addQuoteRow(rowsBox, T('Certificate Issuance Fee', 'प्रमाणपत्र निर्गमन शुल्क'), formatInr(q.cert_issuance_fee));
+            if (q.practical_fee > 0) addQuoteRow(rowsBox, T('Practical Assessment Fee', 'प्रयोगात्मक मूल्यांकन शुल्क'), formatInr(q.practical_fee));
+            if (q.package_savings > 0) addQuoteRow(rowsBox, IS_HI ? `पैकेज छूट (${q.package_discount_pct}%)` : `Package Discount (${q.package_discount_pct}%)`, '-' + formatInr(q.package_savings), 'text-success');
           } else {
-            addQuoteRow(rowsBox, 'Certification', 'Not Selected (Optional)', 'text-muted');
+            addQuoteRow(rowsBox, T('Certification', 'प्रमाणन'), T('Not Selected (Optional)', 'चयनित नहीं (वैकल्पिक)'), 'text-muted');
           }
         }
       }
 
       if (q.promo_discount > 0) {
-        addQuoteRow(rowsBox, `Scholarship / Promo (${q.promo_code})`, '-' + formatInr(q.promo_discount), 'text-success');
+        addQuoteRow(rowsBox, IS_HI ? `छात्रवृत्ति / प्रोमो (${q.promo_code})` : `Scholarship / Promo (${q.promo_code})`, '-' + formatInr(q.promo_discount), 'text-success');
       }
 
       const incWrap = document.getElementById('quoteIncludedCoursesWrap');
@@ -1688,9 +1757,9 @@ View::partial('public/_page_hero', [
           const li = document.createElement('li');
           li.className = 'd-flex justify-content-between gap-2';
           const n = document.createElement('span');
-          n.textContent = `${ic.code} — ${ic.title_en}`;
+          n.textContent = `${ic.code} — ${IS_HI ? (ic.title_hi || ic.title_en) : ic.title_en}`;
           const f = document.createElement('strong');
-          f.textContent = ic.is_free ? 'FREE' : formatInr(ic.course_fee);
+          f.textContent = ic.is_free ? T('FREE', 'निःशुल्क') : formatInr(ic.course_fee);
           li.append(n, f);
           incList.appendChild(li);
         });
@@ -1699,7 +1768,7 @@ View::partial('public/_page_hero', [
       }
 
       const finEl = document.getElementById('quoteFinalAmount');
-      finEl.textContent = q.is_free ? 'FREE' : formatInr(q.final_payable);
+      finEl.textContent = q.is_free ? T('FREE', 'निःशुल्क') : formatInr(q.final_payable);
       finEl.classList.toggle('text-success', Boolean(q.is_free));
     };
 
@@ -1716,12 +1785,14 @@ View::partial('public/_page_hero', [
         const data = await res.json();
         if (!res.ok || !data.success) {
           promoStatus.className = 'small mt-1 text-danger';
-          promoStatus.textContent = data.message || 'Invalid code.';
+          promoStatus.textContent = data.message || T('Invalid code.', 'अमान्य कोड।');
           return;
         }
         if (p.promoCode !== '' && data.quote.promo_code) {
           promoStatus.className = 'small mt-1 text-success';
-          promoStatus.textContent = `Applied ${data.quote.promo_code}: saved ${formatInr(data.quote.promo_discount)}`;
+          promoStatus.textContent = IS_HI
+            ? `${data.quote.promo_code} लागू: ${formatInr(data.quote.promo_discount)} की बचत`
+            : `Applied ${data.quote.promo_code}: saved ${formatInr(data.quote.promo_discount)}`;
         } else {
           promoStatus.textContent = '';
         }
@@ -1809,24 +1880,28 @@ View::partial('public/_page_hero', [
           }),
         });
         const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || 'Unable to submit application.');
+        if (!res.ok || !data.success) throw new Error(data.message || T('Unable to submit application.', 'आवेदन जमा करने में समस्या हुई।'));
 
         activeSubmittedApp = data;
         renderQuote(data.quote);
         box.className = 'alert alert-success';
         box.textContent = '';
         const strong = document.createElement('strong');
-        strong.textContent = 'Application Submitted & Fee Locked! ';
+        strong.textContent = T('Application Submitted & Fee Locked! ', 'आवेदन सफलतापूर्वक जमा हुआ और शुल्क लॉक हो गया! ');
         const code = document.createElement('code');
         code.textContent = data.reference || '';
-        const feeDesc = data.quote.is_free ? ' (FREE — Zero Fee Payable)' : ` (Locked Fee: ${formatInr(data.quote.final_payable)})`;
-        box.append(strong, document.createTextNode('Reference: '), code, document.createTextNode(feeDesc + '.'));
+        const feeDesc = data.quote.is_free
+          ? T(' (FREE — Zero Fee Payable)', ' (निःशुल्क — शून्य शुल्क देय)')
+          : (IS_HI ? ` (लॉक किया गया शुल्क: ${formatInr(data.quote.final_payable)})` : ` (Locked Fee: ${formatInr(data.quote.final_payable)})`);
+        box.append(strong, document.createTextNode(T('Reference: ', 'संदर्भ संख्या: ')), code, document.createTextNode(feeDesc + '.'));
 
         if (!data.quote.is_free && data.razorpayConfigured && window.Razorpay) {
           payWrap.classList.remove('d-none');
-          document.getElementById('admRazorpayBtnText').textContent = `Pay ${formatInr(data.quote.final_payable)} Securely via Razorpay`;
+          document.getElementById('admRazorpayBtnText').textContent = IS_HI
+            ? `Razorpay से ${formatInr(data.quote.final_payable)} का सुरक्षित भुगतान करें`
+            : `Pay ${formatInr(data.quote.final_payable)} Securely via Razorpay`;
         } else if (!data.quote.is_free) {
-          box.append(document.createTextNode(' Please complete fee payment at the YSERF Admissions / Accounts Desk quoting this reference number.'));
+          box.append(document.createTextNode(T(' Please complete fee payment at the YSERF Admissions / Accounts Desk quoting this reference number.', ' कृपया यह संदर्भ संख्या बताकर YSERF प्रवेश / लेखा डेस्क पर शुल्क जमा करें।')));
         }
       } catch (err) {
         box.className = 'alert alert-danger';
@@ -1880,7 +1955,9 @@ View::partial('public/_page_hero', [
             const verData = await verRes.json();
             if (verRes.ok && verData.success) {
               box.className = 'alert alert-success';
-              box.textContent = `Payment Verified & Captured for ${activeSubmittedApp.reference}! Our coordinator will complete your registration.`;
+              box.textContent = IS_HI
+                ? `${activeSubmittedApp.reference} के लिए भुगतान सफलतापूर्वक सत्यापित हो गया है! हमारे समन्वयक आपका पंजीकरण पूर्ण करेंगे।`
+                : `Payment Verified & Captured for ${activeSubmittedApp.reference}! Our coordinator will complete your registration.`;
               document.getElementById('adm-pay-actions')?.classList.add('d-none');
             }
           },
@@ -1913,7 +1990,7 @@ View::partial('public/_page_hero', [
         phone: document.getElementById('evt-phone').value,
         roleType: document.getElementById('evt-role').value
       }),
-      { errorMessage: 'Registration failed.' }
+      { errorMessage: T('Registration failed.', 'पंजीकरण सफल नहीं हो सका।') }
     );
 
     // 5. Award / Fellowship Nomination Form
@@ -1928,7 +2005,7 @@ View::partial('public/_page_hero', [
         email: document.getElementById('awd-email').value,
         citation: document.getElementById('awd-citation').value
       }),
-      { errorMessage: 'Nomination failed.' }
+      { errorMessage: T('Nomination failed.', 'नामांकन जमा करने में त्रुटि हुई।') }
     );
   });
 </script>

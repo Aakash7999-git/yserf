@@ -112,15 +112,33 @@ html[lang="hi"] body.public-site {
 html[lang="hi"] h1,
 html[lang="hi"] h2,
 html[lang="hi"] h3,
+html[lang="hi"] h4,
+html[lang="hi"] h5,
+html[lang="hi"] h6,
 html[lang="hi"] .pub-h1,
 html[lang="hi"] .pub-h2,
-html[lang="hi"] .pub-hero-title {
+html[lang="hi"] .pub-h3,
+html[lang="hi"] .pub-hero-title,
+html[lang="hi"] .pub-page-hero h1,
+html[lang="hi"] .pub-program-card-title {
   line-height: 1.38;
   letter-spacing: 0;
 }
 
+html[lang="hi"] .badge,
+html[lang="hi"] .pub-kicker,
+html[lang="hi"] .pub-anchor-pill,
+html[lang="hi"] .pub-level-pill,
+html[lang="hi"] .pub-cert-chip,
+html[lang="hi"] .btn-pub-navy,
+html[lang="hi"] .btn-pub-outline,
+html[lang="hi"] .btn-pub-teal,
+html[lang="hi"] .btn-pub-gold {
+  line-height: 1.44;
+}
+
 [id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 90px;
 }
 
 img {

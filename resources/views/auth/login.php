@@ -65,7 +65,7 @@ $state = $state ?? '';
              class="form-control"
              required
              autocomplete="current-password"
-             placeholder="Enter password">
+             placeholder="<?= $isHi ? 'पासवर्ड दर्ज करें' : 'Enter password' ?>">
       <button type="button"
               id="togglePasswordBtn"
               class="btn btn-outline-secondary"

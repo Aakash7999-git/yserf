@@ -363,12 +363,13 @@
     const volRange = box.querySelector('[data-audio-volume]');
     if (!audio || !playBtn) return;
 
+    const isHi = document.documentElement.lang === 'hi';
     const syncPlayIcon = () => {
       const playing = !audio.paused && !audio.ended;
       if (playIcon) {
         playIcon.className = playing ? 'bi bi-pause-fill' : 'bi bi-play-fill';
       }
-      playBtn.setAttribute('aria-label', playing ? 'Pause anthem' : 'Play anthem');
+      playBtn.setAttribute('aria-label', playing ? (isHi ? 'राष्ट्रगान/गीत रोकें' : 'Pause anthem') : (isHi ? 'गीत चलाएँ' : 'Play anthem'));
     };
 
     const syncMuteIcon = () => {
@@ -376,7 +377,7 @@
       if (muteIcon) {
         muteIcon.className = muted ? 'bi bi-volume-mute-fill' : 'bi bi-volume-up-fill';
       }
-      if (muteBtn) muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
+      if (muteBtn) muteBtn.setAttribute('aria-label', muted ? (isHi ? 'आवाज़ चालू करें' : 'Unmute audio') : (isHi ? 'आवाज़ बंद करें' : 'Mute audio'));
     };
 
     audio.addEventListener('loadedmetadata', () => {
@@ -499,18 +500,20 @@
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(buildPayload(form)),
           });
+          const isHi = document.documentElement.lang === 'hi';
           const data = await resp.json();
-          if (!resp.ok || !data.success) throw new Error(data.message || options.errorMessage || 'Submission failed.');
+          if (!resp.ok || !data.success) throw new Error(data.message || options.errorMessage || (isHi ? 'सबमिशन विफल रहा। कृपया पुनः प्रयास करें।' : 'Submission failed.'));
           box.className = 'alert alert-success';
           if (typeof options.onSuccess === 'function') {
             options.onSuccess(box, data, form);
           } else {
-            box.textContent = data.message || 'Submitted successfully.';
+            box.textContent = data.message || (isHi ? 'सफलतापूर्वक जमा हो गया।' : 'Submitted successfully.');
           }
           form.reset();
         } catch (err) {
+          const isHi = document.documentElement.lang === 'hi';
           box.className = 'alert alert-danger';
-          box.textContent = err.message || options.errorMessage || 'Submission failed.';
+          box.textContent = err.message || options.errorMessage || (isHi ? 'सबमिशन विफल रहा। कृपया पुनः प्रयास करें।' : 'Submission failed.');
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }

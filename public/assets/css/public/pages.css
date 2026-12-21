@@ -380,14 +380,18 @@
 .pub-course-card-media {
   position: relative;
   aspect-ratio: 16 / 9;
-  height: 148px;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
   overflow: hidden;
   background: #F6F2EB;
 }
 
 .pub-program-card .pub-course-card-media {
   aspect-ratio: 16 / 9;
-  height: 134px;
+  width: 100%;
+  height: auto;
+  max-height: 205px;
 }
 
 .pub-course-card-media img {
@@ -414,13 +418,14 @@
   font-weight: 700;
   padding: 0.2rem 0.58rem;
   border-radius: 999px;
+  max-width: calc(100% - 1.2rem);
 }
 
 .pub-course-code-badge {
   position: absolute;
   bottom: 0.55rem;
   left: 0.6rem;
-  background: #D98A35;
+  background: #B45D0E;
   color: #FFFFFF;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.7rem;
@@ -435,6 +440,19 @@
   gap: 0.45rem;
   font-size: 0.82rem;
   color: #414141;
+}
+
+.pub-course-meta-row > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pub-course-card .badge,
+.pub-program-card .badge {
+  white-space: normal;
+  text-align: start;
+  max-width: 100%;
+  line-height: 1.38;
 }
 
 .pub-level-pill {
@@ -503,11 +521,16 @@
 .pub-cert-chip {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.3rem;
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.22rem 0.56rem;
   border-radius: 6px;
+  white-space: normal;
+  text-align: start;
+  max-width: 100%;
+  line-height: 1.35;
 }
 
 .pub-cert-chip.is-included {
@@ -1448,6 +1471,23 @@
     width: 38px;
     height: 38px;
   }
+
+  .pub-programs-subnav .pub-anchor-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .pub-programs-subnav .pub-anchor-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pub-programs-subnav .pub-anchor-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 575.98px) {
@@ -1553,6 +1593,15 @@
   .pub-header-cta {
     padding: 0.36rem 0.58rem;
     font-size: 0.76rem;
+  }
+
+  #publicAdmissionForm .btn-group {
+    flex-wrap: wrap;
+  }
+
+  #publicAdmissionForm .btn-group > .btn {
+    flex: 1 1 100%;
+    border-radius: 8px !important;
   }
 }
 
