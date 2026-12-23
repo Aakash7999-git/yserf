@@ -154,17 +154,26 @@ $totalPhotos = count($galleryPosts);
         $gTitle = Translator::bi($g['title_en'], $g['title_hi']);
         $gSummary = Translator::bi($g['summary_en'], $g['summary_hi']);
         $relPath = ltrim((string) ($g['image_path'] ?: $fallbackImgRel), '/');
-        $fullUrl = $app->url($relPath);
+        $encodedRelPath = implode('/', array_map('rawurlencode', explode('/', $relPath)));
+        $fullUrl = $app->url($encodedRelPath);
+
+        $fsOrig = $publicDiskBase . $relPath;
+        $natInfo = is_file($fsOrig) ? @getimagesize($fsOrig) : false;
+        $natW = ($natInfo && !empty($natInfo[0])) ? (int) $natInfo[0] : 1200;
+        $natH = ($natInfo && !empty($natInfo[1])) ? (int) $natInfo[1] : 900;
+        $isPortrait = $natH > $natW;
+        $isPosterAsset = $isPortrait || str_ends_with(strtolower($relPath), '.jpeg');
 
         // Check for responsive 640w WebP variant on disk
         $dotPos = strrpos($relPath, '.');
         $thumbRel = $dotPos !== false ? substr($relPath, 0, $dotPos) . '-640w.webp' : '';
         $hasThumb = $thumbRel !== '' && is_file($publicDiskBase . $thumbRel);
-        $srcSetAttr = $hasThumb ? ($app->url($thumbRel) . ' 640w, ' . $fullUrl . ' 1200w') : '';
+        $encodedThumbRel = $hasThumb ? implode('/', array_map('rawurlencode', explode('/', $thumbRel))) : '';
+        $srcSetAttr = $hasThumb ? ($app->url($encodedThumbRel) . ' 640w, ' . $fullUrl . ' 1200w') : '';
         $loadingMode = $idx < 3 ? 'eager' : 'lazy';
       ?>
         <div class="col-sm-6 col-lg-4 pub-gallery-item reveal" data-item-category="<?= View::e($rawCat) ?>">
-          <div class="pub-gallery-tile"
+          <div class="pub-gallery-tile <?= $isPosterAsset ? 'is-poster-fit' : '' ?>"
                role="button"
                tabindex="0"
                aria-label="<?= View::e(($isHi ? 'चित्र बड़ा देखें: ' : 'Expand photograph: ') . $gTitle) ?>"
@@ -175,13 +184,13 @@ $totalPhotos = count($galleryPosts);
                data-gallery-category="<?= View::e($catText) ?>">
             <span class="pub-gallery-chip"><?= View::e($catText) ?></span>
             <span class="pub-gallery-zoom" aria-hidden="true"><i class="bi bi-arrows-fullscreen"></i></span>
-            <img src="<?= View::e($hasThumb ? $app->url($thumbRel) : $fullUrl) ?>"
+            <img src="<?= View::e($hasThumb ? $app->url($encodedThumbRel) : $fullUrl) ?>"
                  <?php if ($srcSetAttr !== ''): ?>
                    srcset="<?= View::e($srcSetAttr) ?>"
                    sizes="(max-width: 575px) 94vw, (max-width: 991px) 46vw, 31vw"
                  <?php endif; ?>
-                 width="1200"
-                 height="900"
+                 width="<?= $natW ?>"
+                 height="<?= $natH ?>"
                  alt="<?= View::e($gTitle . ' — ' . $catText) ?>"
                  loading="<?= $loadingMode ?>"
                  decoding="async"

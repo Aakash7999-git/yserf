@@ -505,7 +505,10 @@ foreach ($galleryPosts as $gp) {
       <div class="col-lg-6 reveal">
         <div class="pub-card border-0 shadow-sm mb-3 overflow-hidden">
           <div class="pub-card-media" style="aspect-ratio:16/10;">
-            <img src="<?= View::e($app->asset('images/volunteers/volunteer-hub.webp')) ?>" alt="<?= $isHi ? 'युवा शक्ति स्वयंसेवक केंद्र' : 'YSERF Volunteer Hub' ?>" loading="lazy">
+            <img src="<?= View::e($app->asset('images/volunteers/volunteer-hub.webp')) ?>"
+                 alt="<?= $isHi ? 'उत्तर प्रदेश में विद्यार्थियों को शिक्षण सामग्री वितरित करती युवा शक्ति स्वयंसेवक टीम' : 'Yuva Shakti NGO volunteer team organizing and distributing school learning kits in Uttar Pradesh' ?>"
+                 style="object-fit: cover; object-position: center 22%;"
+                 loading="lazy">
           </div>
         </div>
         <div class="pub-card p-4">
