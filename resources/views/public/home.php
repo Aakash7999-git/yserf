@@ -261,6 +261,12 @@ $whyValues = [
         <span class="pub-hero-pillar-tag"><i class="bi bi-journal-check" style="color: #0D9488;" aria-hidden="true"></i><?= $isHi ? 'अनुसंधान' : 'Research' ?></span>
         <span class="pub-hero-pillar-tag"><i class="bi bi-heart-pulse-fill" style="color: #2563EB;" aria-hidden="true"></i><?= $isHi ? 'समाज कल्याण' : 'Social Welfare' ?></span>
       </div>
+      <div class="hero-fade-3 d-none d-md-block">
+        <button type="button" class="pub-scroll-cue" data-hero-scroll="#sec-intro">
+          <span><?= $isHi ? 'नीचे स्क्रॉल करें' : 'Explore Foundation' ?></span>
+          <i class="bi bi-chevron-double-down" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </div>
 </section>

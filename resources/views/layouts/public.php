@@ -94,6 +94,7 @@ $impactPages = ['impact'];
   </script>
 </head>
 <body class="public-site d-flex flex-column min-vh-100">
+  <div id="pubScrollProgress" class="yserf-scroll-progress no-print" aria-hidden="true"></div>
 
   <?php if (!empty($previewMode)): ?>
     <div class="bg-warning text-dark text-center py-2 px-3 small fw-semibold no-print">

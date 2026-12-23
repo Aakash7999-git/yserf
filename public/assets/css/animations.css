@@ -1,52 +1,60 @@
-/* YSERF Lightweight GPU-Accelerated Light Animations & Toasts */
+/* ==========================================================================
+   YSERF Unified Motion, Scroll Choreography & Interactive Micro-Experience
+   GPU-Accelerated (transform / opacity) • Pearl White + Bhagwa Brand Identity
+   ========================================================================== */
 
+/* 1. Core Keyframes */
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 18px, 0);
   }
-
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTextClip {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 28% 0);
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes heroBgDrift {
   0% {
-    transform: scale(1.02) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, var(--hero-parallax, 0px), 0);
   }
-
   50% {
-    transform: scale(1.05) translate3d(-0.8%, -0.5%, 0);
+    transform: scale(1.05) translate3d(-0.7%, calc(-0.4% + var(--hero-parallax, 0px)), 0);
   }
-
   100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, var(--hero-parallax, 0px), 0);
   }
 }
 
 @keyframes auroraDrift {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(-2%, 0, 0) scale(1);
-    opacity: 0.65;
+    opacity: 0.6;
   }
-
   50% {
     transform: translate3d(3%, -2%, 0) scale(1.05);
-    opacity: 0.9;
+    opacity: 0.85;
   }
 }
 
 @keyframes orbFloat3D {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: translate3d(0, 0, 0);
   }
-
   50% {
     transform: translate3d(0, -10px, 0);
   }
@@ -57,74 +65,436 @@
     transform: translate3d(-145%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
-
   20% {
-    opacity: 0.55;
+    opacity: 0.48;
   }
-
   80% {
-    opacity: 0.55;
+    opacity: 0.48;
   }
-
   100% {
     transform: translate3d(265%, 0, 0) skewX(-22deg);
     opacity: 0;
   }
 }
 
-@keyframes chromeAmbientPulse {
-
-  0%,
-  100% {
-    transform: translate3d(-135%, 0, 0) skewX(-24deg);
-    opacity: 0;
+@keyframes yserfRippleAnim {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.36;
   }
-
-  10% {
-    opacity: 0.45;
-  }
-
-  28% {
-    transform: translate3d(245%, 0, 0) skewX(-24deg);
+  to {
+    transform: translate(-50%, -50%) scale(1);
     opacity: 0;
   }
 }
 
+@keyframes playRingPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes scrollCueBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+/* 2. Reading Scroll Progress Bar */
+.yserf-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1085;
+  background: linear-gradient(90deg, #D98A35 0%, #B45D0E 55%, #0D9488 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 3. Custom Desktop Interactive Cursor (Fine Pointer Only, Disabled on Touch) */
+.yserf-cursor-dot,
+.yserf-cursor-ring {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2500;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .yserf-cursor-dot {
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: #B45D0E;
+    transition: opacity 0.2s ease, transform 0.14s ease, background-color 0.18s ease;
+  }
+
+  .yserf-cursor-ring {
+    display: block;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(217, 138, 53, 0.58);
+    background: rgba(251, 243, 233, 0.12);
+    transition: opacity 0.2s ease, width 0.2s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s cubic-bezier(0.22, 1, 0.36, 1), margin 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .yserf-cursor-active .yserf-cursor-dot,
+  .yserf-cursor-active .yserf-cursor-ring {
+    opacity: 1;
+  }
+
+  .yserf-cursor-hover .yserf-cursor-ring {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-color: #B45D0E;
+    background: rgba(217, 138, 53, 0.1);
+  }
+
+  .yserf-cursor-hover .yserf-cursor-dot {
+    background: #0D9488;
+  }
+
+  .yserf-cursor-pressed .yserf-cursor-ring {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    background: rgba(217, 138, 53, 0.22);
+  }
+}
+
+/* 4. Hero & Showcase Ambient Cursor Light + Parallax + Entrance */
 .hero-animate-bg {
   animation: heroBgDrift 22s ease-in-out infinite;
   will-change: transform;
 }
 
+.pub-hero-slide {
+  transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.03);
+}
+
 .hero-fade-1 {
-  animation: heroFadeUp 0.5s ease both;
+  animation: heroFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-fade-2 {
-  animation: heroFadeUp 0.5s 0.08s ease both;
+  animation: heroTextClip 0.62s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-fade-3 {
-  animation: heroFadeUp 0.5s 0.16s ease both;
+  animation: heroFadeUp 0.58s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scroll-triggered reveal */
+.pub-hero,
+.pub-about-hero,
+.pub-impact-hero {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pub-hero::after,
+  .pub-about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(480px circle at var(--hx, 28%) var(--hy, 45%), rgba(245, 229, 210, 0.28), transparent 70%);
+    opacity: var(--h-glow, 0);
+    transition: opacity 0.35s ease;
+  }
+}
+
+.pub-hero-pillar-tag {
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+@media (hover: hover) {
+  .pub-hero-pillar-tag:hover {
+    transform: translateY(-2px);
+    color: #A85E18;
+  }
+}
+
+/* Scroll Cue Button inside Hero */
+.pub-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #DFD3C2;
+  background: rgba(255, 255, 255, 0.88);
+  color: #414141;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pub-scroll-cue i {
+  color: #B45D0E;
+  animation: scrollCueBob 1.9s ease-in-out infinite;
+}
+
+.pub-scroll-cue:hover,
+.pub-scroll-cue:focus-visible {
+  border-color: #D98A35;
+  color: #A85E18;
+  background: #FBF3E9;
+  transform: translateY(2px);
+}
+
+/* 5. Interactive Navigation Animated Underline */
+.pub-nav-link {
+  position: relative;
+}
+
+.pub-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #D98A35 0%, #B45D0E 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pub-nav-link:hover::after,
+.pub-nav-link:focus-visible::after,
+.pub-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* 6. Buttons: Tactile Press, Light Sweep, Magnetic & Ripple */
+.btn-pub-navy,
+.btn-pub-teal,
+.btn-pub-gold,
+.btn-pub-outline,
+.pub-anchor-pill,
+.pub-gallery-filter-btn,
+.course-cat-btn,
+.dept-cluster-btn,
+.inst-tab-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-pub-navy::before,
+.btn-pub-teal::before,
+.btn-pub-gold::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 38%;
+  height: 130%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  transform: translate3d(-165%, 0, 0) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-pub-navy:hover::before,
+.btn-pub-teal:hover::before,
+.btn-pub-gold:hover::before {
+  animation: chromeSpecularSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-pub-navy:active,
+.btn-pub-teal:active,
+.btn-pub-gold:active,
+.btn-pub-outline:active,
+.pub-anchor-pill:active,
+.pub-gallery-filter-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.982) !important;
+}
+
+.pub-magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+}
+
+.yserf-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: yserfRippleAnim 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.btn-pub-outline .yserf-ripple,
+.pub-anchor-pill .yserf-ripple,
+.pub-gallery-filter-btn:not(.is-active) .yserf-ripple {
+  background: rgba(217, 138, 53, 0.22);
+}
+
+/* 7. Scroll-Triggered Reveal & Staggered Grid Transitions */
 .reveal {
   opacity: 1;
   transform: none;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger-delay, 0ms);
 }
 
 .reveal.is-reveal-pending {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translate3d(0, 16px, 0);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Clean Light Institutional Toasts */
+/* Directional reveal on photo frames */
+.pub-photo-frame.is-reveal-pending img,
+.pub-about-hero-frame.is-reveal-pending img {
+  opacity: 0;
+  transform: scale(1.06);
+  clip-path: inset(6% 0 0 0);
+}
+
+.pub-photo-frame img,
+.pub-about-hero-frame img {
+  transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Progressive timeline reveal */
+.pub-impact-timeline-item {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.pub-impact-timeline-item.is-reveal-pending {
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+}
+
+.pub-impact-timeline-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 8. 3D Interactive Cards, Cursor Reflection Sheen & Icon Micro-Animations */
+@media (hover: hover) and (pointer: fine) {
+  .pub-focus-card,
+  .pub-program-card,
+  .pub-course-card,
+  .pub-trustee-card,
+  .pub-vision-card,
+  .pub-card-dark,
+  .pub-impact-stat,
+  .pub-impact-stat-card {
+    will-change: transform;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.24s ease;
+  }
+
+  .pub-focus-card::after,
+  .pub-program-card::after,
+  .pub-course-card::after,
+  .pub-trustee-card::after,
+  .pub-vision-card::after,
+  .pub-card-dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(280px circle at var(--cx, 50%) var(--cy, 50%), rgba(245, 229, 210, 0.36), transparent 68%);
+    opacity: var(--card-glow, 0);
+    transition: opacity 0.25s ease;
+    z-index: 1;
+  }
+}
+
+.pub-card:hover .pub-icon-tile,
+.pub-focus-card:hover .pub-icon-tile,
+.pub-process-card:hover .pub-step-pill,
+.pub-vision-card:hover .pub-icon-tile {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.pub-icon-tile,
+.pub-step-pill {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 9. Animated Play Button Halo Rings (About Page Video & Audio Toggle) */
+.pub-video-play-btn {
+  position: relative;
+}
+
+.pub-video-play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 138, 53, 0.65);
+  animation: playRingPulse 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+/* 10. Animated Form Focus States & Fluid Accordions */
+.public-site .form-control,
+.public-site .form-select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.public-site .form-control:focus,
+.public-site .form-select:focus {
+  border-color: #D98A35;
+  box-shadow: 0 0 0 3.5px rgba(217, 138, 53, 0.2);
+}
+
+.public-site .accordion-collapse {
+  transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-site .accordion-button {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 11. Lightbox Backdrop Transition */
+.lightbox-backdrop .pub-lightbox-dialog {
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox-backdrop.open .pub-lightbox-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* 12. Clean Light Institutional Toasts */
 .yserf-toast-stack {
   position: fixed;
   right: 1.25rem;
@@ -156,8 +526,8 @@
   border-left-color: #C2410C;
 }
 
+/* 13. Full Reduced-Motion & Touch Safety */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -167,8 +537,22 @@
     scroll-behavior: auto !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .reveal,
+  .reveal.is-reveal-pending,
+  .pub-impact-timeline-item,
+  .pub-impact-timeline-item.is-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .yserf-cursor-dot,
+  .yserf-cursor-ring,
+  .yserf-ripple,
+  .pub-video-play-btn::after {
+    display: none !important;
+  }
+
+  .pub-hero-slide {
+    transform: none !important;
   }
 }

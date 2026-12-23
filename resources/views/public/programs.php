@@ -212,7 +212,7 @@ View::partial('public/_page_hero', [
 
 <!-- SECTION 2 & 3: All 8 Multi-Course Institutional Programs (Compact Cards + Full Details) -->
 <?php if (!empty($programs)): ?>
-<section class="pub-section pub-section-tinted border-bottom" id="sec-programs-bundles">
+<section class="pub-section pub-section-tinted border-bottom reveal" id="sec-programs-bundles">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
       <div>
@@ -447,7 +447,7 @@ View::partial('public/_page_hero', [
 <?php endif; ?>
 
 <!-- SECTION 4: Program Categories & Foundation Domain Mapping -->
-<section class="pub-section border-bottom" id="sec-program-categories">
+<section class="pub-section border-bottom reveal" id="sec-program-categories">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
       <div>
@@ -513,7 +513,7 @@ View::partial('public/_page_hero', [
 </section>
 
 <!-- SECTION 5: 4-Stage Learning Process & Complete 73-Course Directory -->
-<section class="pub-section pub-section-tinted border-bottom" id="sec-course-catalog">
+<section class="pub-section pub-section-tinted border-bottom reveal" id="sec-course-catalog">
   <div class="container">
     <!-- Compact 4-Stage Learning & Certification Process -->
     <div class="p-3 rounded border mb-4" style="background: #FFFFFF; border-color: #EAE2D7 !important;">
@@ -830,7 +830,7 @@ View::partial('public/_page_hero', [
 </div>
 
 <!-- SECTION 6: Online Admissions & Server-Validated Fee Checkout -->
-<section class="pub-section border-bottom" id="sec-admissions">
+<section class="pub-section border-bottom reveal" id="sec-admissions">
   <div class="container">
     <div class="mb-3">
       <span class="pub-kicker"><?= $isHi ? 'सत्र 2026–27 ऑनलाइन प्रवेश एवं शुल्क गणना' : 'Session 2026–27 Admissions & Fee Checkout' ?></span>
@@ -1069,7 +1069,7 @@ View::partial('public/_page_hero', [
 </section>
 
 <!-- SECTION 7: FDPs, Workshops, Seminars, Conferences & Program Activities -->
-<section class="pub-section pub-section-tinted border-bottom" id="sec-events">
+<section class="pub-section pub-section-tinted border-bottom reveal" id="sec-events">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
       <div>
@@ -1158,7 +1158,7 @@ View::partial('public/_page_hero', [
 </section>
 
 <!-- SECTION 8: Awards, Fellowships & Trust Deed Recognitions -->
-<section class="pub-section border-bottom" id="sec-awards">
+<section class="pub-section border-bottom reveal" id="sec-awards">
   <div class="container">
     <div class="mb-3">
       <span class="pub-kicker"><?= count($awardCategories) ?> <?= $isHi ? 'अधिकृत सम्मान श्रेणियाँ' : 'Authorised Categories' ?></span>
@@ -1244,7 +1244,7 @@ View::partial('public/_page_hero', [
 </section>
 
 <!-- SECTION 9: Unified Action Callout -->
-<section class="pub-section" id="sec-programs-cta">
+<section class="pub-section reveal" id="sec-programs-cta">
   <div class="container">
     <div class="pub-cta-band p-4 p-lg-5 text-center">
       <span class="pub-kicker d-inline-block mb-2"><?= $isHi ? 'अगला कदम उठाएँ' : 'Take the Next Step' ?></span>

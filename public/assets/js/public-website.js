@@ -112,9 +112,20 @@
     });
   }
 
-  // 2. Gentle scroll-reveal observer (never hides initially visible content)
-  const reveals = Array.from(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && reveals.length > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  // 2. Gentle Staggered Scroll-Reveal Observer (never hides initially visible content)
+  const reducedMotion = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reveals = Array.from(document.querySelectorAll('.reveal, .pub-photo-frame, .pub-about-hero-frame, .pub-impact-timeline-item'));
+  if ('IntersectionObserver' in window && reveals.length > 0 && !reducedMotion) {
+    // Assign short, natural stagger delays inside grids
+    document.querySelectorAll('.row').forEach((row) => {
+      const items = row.querySelectorAll(':scope > [class*="col-"] > .reveal, :scope > .reveal, .pub-impact-timeline-item');
+      items.forEach((el, idx) => {
+        if (idx > 0 && idx < 8) {
+          el.style.setProperty('--stagger-delay', `${Math.min(idx * 45, 240)}ms`);
+        }
+      });
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -125,7 +136,7 @@
           }
         });
       },
-      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 45px 0px' }
     );
     reveals.forEach((el) => {
       const rect = el.getBoundingClientRect();
@@ -139,32 +150,96 @@
     setTimeout(() => reveals.forEach((el) => {
       el.classList.remove('is-reveal-pending');
       el.classList.add('is-visible');
-    }), 1200);
+    }), 1100);
   } else {
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 2b. Subtle verified statistics counter
-  const statNums = document.querySelectorAll('[data-countup]');
-  if (statNums.length > 0 && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  // 2b. Unified Verified Statistics Counter (supports prefix/suffix & avoids double-counting)
+  const statNums = document.querySelectorAll('[data-countup]:not(.impact-counter)');
+  if (statNums.length > 0 && !reducedMotion) {
     const countObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
+        if (el.dataset.counted === '1') {
+          countObserver.unobserve(el);
+          return;
+        }
+        el.dataset.counted = '1';
         const target = parseInt(el.getAttribute('data-countup') || '0', 10);
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
         if (target > 0) {
-          let cur = 0;
-          const step = Math.max(1, Math.ceil(target / 22));
-          const timer = setInterval(() => {
-            cur = Math.min(target, cur + step);
-            el.textContent = String(cur);
-            if (cur >= target) clearInterval(timer);
-          }, 28);
+          const start = performance.now();
+          const duration = 850;
+          const tick = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.round(target * eased);
+            el.textContent = prefix + val.toLocaleString('en-IN') + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
         }
         countObserver.unobserve(el);
       });
     }, { threshold: 0.15 });
     statNums.forEach((el) => countObserver.observe(el));
+  }
+
+  // 2c. Scroll Progress Bar, Hero Subtle Parallax & Scroll Cue
+  const scrollBar = document.getElementById('pubScrollProgress');
+  const heroSlides = document.querySelectorAll('.pub-hero-slide');
+  if (scrollBar || (heroSlides.length > 0 && !reducedMotion)) {
+    let scrollTicking = false;
+    const syncScrollMotion = () => {
+      scrollTicking = false;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (scrollBar) {
+        scrollBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+      if (!reducedMotion && heroSlides.length > 0 && window.scrollY < 760) {
+        const offset = Math.round(window.scrollY * 0.12);
+        document.documentElement.style.setProperty('--hero-parallax', `${offset}px`);
+      }
+    };
+    syncScrollMotion();
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(syncScrollMotion);
+      }
+    }, { passive: true });
+  }
+
+  document.querySelectorAll('[data-hero-scroll]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetSel = btn.getAttribute('data-hero-scroll') || '#sec-intro';
+      document.querySelector(targetSel)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  // 2d. Tactile Click Ripple Feedback on Primary Interactive Controls
+  if (!reducedMotion) {
+    const rippleSel = '.btn-pub-navy, .btn-pub-teal, .btn-pub-gold, .btn-pub-outline, .pub-anchor-pill, .pub-gallery-filter-btn, .course-cat-btn, .dept-cluster-btn, .inst-tab-btn';
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest(rippleSel);
+      if (!target || target.disabled) return;
+      const rect = target.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const size = Math.max(rect.width, rect.height) * 1.9;
+      const wave = document.createElement('span');
+      wave.className = 'yserf-ripple';
+      wave.style.width = `${size}px`;
+      wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left}px`;
+      wave.style.top = `${e.clientY - rect.top}px`;
+      target.appendChild(wave);
+      wave.addEventListener('animationend', () => wave.remove(), { once: true });
+    }, { passive: true });
   }
 
   // 3. Gallery Lightbox (supports Prev/Next across visible items, Keyboard & Touch Swipe)
@@ -521,19 +596,108 @@
     },
   };
 
-  // 7. Subtle 3D Interactive Pointer Perspective on Featured Cards (desktop fine pointer only)
-  const canHover3D = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 7. Desktop Fine-Pointer Interactive Engine (Custom Cursor, Magnetic CTAs, Hero Spotlight & 3D Card Tilt)
+  const canHover3D = Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
   if (canHover3D && !reducedMotion) {
-    document.querySelectorAll('.pub-focus-card, .pub-program-card, .pub-course-card, .pub-trustee-card, .pub-vision-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const dx = (e.clientX - rect.left) / rect.width - 0.5;
-        const dy = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-dy * 4.2).toFixed(2)}deg) rotateY(${(dx * 4.2).toFixed(2)}deg) translateY(-4px)`;
+    // 7a. Custom Subtle Bhagwa Cursor (dot + trailing rAF ring)
+    const cDot = document.createElement('span');
+    cDot.className = 'yserf-cursor-dot no-print';
+    cDot.setAttribute('aria-hidden', 'true');
+    const cRing = document.createElement('span');
+    cRing.className = 'yserf-cursor-ring no-print';
+    cRing.setAttribute('aria-hidden', 'true');
+    document.body.append(cDot, cRing);
+
+    let mx = -100, my = -100, rx = -100, ry = -100, cursorLoopActive = false;
+    const hoverSel = 'a, button, [role="button"], .pub-program-card, .pub-gallery-tile, .pub-course-cat-bar, .accordion-button';
+    const inputSel = 'input, textarea, select';
+
+    const tickCursor = () => {
+      rx += (mx - rx) * 0.22;
+      ry += (my - ry) * 0.22;
+      cDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      cRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      if (Math.abs(mx - rx) > 0.2 || Math.abs(my - ry) > 0.2) {
+        requestAnimationFrame(tickCursor);
+      } else {
+        cursorLoopActive = false;
+      }
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX;
+      my = e.clientY;
+      const inInput = Boolean(e.target.closest(inputSel));
+      document.body.classList.toggle('yserf-cursor-active', !inInput);
+      document.body.classList.toggle('yserf-cursor-hover', !inInput && Boolean(e.target.closest(hoverSel)));
+      if (!cursorLoopActive) {
+        cursorLoopActive = true;
+        requestAnimationFrame(tickCursor);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') document.body.classList.add('yserf-cursor-pressed');
+    }, { passive: true });
+    document.addEventListener('pointerup', () => document.body.classList.remove('yserf-cursor-pressed'), { passive: true });
+    document.addEventListener('mouseleave', () => document.body.classList.remove('yserf-cursor-active', 'yserf-cursor-hover', 'yserf-cursor-pressed'));
+
+    // 7b. Selective Magnetic Micro-Pull on Primary CTAs
+    document.querySelectorAll('.pub-hero-cta-row .btn-pub-navy, .pub-hero-cta-row .btn-pub-outline, .pub-header-cta, .pub-floating-donate').forEach((btn) => {
+      btn.classList.add('pub-magnetic');
+      btn.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = btn.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const ox = Math.max(-4.5, Math.min(4.5, ((e.clientX - r.left) / r.width - 0.5) * 9));
+        const oy = Math.max(-4.5, Math.min(4.5, ((e.clientY - r.top) / r.height - 0.5) * 9));
+        btn.style.setProperty('--mag-x', `${ox.toFixed(1)}px`);
+        btn.style.setProperty('--mag-y', `${oy.toFixed(1)}px`);
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.setProperty('--mag-x', '0px');
+        btn.style.setProperty('--mag-y', '0px');
       });
+    });
+
+    // 7c. Hero Ambient Light Tracking
+    document.querySelectorAll('.pub-hero, .pub-about-hero').forEach((hero) => {
+      hero.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = hero.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        hero.style.setProperty('--hx', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`);
+        hero.style.setProperty('--hy', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+        hero.style.setProperty('--h-glow', '1');
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => hero.style.setProperty('--h-glow', '0'));
+    });
+
+    // 7d. 3D Card Tilt & Cursor-Following Reflection Sheen
+    document.querySelectorAll('.pub-focus-card, .pub-program-card, .pub-course-card, .pub-trustee-card, .pub-vision-card, .pub-card-dark').forEach((card) => {
+      let cardRaf = 0;
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const cx = e.clientX;
+        const cy = e.clientY;
+        if (cardRaf) cancelAnimationFrame(cardRaf);
+        cardRaf = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (cx - rect.left) / rect.width;
+          const ny = (cy - rect.top) / rect.height;
+          const dx = nx - 0.5;
+          const dy = ny - 0.5;
+          card.style.setProperty('--cx', `${(nx * 100).toFixed(1)}%`);
+          card.style.setProperty('--cy', `${(ny * 100).toFixed(1)}%`);
+          card.style.setProperty('--card-glow', '1');
+          card.style.transform = `perspective(920px) rotateX(${(-dy * 4.0).toFixed(2)}deg) rotateY(${(dx * 4.0).toFixed(2)}deg) translateY(-4px)`;
+        });
+      }, { passive: true });
       card.addEventListener('pointerleave', () => {
+        if (cardRaf) cancelAnimationFrame(cardRaf);
+        card.style.setProperty('--card-glow', '0');
         card.style.transform = '';
       });
     });

@@ -16,7 +16,7 @@ View::partial('public/_page_hero', [
 ]);
 ?>
 
-<section class="pub-section">
+<section class="pub-section reveal">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-7">
